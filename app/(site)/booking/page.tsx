@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import BookingView from "@/components/booking/BookingView";
+import { EVENT } from "@/lib/event-config";
 
 export const metadata: Metadata = {
   title: "Book Tickets",
   description:
-    "Reserve your General Entry pass for ZANTA NIGHT — Food Festival & DJ Party. LKR 500 per ticket.",
+    `Reserve your General Entry pass for ZANTA NIGHT — Food Festival & DJ Party. ${EVENT.ticket.priceLabel} per ticket.`,
 };
 
 export default function BookingPage() {

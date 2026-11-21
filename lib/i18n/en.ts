@@ -257,6 +257,11 @@ export const en = {
       title: "Your previous purchases",
       note: "You can book again — these are your earlier bookings.",
     },
+    bank: {
+      heading: "Bank details",
+      instruction: "Submit your payment slip once you have paid to the above bank.",
+      mobile: "Mobile",
+    },
   },
   confirmation: {
     noRefTitle: "No reference found",

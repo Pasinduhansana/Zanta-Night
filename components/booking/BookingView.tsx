@@ -129,6 +129,12 @@ export default function BookingView() {
   const [submitting, setSubmitting] = useState(false);
   const [serverError, setServerError] = useState<ServerErrorState | null>(null);
   const [stock, setStock] = useState<{ remaining: number; capacity: number } | null>(null);
+  const [bank, setBank] = useState<{
+    name: string;
+    branch: string;
+    accountNumber: string;
+    mobileNumber: string;
+  } | null>(null);
 
   const [sessionEmail, setSessionEmail] = useState<string | null>(null);
   const [otpStep, setOtpStep] = useState(false);
@@ -158,11 +164,24 @@ export default function BookingView() {
     let cancelled = false;
     void fetch("/api/event", { cache: "no-store" })
       .then((r) => r.json())
-      .then((data: { ok: boolean; remaining?: number; capacity?: number }) => {
-        if (!cancelled && data.ok) {
-          setStock({ remaining: data.remaining ?? 0, capacity: data.capacity ?? 0 });
-        }
-      })
+      .then(
+        (data: {
+          ok: boolean;
+          remaining?: number;
+          capacity?: number;
+          paymentConfigured?: boolean;
+          payment?: {
+            bank: { name: string; branch: string; accountNumber: string; mobileNumber: string };
+          };
+        }) => {
+          if (!cancelled && data.ok) {
+            setStock({ remaining: data.remaining ?? 0, capacity: data.capacity ?? 0 });
+            if (data.paymentConfigured && data.payment?.bank?.accountNumber) {
+              setBank(data.payment.bank);
+            }
+          }
+        },
+      )
       .catch(() => {});
     return () => {
       cancelled = true;
@@ -745,6 +764,30 @@ export default function BookingView() {
               </div>
             )}
           </div>
+
+          {bank && (
+            <div className="mt-4 border border-white/10 bg-abyss/50 p-5">
+              <p className="kicker text-acid">{t.booking.bank.heading}</p>
+              <div className="mt-3 border border-white/10 bg-abyss/70 px-4 py-3">
+                {[bank.name, bank.branch].filter(Boolean).join(" — ") && (
+                  <p className="font-medium text-bone">
+                    {[bank.name, bank.branch].filter(Boolean).join(" — ")}
+                  </p>
+                )}
+                <p className="mt-0.5 font-display text-xl tracking-wider text-acid">
+                  {bank.accountNumber}
+                </p>
+                {bank.mobileNumber && (
+                  <p className="mt-1 text-sm text-mist">
+                    {t.booking.bank.mobile} — {bank.mobileNumber}
+                  </p>
+                )}
+              </div>
+              <p className="mt-3 text-[0.7rem] uppercase tracking-[0.16em] text-mist">
+                {t.booking.bank.instruction}
+              </p>
+            </div>
+          )}
 
           <div className="mt-4 border border-white/10 bg-abyss/50 p-5">
             <p className="kicker text-mist">{t.booking.whatNext}</p>

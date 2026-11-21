@@ -209,7 +209,7 @@ export default function Hero() {
               <div className="text-center leading-none">
                 <p className="text-[0.55rem] font-bold uppercase tracking-[0.3em]">{t.hero.from}</p>
                 <p className="font-display text-[2.1rem] leading-none">LKR</p>
-                <p className="font-display text-[2.6rem] leading-none">500</p>
+                <p className="font-display text-[2.6rem] leading-none">{EVENT.ticket.price}</p>
                 <p className="mt-1 text-[0.5rem] font-bold uppercase tracking-[0.24em]">
                   {t.event.category}
                 </p>
