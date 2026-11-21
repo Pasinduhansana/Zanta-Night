@@ -324,6 +324,7 @@ export const en = {
       `Transfer the exact amount, write ${reference} as the deposit note, then upload the slip.`,
     bankTransfer: "Bank transfer",
     bankFallback: "Bank",
+    mobile: "Mobile",
     paymentUnconfigured:
       "Bank & wallet details will be announced shortly — your booking and reference stay valid, upload the slip here once you have paid.",
     slip: "Payment slip",

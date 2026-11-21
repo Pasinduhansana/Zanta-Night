@@ -74,9 +74,10 @@ export const EVENT = {
     /** Hours the guest has to upload a slip before the booking expires. */
     windowHours: 48,
     bank: {
-      name: "",
-      accountName: "",
-      accountNumber: "",
+      name: process.env.BANK_NAME ?? "",
+      branch: process.env.BANK_BRANCH ?? "",
+      accountNumber: process.env.BANK_ACCOUNT_NO ?? "",
+      mobileNumber: process.env.BANK_MOBILE_NO ?? "",
     },
     wallets: [] as { label: string; number: string }[],
     extraNote: "",

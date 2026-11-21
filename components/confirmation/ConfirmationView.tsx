@@ -33,7 +33,7 @@ type EventInfo = {
   paymentConfigured: boolean;
   windowHours: number;
   payment: {
-    bank: { name: string; accountName: string; accountNumber: string };
+    bank: { name: string; branch: string; accountNumber: string; mobileNumber: string };
     wallets: { label: string; number: string }[];
     extraNote: string;
   };
@@ -656,12 +656,19 @@ export default function ConfirmationView() {
                         {t.confirmation.bankTransfer}
                       </p>
                       <p className="mt-1.5 font-medium text-bone">
-                        {eventInfo.payment.bank.name || t.confirmation.bankFallback} —{" "}
-                        {eventInfo.payment.bank.accountName}
+                        {eventInfo.payment.bank.name || t.confirmation.bankFallback}
+                        {eventInfo.payment.bank.branch
+                          ? ` — ${eventInfo.payment.bank.branch}`
+                          : ""}
                       </p>
                       <p className="mt-0.5 font-display text-xl tracking-wider text-acid">
                         {eventInfo.payment.bank.accountNumber}
                       </p>
+                      {eventInfo.payment.bank.mobileNumber && (
+                        <p className="mt-1 text-sm text-mist">
+                          {t.confirmation.mobile} — {eventInfo.payment.bank.mobileNumber}
+                        </p>
+                      )}
                     </div>
                   )}
                   {eventInfo.payment.wallets.map((w) => (
