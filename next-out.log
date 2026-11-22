@@ -1,5 +1,23 @@
-▲ Next.js 16.4.2
+
+> zanta-night@0.1.0 dev
+> next dev --port 3100
+
+▲ Next.js 16.4.2 (Turbopack)
 - Local:         http://localhost:3100
 - Network:       http://192.168.137.1:3100
-✓ Ready in 349ms
-✓ Running next.config.ts took 97ms
+- Environments: .env.local
+✓ Ready in 881ms
+✓ Running next.config.ts took 95ms
+- Cache Components enabled
+- Partial Prefetching enabled
+
+ GET / 200 in 897ms (next.js: 396ms, application-code: 501ms)
+ GET / 200 in 118ms (next.js: 4ms, application-code: 114ms)
+ GET /api/event 200 in 3.7s (next.js: 160ms, application-code: 3.6s)
+ GET /api/event 200 in 2.3s (next.js: 2ms, application-code: 2.3s)
+✓ Compiled in 382ms
+ GET / 200 in 72ms (next.js: 8ms, application-code: 64ms)
+ GET /publicartistsYakee.png 404 in 826ms (next.js: 777ms, application-code: 49ms)
+✓ Compiled in 244ms
+ GET /artistsYakee.png 404 in 216ms (next.js: 108ms, application-code: 108ms)
+ GET / 200 in 128ms (next.js: 15ms, application-code: 112ms)

@@ -26,9 +26,16 @@ export const en = {
 
   hero: {
     from: "From",
-    cta: (price: string) => `Get your ticket — ${price}`,
+    cta: (price: string) => `Get your ticket - ${price}`,
     explore: "Explore the experience",
     scroll: "Scroll",
+    poster: {
+      quote: "“Where food, sound and the night become one.”",
+      lead: "Food Festival &",
+      highlight: "DJ Party",
+      tail: "One Epic Night",
+      handle: "@zantanight",
+    },
   },
 
   countdown: {

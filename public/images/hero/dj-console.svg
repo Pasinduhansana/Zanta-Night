@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="500" viewBox="0 0 1400 500">
+  <rect x="4" y="60" width="1392" height="420" rx="22" fill="#141918" stroke="#2a3230" stroke-width="2"/>
+  <!-- platters -->
+  <circle cx="330" cy="270" r="150" fill="#0d1211" stroke="#39423f" stroke-width="3"/>
+  <circle cx="330" cy="270" r="110" fill="#111615" stroke="#b6ff00" stroke-opacity="0.5" stroke-width="2"/>
+  <circle cx="330" cy="270" r="14" fill="#b6ff00" fill-opacity="0.8"/>
+  <circle cx="1070" cy="270" r="150" fill="#0d1211" stroke="#39423f" stroke-width="3"/>
+  <circle cx="1070" cy="270" r="110" fill="#111615" stroke="#b6ff00" stroke-opacity="0.5" stroke-width="2"/>
+  <circle cx="1070" cy="270" r="14" fill="#b6ff00" fill-opacity="0.8"/>
+  <!-- mixer -->
+  <rect x="600" y="110" width="200" height="320" rx="10" fill="#0d1211" stroke="#2a3230" stroke-width="2"/>
+  <rect x="622" y="134" width="16" height="200" rx="8" fill="#1c2422"/>
+  <rect x="662" y="134" width="16" height="200" rx="8" fill="#1c2422"/>
+  <rect x="702" y="134" width="16" height="200" rx="8" fill="#1c2422"/>
+  <rect x="742" y="134" width="16" height="200" rx="8" fill="#1c2422"/>
+  <circle cx="630" cy="380" r="14" fill="#b6ff00" fill-opacity="0.65"/>
+  <circle cx="670" cy="380" r="14" fill="#2a3230"/>
+  <circle cx="710" cy="380" r="14" fill="#2a3230"/>
+  <circle cx="750" cy="380" r="14" fill="#2a3230"/>
+  <!-- side knobs -->
+  <g fill="#1c2422">
+    <circle cx="150" cy="120" r="22"/><circle cx="220" cy="120" r="22"/><circle cx="290" cy="120" r="22"/>
+    <circle cx="1110" cy="120" r="22"/><circle cx="1180" cy="120" r="22"/><circle cx="1250" cy="120" r="22"/>
+  </g>
+  <text x="700" y="462" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" letter-spacing="6" fill="#b6ff00" fill-opacity="0.65">DJ CONSOLE — REPLACE (image 4)</text>
+</svg>

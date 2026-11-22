@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope, Noto_Sans_Sinhala, Outfit } from "next/font/google";
+import { Manrope, Noto_Sans_Sinhala, Outfit, Permanent_Marker } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/components/providers/LanguageProvider";
 import { EVENT } from "@/lib/event-config";
@@ -12,6 +12,13 @@ const outfit = Outfit({
 
 const manrope = Manrope({
   variable: "--font-manrope",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const marker = Permanent_Marker({
+  variable: "--font-marker",
+  weight: "400",
   subsets: ["latin"],
   display: "swap",
 });
@@ -49,7 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${outfit.variable} ${manrope.variable} ${sinhala.variable} h-full antialiased`}
+      className={`${outfit.variable} ${manrope.variable} ${marker.variable} ${sinhala.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col  bg-abyss text-bone">
         <LanguageProvider>{children}</LanguageProvider>

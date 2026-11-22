@@ -133,6 +133,10 @@
   border-color: rgba(200, 210, 206, 0.14);
 }
 
+.font-marker {
+  font-family: var(--font-marker), "Segoe Print", cursive;
+}
+
 /* ------------------------------------------------------------------- texture */
 
 .grain::after {

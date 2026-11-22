@@ -31,6 +31,13 @@ export const si: Dict = {
     cta: (price: string) => `ඔබේ ටිකට් පත ගන්න — ${price}`,
     explore: "අත්දැකීම නරඹන්න",
     scroll: "Scroll",
+    poster: {
+      quote: "“Where food, sound and the night become one.”",
+      lead: "Food Festival &",
+      highlight: "DJ Party",
+      tail: "One Epic Night",
+      handle: "@zantanight",
+    },
   },
 
   countdown: {

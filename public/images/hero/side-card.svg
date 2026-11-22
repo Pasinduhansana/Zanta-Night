@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="700" viewBox="0 0 500 700">
+  <rect x="6" y="6" width="488" height="688" rx="18" fill="#151a19" stroke="#2c3432" stroke-width="2"/>
+  <rect x="30" y="30" width="440" height="300" rx="10" fill="#1d2422"/>
+  <line x1="30" y1="360" x2="470" y2="360" stroke="#b6ff00" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="10 8"/>
+  <rect x="30" y="392" width="220" height="26" rx="6" fill="#252d2b"/>
+  <rect x="30" y="436" width="330" height="26" rx="6" fill="#202725"/>
+  <rect x="30" y="480" width="160" height="26" rx="6" fill="#252d2b"/>
+  <circle cx="420" cy="590" r="46" fill="none" stroke="#b6ff00" stroke-opacity="0.6" stroke-width="3"/>
+  <path d="M436 590h-30m0 0 12-12m-12 12 12 12" stroke="#b6ff00" stroke-opacity="0.8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="250" y="662" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" letter-spacing="5" fill="#b6ff00" fill-opacity="0.7">SIDE CARD — REPLACE (image 3)</text>
+</svg>

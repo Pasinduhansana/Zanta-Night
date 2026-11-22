@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200">
+  <!-- transparent cutout placeholder — replace with the artist photo (image 1) -->
+  <g fill="#23282a">
+    <circle cx="450" cy="286" r="150"/>
+    <path d="M450 470c-170 0-292 108-318 300l-30 430h696l-30-430c-26-192-148-300-318-300z"/>
+  </g>
+  <g fill="#2f3639">
+    <circle cx="450" cy="286" r="150"/>
+    <path d="M450 470c-170 0-292 108-318 300l-30 430h696l-30-430c-26-192-148-300-318-300z" opacity="0.7"/>
+  </g>
+  <rect x="8" y="8" width="884" height="1184" fill="none" stroke="#b6ff00" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="14 10"/>
+  <text x="450" y="1155" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" letter-spacing="6" fill="#b6ff00" fill-opacity="0.7">ARTIST — REPLACE (image 1)</text>
+</svg>
