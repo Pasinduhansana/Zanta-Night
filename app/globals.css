@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: var(--font-anton), var(--font-sinhala), "Arial Narrow", Impact, sans-serif;
-  --font-sans: var(--font-grotesk), var(--font-sinhala), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-outfit), var(--font-sinhala), "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-manrope), var(--font-sinhala), ui-sans-serif, system-ui, sans-serif;
 
   --color-abyss: #001a14;
   --color-forest: #002d20;
@@ -299,7 +299,7 @@
   gap: 0.6rem;
   background: var(--color-acid);
   color: var(--color-abyss);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   overflow: hidden;

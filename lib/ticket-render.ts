@@ -31,10 +31,10 @@ type Ctx = CanvasRenderingContext2D & {
 
 function families(): { display: string; body: string } {
   const styles = getComputedStyle(document.documentElement);
-  const display = styles.getPropertyValue("--font-anton").trim();
-  const body = styles.getPropertyValue("--font-grotesk").trim();
+  const display = styles.getPropertyValue("--font-outfit").trim();
+  const body = styles.getPropertyValue("--font-manrope").trim();
   return {
-    display: display || "Anton, Impact, sans-serif",
+    display: display || "Outfit, Arial, sans-serif",
     body: body || "Arial, Helvetica, sans-serif",
   };
 }
