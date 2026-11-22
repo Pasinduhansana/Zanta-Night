@@ -3,10 +3,13 @@
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { Ticket } from "lucide-react";
 import { gsap } from "@/lib/gsap";
 import { EVENT } from "@/lib/event-config";
 import { useT } from "@/components/providers/LanguageProvider";
+
+const DjConsole3D = dynamic(() => import("@/components/DjConsole3D"), { ssr: false });
 
 /** Hero entrance waits for the first intro overlay; later visits play instantly. */
 let introPlayed = false;
@@ -249,18 +252,7 @@ export default function Hero() {
         className="pointer-events-none absolute inset-x-0 bottom-[6%] z-20 flex justify-center px-4"
       >
         <div ref={consoleRef} className="will-change-transform">
-          <div className="relative aspect-[14/5] w-[min(92vw,980px)]">
-            <Image
-              src={EVENT.images.heroConsole}
-              alt=""
-              fill
-              sizes="(max-width: 1024px) 92vw, 980px"
-              className="object-contain opacity-95"
-              onError={(e) => {
-                e.currentTarget.style.display = "none";
-              }}
-            />
-          </div>
+          <DjConsole3D className="aspect-[14/5] w-[min(92vw,980px)]" />
         </div>
       </div>
 
