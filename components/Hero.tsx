@@ -9,7 +9,7 @@ import { gsap } from "@/lib/gsap";
 import { EVENT } from "@/lib/event-config";
 import { useT } from "@/components/providers/LanguageProvider";
 
-const DjConsole3D = dynamic(() => import("@/components/DjConsole3D"), { ssr: false });
+const DjConsole3D = dynamic(() => import("@/components/three/DjConsole3D"), { ssr: false });
 
 /** Hero entrance waits for the first intro overlay; later visits play instantly. */
 let introPlayed = false;
@@ -23,6 +23,7 @@ export default function Hero() {
   const artistRef = useRef<HTMLDivElement | null>(null);
   const sideRef = useRef<HTMLDivElement | null>(null);
   const consoleRef = useRef<HTMLDivElement | null>(null);
+  const consoleRevealRef = useRef<HTMLDivElement | null>(null);
   const quoteRef = useRef<HTMLDivElement | null>(null);
   const frontRef = useRef<HTMLDivElement | null>(null);
   const nameRef = useRef<HTMLSpanElement | null>(null);
@@ -81,7 +82,29 @@ export default function Hero() {
         par(quoteRef.current, { yPercent: -70 });
         par(frontRef.current, { yPercent: -35 });
 
+        // the console stays hidden until the visitor scrolls, then rises in
+        let reveal: gsap.core.Tween | null = null;
+        if (consoleRevealRef.current) {
+          reveal = gsap.fromTo(
+            consoleRevealRef.current,
+            { yPercent: 55, autoAlpha: 0 },
+            {
+              yPercent: 0,
+              autoAlpha: 1,
+              ease: "none",
+              scrollTrigger: {
+                trigger: root,
+                start: "top top",
+                end: "+=70%",
+                scrub: 0.6,
+              },
+            },
+          );
+        }
+
         return () => {
+          reveal?.scrollTrigger?.kill();
+          reveal?.kill();
           tl.scrollTrigger?.kill();
           tl.kill();
         };
@@ -251,8 +274,14 @@ export default function Hero() {
         aria-hidden
         className="pointer-events-none absolute inset-x-0 bottom-[6%] z-20 flex justify-center px-4"
       >
-        <div ref={consoleRef} className="will-change-transform">
-          <DjConsole3D className="aspect-[14/5] w-[min(92vw,980px)]" />
+        <div
+          ref={consoleRevealRef}
+          data-dj-console-reveal
+          className="invisible opacity-0 will-change-transform motion-reduce:visible motion-reduce:opacity-100"
+        >
+          <div ref={consoleRef} className="will-change-transform">
+            <DjConsole3D className="aspect-[14/5] w-[min(92vw,980px)]" />
+          </div>
         </div>
       </div>
 
