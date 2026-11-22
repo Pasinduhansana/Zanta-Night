@@ -33,7 +33,7 @@ export const en = {
       quote: "Where food, sound and the night become one",
       lead: "Food Festival &",
       highlight: "DJ Party",
-      tail: "One Epic Night",
+      tail: "Epic Holy Festival",
       handle: "@zantanight",
     },
   },

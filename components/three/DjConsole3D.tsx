@@ -161,8 +161,8 @@ function buildScene(host: HTMLElement) {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(33, 1, 0.1, 100);
-  camera.position.set(0, 3.9, 10.4);
-  camera.lookAt(0, 0.35, 0);
+  camera.position.set(0, 2.1, 10.8);
+  camera.lookAt(0, 0.45, 0);
 
   const renderer = new THREE.WebGLRenderer({
     antialias: true,
@@ -438,7 +438,7 @@ function buildScene(host: HTMLElement) {
   materials.push(shadowMat);
 
   // ------------------------------------------------------------- interaction
-  const BASE_Y = -0.3;
+  const BASE_Y = 0;
   let spin = BASE_Y;
   let tilt = 0;
   let tiltTarget = 0;
@@ -463,7 +463,7 @@ function buildScene(host: HTMLElement) {
     lastX = e.clientX;
     lastY = e.clientY;
     velocity = clamp(dx * 0.005, -0.03, 0.03);
-    spin = clamp(spin + velocity, BASE_Y - 0.5, BASE_Y + 0.5);
+    spin = clamp(spin + velocity, BASE_Y - 0.4, BASE_Y + 0.4);
     tiltTarget = clamp(tiltTarget + dy * 0.0025, -0.1, 0.35);
   };
   const onUp = (e: PointerEvent) => {
@@ -503,7 +503,7 @@ function buildScene(host: HTMLElement) {
     const t = clock.elapsedTime;
 
     if (!dragging && Math.abs(velocity) > 0.0004) {
-      spin = clamp(spin + velocity, BASE_Y - 0.5, BASE_Y + 0.5);
+      spin = clamp(spin + velocity, BASE_Y - 0.4, BASE_Y + 0.4);
       velocity *= 0.9;
     } else {
       velocity = 0;

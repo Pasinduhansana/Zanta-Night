@@ -61,11 +61,34 @@ export default function Hero() {
           });
         });
 
-        // ------------------------------------------- scroll parallax (scrubbed)
+        // --------------------------- console reveal — pins the page, no fade
+        let reveal: gsap.core.Tween | null = null;
+        if (consoleRevealRef.current) {
+          reveal = gsap.fromTo(
+            consoleRevealRef.current,
+            { yPercent: 120 },
+            {
+              yPercent: 0,
+              ease: "none",
+              scrollTrigger: {
+                trigger: root,
+                start: "top top",
+                end: "+=100%",
+                scrub: 0.8,
+                pin: true,
+                anticipatePin: 1,
+                invalidateOnRefresh: true,
+                refreshPriority: 1,
+              },
+            },
+          );
+        }
+
+        // ----------- parallax starts only after the console has settled
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: root,
-            start: "top top",
+            start: "top+=100% top",
             end: "bottom top",
             scrub: 0.7,
           },
@@ -78,29 +101,8 @@ export default function Hero() {
         par(scriptRef.current, { yPercent: -40 });
         par(artistRef.current, { yPercent: -14, scale: 1.05 });
         par(sideRef.current, { yPercent: -60 });
-        par(consoleRef.current, { yPercent: -45 });
         par(quoteRef.current, { yPercent: -70 });
         par(frontRef.current, { yPercent: -35 });
-
-        // the console stays hidden until the visitor scrolls, then rises in
-        let reveal: gsap.core.Tween | null = null;
-        if (consoleRevealRef.current) {
-          reveal = gsap.fromTo(
-            consoleRevealRef.current,
-            { yPercent: 55, autoAlpha: 0 },
-            {
-              yPercent: 0,
-              autoAlpha: 1,
-              ease: "none",
-              scrollTrigger: {
-                trigger: root,
-                start: "top top",
-                end: "+=70%",
-                scrub: 0.6,
-              },
-            },
-          );
-        }
 
         return () => {
           reveal?.scrollTrigger?.kill();
@@ -162,6 +164,10 @@ export default function Hero() {
         });
 
         return () => cleanups.forEach((fn) => fn());
+      });
+
+      mm.add("(prefers-reduced-motion: reduce)", () => {
+        if (consoleRevealRef.current) gsap.set(consoleRevealRef.current, { yPercent: 0 });
       });
     }, root);
     return () => ctx.revert();
@@ -277,7 +283,8 @@ export default function Hero() {
         <div
           ref={consoleRevealRef}
           data-dj-console-reveal
-          className="invisible opacity-0 will-change-transform motion-reduce:visible motion-reduce:opacity-100"
+          className="will-change-transform"
+          style={{ transform: "translateY(120%)" }}
         >
           <div ref={consoleRef} className="will-change-transform">
             <DjConsole3D className="aspect-[14/5] w-[min(92vw,980px)]" />
@@ -334,7 +341,7 @@ export default function Hero() {
               <p
                 data-hero-in
                 data-at="0.68"
-                className="mt-4 text-[0.62rem] font-medium uppercase tracking-[0.3em] text-mist sm:text-[0.68rem]"
+                className="mt-4 text-[0.62rem] font-medium uppercase tracking-[0.3em] text-mist sm:text-[0.85rem]"
               >
                 {EVENT.venue.statusLabel}
               </p>
@@ -391,7 +398,7 @@ export default function Hero() {
           <div
             data-hero-in
             data-at="0.85"
-            className="mt-8 flex items-center justify-between gap-4 border-t border-white/10 pt-4 text-[0.55rem] font-medium uppercase tracking-[0.25em] text-mist/70"
+            className="mt-8 flex items-center justify-between gap-4 border-t border-white/10 pt-4 text-[0.85rem] font-medium uppercase tracking-[0.25em] text-mist/70"
           >
             <span className="truncate">
               {EVENT.date.shortLabel} · {EVENT.time.label}
