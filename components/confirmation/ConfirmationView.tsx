@@ -23,6 +23,7 @@ import { useT } from "@/components/providers/LanguageProvider";
 import QrCode from "@/components/QrCode";
 import TicketDownload from "@/components/tickets/TicketDownload";
 import type { Dict } from "@/lib/i18n/en";
+import { usePageCinematics } from "@/components/cinematic/usePageCinematics";
 
 type State =
   | { status: "loading" }
@@ -144,6 +145,9 @@ async function fetchBooking(ref: string): Promise<State> {
 }
 
 export default function ConfirmationView() {
+  const rootRef = useRef<HTMLElement | null>(null);
+  usePageCinematics(rootRef);
+
   const t = useT();
   const searchParams = useSearchParams();
   const ref = searchParams.get("ref")?.trim() ?? "";
@@ -257,12 +261,16 @@ export default function ConfirmationView() {
 
   if (!ref) {
     return (
-      <div className="mx-auto w-full max-w-2xl px-5 pt-40 pb-24 sm:px-8">
-        <div className="border border-white/15 bg-forest/40 p-8">
+      <section
+        ref={rootRef}
+        data-ghost="CONFIRM"
+        className="page-shell mx-auto w-full max-w-2xl px-5 pt-40 pb-24 sm:px-8"
+      >
+        <div data-page-head className="page-panel p-8 sm:p-10">
           <AlertTriangle className="h-7 w-7 text-acid" />
-          <h1 className="mt-4 text-4xl">{t.confirmation.noRefTitle}</h1>
-          <p className="mt-3 text-mist">{t.confirmation.noRefBody}</p>
-          <div className="mt-7 flex flex-wrap gap-3">
+          <h1 className="mt-5 text-4xl text-metallic-sheen sm:text-5xl">{t.confirmation.noRefTitle}</h1>
+          <p className="mt-4 max-w-md text-mist">{t.confirmation.noRefBody}</p>
+          <div className="mt-8 flex flex-wrap gap-3 border-t border-white/10 pt-6">
             <Link href="/booking" className="btn-acid px-6 py-3.5 text-[0.7rem]">
               <Ticket className="h-4 w-4" strokeWidth={2.5} />
               {t.confirmation.newBooking}
@@ -273,19 +281,23 @@ export default function ConfirmationView() {
             </Link>
           </div>
         </div>
-      </div>
+      </section>
     );
   }
 
   if (state.status === "loading") {
     return (
-      <div className="mx-auto w-full max-w-4xl px-5 pt-40 pb-24 sm:px-8">
-        <div className="flex items-center gap-3 text-mist">
+      <section
+        ref={rootRef}
+        data-ghost="CONFIRM"
+        className="page-shell mx-auto w-full max-w-4xl px-5 pt-40 pb-24 sm:px-8"
+      >
+        <div data-page-head className="flex items-center gap-3 text-mist">
           <Loader2 className="h-4 w-4 animate-spin text-acid" />
-          <span className="kicker">{t.confirmation.loading}</span>
+          <span className="kicker text-acid">{t.confirmation.loading}</span>
         </div>
-        <div className="skeleton mt-6 h-80 w-full" />
-      </div>
+        <div data-page-reveal className="skeleton mt-6 h-80 w-full" />
+      </section>
     );
   }
 
@@ -305,12 +317,16 @@ export default function ConfirmationView() {
       }
     })();
     return (
-      <div className="mx-auto w-full max-w-2xl px-5 pt-40 pb-24 sm:px-8">
-        <div className="border border-[#ff7a6b]/40 bg-[#ff7a6b]/8 p-8">
+      <section
+        ref={rootRef}
+        data-ghost="CONFIRM"
+        className="page-shell mx-auto w-full max-w-2xl px-5 pt-40 pb-24 sm:px-8"
+      >
+        <div data-page-head className="border border-[#ff7a6b]/40 bg-[#ff7a6b]/8 p-8 sm:p-10">
           <AlertTriangle className="h-7 w-7 text-[#ff7a6b]" />
-          <h1 className="mt-4 text-4xl">{t.confirmation.notFoundTitle}</h1>
-          <p className="mt-3 text-mist">{errorText}</p>
-          <div className="mt-7 flex flex-wrap gap-3">
+          <h1 className="mt-5 text-4xl text-metallic-sheen sm:text-5xl">{t.confirmation.notFoundTitle}</h1>
+          <p className="mt-4 max-w-md text-mist">{errorText}</p>
+          <div className="mt-8 flex flex-wrap gap-3 border-t border-white/10 pt-6">
             <button type="button" onClick={loadBooking} className="btn-ghost px-6 py-3.5 text-[0.7rem]">
               <RefreshCw className="h-4 w-4" />
               {t.confirmation.retry}
@@ -321,7 +337,7 @@ export default function ConfirmationView() {
             </Link>
           </div>
         </div>
-      </div>
+      </section>
     );
   }
 
@@ -348,8 +364,12 @@ export default function ConfirmationView() {
   const uploadSuccess = upload.phase === "success" ? t.confirmation.uploadSuccess : null;
 
   return (
-    <div className="mx-auto w-full max-w-4xl px-5 pb-24 pt-32 sm:px-8 sm:pt-36">
-      <div className="flex flex-wrap items-start justify-between gap-4">
+    <section
+      ref={rootRef}
+      data-ghost="CONFIRM"
+      className="page-shell mx-auto w-full max-w-4xl px-5 pb-24 pt-32 sm:px-8 sm:pt-36"
+    >
+      <div data-page-head className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <span className="kicker text-acid">{t.confirmation.created}</span>
           <h1 className="mt-3 text-[clamp(2.4rem,6vw,4.6rem)] leading-[0.92]">
@@ -367,14 +387,14 @@ export default function ConfirmationView() {
         </button>
       </div>
 
-      <p className="mt-4 max-w-lg text-mist">
+      <p className="mt-6 max-w-lg border-t border-white/10 pt-6 text-mist">
         {t.confirmation.refIntro}{" "}
         <strong className="font-semibold text-acid">{booking.reference}</strong>{" "}
         {t.confirmation.refOutro(t.event.dateShort)}
       </p>
 
       {/* status banner */}
-      <div className={`mt-6 flex items-start gap-3.5 border px-5 py-4 ${ui.className}`}>
+      <div data-page-reveal className={`mt-6 flex items-start gap-3.5 border px-5 py-4 ${ui.className}`}>
         {booking.status === "confirmed" || booking.status === "checked_in" ? (
           <BadgeCheck className="mt-0.5 h-5 w-5 shrink-0" />
         ) : booking.status === "rejected" ? (
@@ -396,7 +416,8 @@ export default function ConfirmationView() {
       </div>
 
       {/* ------------------------------------------ ticket reveal (3 phases) */}
-      <AnimatePresence mode="wait" initial={false}>
+      <div data-page-reveal>
+        <AnimatePresence mode="wait" initial={false}>
         {phase === "locked" ? (
           <motion.div
             key="locked"
@@ -406,12 +427,12 @@ export default function ConfirmationView() {
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             className="relative mt-7 overflow-hidden border border-dashed border-white/25 bg-forest/30"
           >
-            <div className="flex flex-col items-center gap-4 px-6 py-14 text-center">
+            <div className="flex flex-col items-center gap-5 border-t border-acid/40 px-6 py-16 text-center">
               <span className="flex h-14 w-14 items-center justify-center rounded-full border border-acid/40 bg-abyss/70">
                 <Lock className="h-6 w-6 text-acid" strokeWidth={2} />
               </span>
-              <span className="kicker text-mist">{t.ticket.lockedKicker}</span>
-              <h2 className="font-display text-3xl leading-none text-bone">
+              <span className="kicker text-acid">{t.ticket.lockedKicker}</span>
+              <h2 className="font-display text-3xl leading-none text-metallic-sheen">
                 {t.ticket.lockedTitle}
               </h2>
               <p className="max-w-md text-sm text-mist">{t.ticket.lockedBody}</p>
@@ -424,7 +445,7 @@ export default function ConfirmationView() {
             animate={{ opacity: 1, y: 0, rotate: 0 }}
             exit={{ opacity: 0, y: -12, transition: { duration: 0.3 } }}
             transition={{ type: "spring", stiffness: 110, damping: 17 }}
-            className="relative mt-7 overflow-hidden border border-acid/30 bg-forest shadow-[0_40px_90px_-40px_rgba(0,0,0,0.9)]"
+            className="card-sheen relative mt-7 overflow-hidden border border-acid/30 bg-forest shadow-[0_40px_90px_-40px_rgba(0,0,0,0.9)]"
           >
         <div className="flex flex-col md:flex-row">
           <div className="flex-1 p-6 sm:p-8">
@@ -442,7 +463,7 @@ export default function ConfirmationView() {
               </span>
             </div>
 
-            <div className="mt-7 border-t border-dashed border-white/20 pt-6">
+            <div className="mt-8 border-t border-white/12 pt-7">
               <p className="kicker text-mist">{t.confirmation.guest}</p>
               <p className="mt-2 font-display text-[clamp(1.7rem,4vw,2.6rem)] leading-none text-bone">
                 {booking.fullName}
@@ -597,7 +618,8 @@ export default function ConfirmationView() {
         )}
           </motion.div>
         )}
-      </AnimatePresence>
+        </AnimatePresence>
+      </div>
 
       {phase === "partial" && (
         <motion.p
@@ -616,7 +638,7 @@ export default function ConfirmationView() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.35, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-7 border border-acid/30 bg-forest/40 p-5"
+          className="mt-7 border border-acid/30 bg-forest/40 p-6"
         >
           <p className="kicker text-acid">{t.ticket.approvedKicker}</p>
           <div className="mt-4">
@@ -627,7 +649,7 @@ export default function ConfirmationView() {
 
       {/* -------------------------------------------------- payment & slip */}
       {showPayment && (
-        <div className="mt-7 border border-white/12 bg-forest/40">
+        <div data-page-reveal className="page-panel mt-8">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-5 py-3.5">
             <span className="kicker text-acid">{t.confirmation.payment}</span>
             <span className="kicker text-mist">
@@ -691,7 +713,7 @@ export default function ConfirmationView() {
             </div>
 
             {/* upload */}
-            <div className="border border-white/10 bg-abyss/50 p-4 sm:p-5">
+            <div className="card-sheen border border-white/10 bg-abyss/50 p-5 sm:p-6">
               <div className="flex items-center justify-between">
                 <span className="kicker text-mist">{t.confirmation.slip}</span>
                 {booking.slip && (
@@ -773,7 +795,7 @@ export default function ConfirmationView() {
         </div>
       )}
 
-      <div className="mt-8 flex flex-wrap gap-3">
+      <div data-page-reveal className="mt-10 flex flex-wrap gap-3 border-t border-white/10 pt-7">
         <Link href="/" className="btn-ghost px-6 py-3.5 text-[0.7rem]">
           <Home className="h-4 w-4" />
           {t.confirmation.backHome}
@@ -783,6 +805,6 @@ export default function ConfirmationView() {
           {t.confirmation.bookAnother}
         </Link>
       </div>
-    </div>
+    </section>
   );
 }

@@ -1,0 +1,29 @@
+"use client";
+
+import { useEffect, useRef, type ReactNode } from "react";
+import { gsap } from "@/lib/gsap";
+
+/** Route-level entrance used by the App Router templates. */
+export default function PageTransition({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const tween = gsap.fromTo(
+      el,
+      { autoAlpha: 0, y: 16 },
+      { autoAlpha: 1, y: 0, duration: 0.7, ease: "power3.out" },
+    );
+    return () => {
+      tween.kill();
+      gsap.set(el, { clearProps: "all" });
+    };
+  }, []);
+
+  return (
+    <div ref={ref} className="will-change-transform">
+      {children}
+    </div>
+  );
+}

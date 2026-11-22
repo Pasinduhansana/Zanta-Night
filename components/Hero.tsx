@@ -61,34 +61,11 @@ export default function Hero() {
           });
         });
 
-        // --------------------------- console reveal — pins the page, no fade
-        let reveal: gsap.core.Tween | null = null;
-        if (consoleRevealRef.current) {
-          reveal = gsap.fromTo(
-            consoleRevealRef.current,
-            { yPercent: 120 },
-            {
-              yPercent: 0,
-              ease: "none",
-              scrollTrigger: {
-                trigger: root,
-                start: "top top",
-                end: "+=100%",
-                scrub: 0.8,
-                pin: true,
-                anticipatePin: 1,
-                invalidateOnRefresh: true,
-                refreshPriority: 1,
-              },
-            },
-          );
-        }
-
-        // ----------- parallax starts only after the console has settled
+        // ------------------------------------------- scroll parallax (scrubbed)
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: root,
-            start: "top+=100% top",
+            start: "top top",
             end: "bottom top",
             scrub: 0.7,
           },
@@ -103,10 +80,10 @@ export default function Hero() {
         par(sideRef.current, { yPercent: -60 });
         par(quoteRef.current, { yPercent: -70 });
         par(frontRef.current, { yPercent: -35 });
+        // console sinks and recedes with the scroll, never fading
+        par(consoleRevealRef.current, { yPercent: 48, scale: 0.68 });
 
         return () => {
-          reveal?.scrollTrigger?.kill();
-          reveal?.kill();
           tl.scrollTrigger?.kill();
           tl.kill();
         };
@@ -164,10 +141,6 @@ export default function Hero() {
         });
 
         return () => cleanups.forEach((fn) => fn());
-      });
-
-      mm.add("(prefers-reduced-motion: reduce)", () => {
-        if (consoleRevealRef.current) gsap.set(consoleRevealRef.current, { yPercent: 0 });
       });
     }, root);
     return () => ctx.revert();
@@ -284,7 +257,6 @@ export default function Hero() {
           ref={consoleRevealRef}
           data-dj-console-reveal
           className="will-change-transform"
-          style={{ transform: "translateY(120%)" }}
         >
           <div ref={consoleRef} className="will-change-transform">
             <DjConsole3D className="aspect-[14/5] w-[min(92vw,980px)]" />
@@ -329,13 +301,6 @@ export default function Hero() {
 
               <span data-hero-in data-at="0.55" className="mt-2 block">
                 <span className="sr-only">{EVENT.name}</span>
-                <span
-                  ref={nameRef}
-                  aria-hidden
-                  className="block whitespace-nowrap font-display text-[clamp(2.6rem,9vw,4rem)] font-extrabold leading-[0.92] tracking-[-0.03em] text-white will-change-transform"
-                >
-                  {EVENT.name}
-                </span>
               </span>
 
               <p

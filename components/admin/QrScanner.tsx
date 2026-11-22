@@ -12,6 +12,7 @@ import {
   ScanLine,
   StopCircle,
 } from "lucide-react";
+import { usePageCinematics } from "@/components/cinematic/usePageCinematics";
 
 type Stats = { total: number; used: number; remaining: number };
 type Ticket = {
@@ -63,6 +64,9 @@ export default function QrScanner() {
   const rafRef = useRef(0);
   const pausedRef = useRef(false);
   const busyRef = useRef(false);
+
+  const rootRef = useRef<HTMLElement | null>(null);
+  usePageCinematics(rootRef);
 
   const loadStats = useCallback(async (activeToken: string) => {
     try {
@@ -236,39 +240,60 @@ export default function QrScanner() {
 
   if (!unlocked) {
     return (
-      <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-5 py-20">
-        <form onSubmit={unlock} className="border border-white/12 bg-forest/50 p-7">
+      <section
+        ref={rootRef}
+        data-ghost="SCAN"
+        className="page-shell flex items-center justify-center px-5 py-16"
+      >
+        <form
+          onSubmit={unlock}
+          className="page-panel card-sheen w-full max-w-md p-7"
+          style={{ borderTopColor: "rgba(182,255,0,0.5)" }}
+        >
           <span className="kicker text-acid">Restricted</span>
-          <h1 className="mt-3 text-4xl">ENTRY SCANNER</h1>
-          <p className="mt-3 text-sm text-mist">
-            Enter the admin token from <code className="text-acid">ADMIN_TOKEN</code>.
+          <h1 className="text-metallic-sheen mt-3 font-display text-[clamp(2.4rem,7vw,3.2rem)] leading-none">
+            ENTRY SCANNER
+          </h1>
+          <p className="mt-4 text-sm text-mist">
+            Enter the admin token from <code className="font-mono text-acid">ADMIN_TOKEN</code>.
           </p>
+          <div className="mt-6 h-px bg-gradient-to-r from-acid/60 via-white/10 to-transparent" />
           <input
             type="password"
             value={draftToken}
             onChange={(e) => setDraftToken(e.target.value)}
             placeholder="Admin token"
-            className="mt-5 w-full border border-white/15 bg-abyss/70 px-4 py-3.5 text-bone outline-none focus:border-acid"
+            className="mt-6 w-full border border-white/10 bg-abyss/70 px-4 py-3.5 font-mono text-sm text-bone outline-none transition-colors placeholder:text-mist/50 focus:border-acid"
           />
-          {error && <p className="mt-3 text-sm text-[#ff7a6b]">{error}</p>}
-          <button type="submit" className="btn-acid mt-5 w-full px-6 py-3.5 text-[0.7rem]">
+          {error && (
+            <p className="mt-3 border-l-2 border-[#ff7a6b]/60 pl-3 text-sm text-[#ff7a6b]">
+              {error}
+            </p>
+          )}
+          <button type="submit" className="btn-acid mt-6 w-full px-6 py-3.5 text-[0.7rem]">
             <KeyRound className="h-4 w-4" />
             Unlock scanner
           </button>
         </form>
-      </div>
+      </section>
     );
   }
 
   const style = outcome ? KIND_STYLE[outcome.kind] : null;
 
   return (
-    <div className="mx-auto flex min-h-screen w-full max-w-md flex-col px-4 pb-10 pt-6">
+    <section
+      ref={rootRef}
+      data-ghost="SCAN"
+      className="page-shell mx-auto flex min-h-screen w-full max-w-md flex-col px-4 pb-10 pt-6"
+    >
       {/* header + remaining counter */}
-      <div className="flex items-center justify-between border-b border-white/10 pb-4">
+      <div data-page-head className="flex items-center justify-between border-b border-white/10 pb-4">
         <div>
           <span className="kicker text-acid">ZANTA EVENTS</span>
-          <h1 className="mt-1.5 text-2xl leading-none">ENTRY SCANNER</h1>
+          <h1 className="text-metallic-sheen mt-1.5 font-display text-2xl leading-none">
+            ENTRY SCANNER
+          </h1>
         </div>
         <button
           type="button"
@@ -280,37 +305,52 @@ export default function QrScanner() {
         </button>
       </div>
 
-      <div className="mt-4 grid grid-cols-3 gap-px border border-white/10 bg-white/10 text-center">
-        <div className="bg-forest/70 px-2 py-3">
+      <div
+        data-page-reveal
+        className="page-panel mt-4 grid grid-cols-3 gap-px text-center"
+        style={{ borderTopColor: "rgba(182,255,0,0.4)" }}
+      >
+        <div className="bg-abyss/50 px-2 py-3">
           <p className="font-display text-3xl leading-none text-acid tabular-nums">
             {stats ? stats.remaining : "—"}
           </p>
-          <p className="mt-1.5 text-[0.5rem] font-semibold uppercase tracking-[0.2em] text-mist">
+          <p className="mt-2 text-[0.5rem] font-semibold uppercase tracking-[0.2em] text-acid">
             Left to scan
           </p>
         </div>
-        <div className="bg-forest/70 px-2 py-3">
+        <div className="bg-abyss/50 px-2 py-3">
           <p className="font-display text-3xl leading-none tabular-nums">
             {stats ? stats.used : "—"}
           </p>
-          <p className="mt-1.5 text-[0.5rem] font-semibold uppercase tracking-[0.2em] text-mist">
+          <p className="mt-2 text-[0.5rem] font-semibold uppercase tracking-[0.2em] text-mist">
             Scanned
           </p>
         </div>
-        <div className="bg-forest/70 px-2 py-3">
+        <div className="bg-abyss/50 px-2 py-3">
           <p className="font-display text-3xl leading-none tabular-nums">
             {stats ? stats.total : "—"}
           </p>
-          <p className="mt-1.5 text-[0.5rem] font-semibold uppercase tracking-[0.2em] text-mist">
+          <p className="mt-2 text-[0.5rem] font-semibold uppercase tracking-[0.2em] text-mist">
             Issued
           </p>
         </div>
       </div>
 
       {/* result or viewfinder */}
-      <div className="mt-4">
+      <div data-page-reveal className="mt-4">
         {outcome && style ? (
-          <div className={`border-2 ${style.border} bg-forest/60 p-6 text-center`}>
+          <div
+            className={`page-panel card-sheen p-6 text-center ${style.border}`}
+            style={{
+              border: `2px solid ${
+                outcome.kind === "valid"
+                  ? "#b6ff00"
+                  : outcome.kind === "used"
+                    ? "#ffc53d"
+                    : "#ff7a6b"
+              }`,
+            }}
+          >
             {outcome.kind === "valid" && (
               <CheckCircle2 className={`mx-auto h-14 w-14 ${style.text}`} />
             )}
@@ -318,7 +358,27 @@ export default function QrScanner() {
               <AlertTriangle className={`mx-auto h-14 w-14 ${style.text}`} />
             )}
             {outcome.kind === "invalid" && <Ban className={`mx-auto h-14 w-14 ${style.text}`} />}
-            <p className={`mt-3 font-display text-[clamp(2rem,9vw,3rem)] leading-none ${style.text}`}>
+            <p
+              className={`chip mt-4 inline-block ${outcome.kind === "valid" ? "chip-acid" : ""}`}
+              style={{
+                fontFamily: "var(--font-display)",
+                fontSize: "clamp(1.8rem,8vw,2.8rem)",
+                letterSpacing: "0.06em",
+                padding: "0.3rem 0.9rem",
+                color:
+                  outcome.kind === "valid"
+                    ? "#b6ff00"
+                    : outcome.kind === "used"
+                      ? "#ffc53d"
+                      : "#ff7a6b",
+                borderColor:
+                  outcome.kind === "valid"
+                    ? "rgba(182,255,0,0.5)"
+                    : outcome.kind === "used"
+                      ? "rgba(255,197,61,0.5)"
+                      : "rgba(255,122,107,0.5)",
+              }}
+            >
               {style.label}
             </p>
             {outcome.ticket && (
@@ -353,7 +413,7 @@ export default function QrScanner() {
             </button>
           </div>
         ) : (
-          <div className="relative aspect-[4/3] w-full overflow-hidden border border-white/10 bg-black">
+          <div className="relative aspect-[4/3] w-full overflow-hidden border border-white/10 bg-abyss shadow-[0_30px_80px_-45px_rgba(0,0,0,0.95)]">
             <video
               ref={videoRef}
               playsInline
@@ -363,21 +423,29 @@ export default function QrScanner() {
             />
             {!cameraOn && (
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-center">
-                <Camera className="h-10 w-10 text-mist/60" />
+                <Camera className="h-10 w-10 text-acid/70" />
                 <p className="px-6 text-sm text-mist">
                   Start the camera to scan a ticket QR code, or enter the ID manually below.
                 </p>
               </div>
             )}
             {cameraOn && (
-              <div className="pointer-events-none absolute inset-6 border border-acid/40" />
+              <div className="pointer-events-none absolute inset-6 border border-acid/50" />
             )}
           </div>
         )}
       </div>
 
-      {cameraError && <p className="mt-3 text-sm text-[#ffc53d]">{cameraError}</p>}
-      {error && <p className="mt-3 text-sm text-[#ff7a6b]">{error}</p>}
+      {cameraError && (
+        <p className="mt-3 border-l-2 border-[#ffc53d]/60 pl-3 text-sm text-[#ffc53d]">
+          {cameraError}
+        </p>
+      )}
+      {error && (
+        <p className="mt-3 border-l-2 border-[#ff7a6b]/60 pl-3 text-sm text-[#ff7a6b]">
+          {error}
+        </p>
+      )}
 
       {/* camera toggle */}
       {!outcome && (
@@ -402,18 +470,17 @@ export default function QrScanner() {
 
       {/* manual entry */}
       <form
+        data-page-reveal
         onSubmit={(e) => {
           e.preventDefault();
           const value = manualId.trim();
           if (!value || busy) return;
           void submit(value, "manual");
         }}
-        className="mt-4 border border-white/10 bg-forest/40 p-4"
+        className="page-panel mt-4 p-4"
+        style={{ borderTopColor: "rgba(182,255,0,0.35)" }}
       >
-        <label
-          htmlFor="manual-ticket-id"
-          className="text-[0.55rem] font-semibold uppercase tracking-[0.26em] text-mist"
-        >
+        <label htmlFor="manual-ticket-id" className="kicker text-acid">
           Manual ticket ID
         </label>
         <div className="mt-2 flex gap-2">
@@ -425,7 +492,7 @@ export default function QrScanner() {
             autoCapitalize="characters"
             autoCorrect="off"
             spellCheck={false}
-            className="min-w-0 flex-1 border border-white/15 bg-abyss/70 px-3 py-3 font-mono text-sm uppercase text-bone outline-none focus:border-acid"
+            className="min-w-0 flex-1 border border-white/10 bg-abyss/70 px-3 py-3 font-mono text-sm uppercase text-bone outline-none transition-colors placeholder:text-mist/50 focus:border-acid"
           />
           <button
             type="submit"
@@ -437,10 +504,10 @@ export default function QrScanner() {
         </div>
       </form>
 
-      <p className="mt-auto pt-6 text-center text-[0.55rem] uppercase tracking-[0.24em] text-mist/50">
+      <p className="kicker mt-auto pt-6 text-center text-[0.55rem] text-mist/50">
         One ticket · one person · one scan
       </p>
-    </div>
+    </section>
   );
 }
 
