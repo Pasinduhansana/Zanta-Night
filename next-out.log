@@ -6,12 +6,17 @@
 - Local:         http://localhost:3100
 - Network:       http://192.168.137.1:3100
 - Environments: .env.local
-✓ Ready in 1632ms
-✓ Running next.config.ts took 149ms
+✓ Ready in 1055ms
+✓ Running next.config.ts took 91ms
 - Cache Components enabled
 - Partial Prefetching enabled
 
- GET / 200 in 1594ms (next.js: 561ms, application-code: 1034ms)
- GET / 200 in 971ms (next.js: 10ms, application-code: 961ms)
- GET /api/event 200 in 2.3s (next.js: 2ms, application-code: 2.3s)
- GET /api/event 200 in 4.1s (next.js: 134ms, application-code: 3.9s)
+○ Compiling / ...
+ GET / 200 in 1148ms (next.js: 418ms, application-code: 729ms)
+ GET / 200 in 143ms (next.js: 3ms, application-code: 140ms)
+ GET / 200 in 147ms (next.js: 3ms, application-code: 144ms)
+ GET / 200 in 142ms (next.js: 1.6ms, application-code: 140ms)
+ GET /api/event 200 in 3.0s (next.js: 225ms, application-code: 2.7s)
+ GET /api/event 200 in 1513ms (next.js: 2ms, application-code: 1511ms)
+ GET /api/event 200 in 1173ms (next.js: 4ms, application-code: 1169ms)
+ GET /api/event 200 in 1260ms (next.js: 2ms, application-code: 1258ms)
