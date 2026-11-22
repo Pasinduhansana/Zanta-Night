@@ -121,8 +121,16 @@ export const en = {
     endOfStrip: "End of the strip",
     keepScrolling: "Keep scrolling",
   },
+  details: {
+    section: "04 — Event details",
+    headingTop: "ONE NIGHT.",
+    headingBottom: "EVERYTHING YOU NEED.",
+    note: "The date, the doors, the destination — the rest you feel on the floor.",
+    cta: "Get tickets",
+  },
+
   sponsors: {
-    section: "04 — Partners",
+    section: "05 — Partners",
     sub: "Organizer & main sponsors",
     organizedBy: "Organized by",
     blurb:
@@ -135,7 +143,7 @@ export const en = {
   },
 
   tickets: {
-    section: "05 — Tickets",
+    section: "06 — Tickets",
     generalEntry: "General entry",
     priceNote: (name: string, subtitle: string, date: string, time: string) =>
       `One price, one pass. ${name} — ${subtitle} on ${date}, ${time}.`,

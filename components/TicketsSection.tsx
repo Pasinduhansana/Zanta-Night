@@ -48,6 +48,14 @@ export default function TicketsSection() {
         stagger: 0.1,
         scrollTrigger: { trigger: root, start: "top 70%" },
       });
+      gsap.from("[data-ticket-price]", {
+        scale: 1.16,
+        opacity: 0,
+        filter: "blur(10px)",
+        duration: 1.3,
+        ease: "power4.out",
+        scrollTrigger: { trigger: root, start: "top 62%" },
+      });
     }, root);
     return () => ctx.revert();
   }, []);
@@ -70,6 +78,42 @@ export default function TicketsSection() {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(75%_60%_at_50%_100%,rgba(0,143,85,.28),transparent_72%)]"
       />
 
+      {/* dramatic lighting behind the offer */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[62vh] w-[86vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(182,255,0,.13),transparent_66%)] blur-2xl pulse-slow"
+      />
+      <span
+        aria-hidden
+        className="beam"
+        style={
+          {
+            "--x": "18%",
+            "--r1": "-20deg",
+            "--r2": "-6deg",
+            "--dur": "13s",
+            "--delay": "0.4s",
+            "--peak": "0.34",
+            "--w": "2px",
+          } as React.CSSProperties
+        }
+      />
+      <span
+        aria-hidden
+        className="beam"
+        style={
+          {
+            "--x": "84%",
+            "--r1": "16deg",
+            "--r2": "30deg",
+            "--dur": "15s",
+            "--delay": "2.6s",
+            "--peak": "0.3",
+            "--w": "3px",
+          } as React.CSSProperties
+        }
+      />
+
       <div className="relative w-full px-8 sm:px-14 lg:px-20">
         <div className="flex items-center justify-between gap-6 border-b border-white/10 pb-5">
           <span className="kicker text-acid">{t.tickets.section}</span>
@@ -88,7 +132,10 @@ export default function TicketsSection() {
             />
             <div className="relative">
               <span className="kicker text-acid">{t.tickets.generalEntry}</span>
-              <p className="mt-4 font-display text-[clamp(4rem,12vw,9rem)] leading-[0.85] text-metallic">
+              <p
+                data-ticket-price
+                className="mt-4 font-display text-[clamp(4rem,12vw,9rem)] leading-[0.85] text-metallic will-change-transform"
+              >
                 {EVENT.ticket.priceLabel}
               </p>
               <p className="mt-3 text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-acid">

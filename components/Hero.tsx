@@ -41,45 +41,64 @@ export default function Hero() {
   const bgRef = useRef<HTMLDivElement | null>(null);
   const djRef = useRef<HTMLDivElement | null>(null);
   const contentRef = useRef<HTMLDivElement | null>(null);
+  const cueRef = useRef<HTMLDivElement | null>(null);
+  const wipeRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
     const ctx = gsap.context(() => {
-      if (bgRef.current) {
-        gsap.to(bgRef.current, {
-          yPercent: 12,
-          scale: 1.08,
-          opacity: 0.18,
-          ease: "none",
-          scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: true },
+      const mm = gsap.matchMedia();
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        // entrance — deck rises into place
+        if (djRef.current) {
+          gsap.from(djRef.current, {
+            y: 120,
+            rotateX: 16,
+            opacity: 0,
+            duration: 1.5,
+            delay: 0.25,
+            ease: "power4.out",
+          });
+        }
+
+        // cinematic scroll: camera pushes into the crowd while the hero pins
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: root,
+            start: "top top",
+            end: "+=150%",
+            pin: true,
+            scrub: 0.7,
+            anticipatePin: 1,
+          },
         });
-      }
-      if (djRef.current) {
-        gsap.from(djRef.current, {
-          y: 120,
-          rotateX: 16,
-          opacity: 0,
-          duration: 1.5,
-          delay: 0.25,
-          ease: "power4.out",
-        });
-        gsap.to(djRef.current, {
-          yPercent: 18,
-          rotateZ: -2,
-          opacity: 0,
-          ease: "none",
-          scrollTrigger: { trigger: root, start: "top top", end: "70% top", scrub: true },
-        });
-      }
-      if (contentRef.current) {
-        gsap.to(contentRef.current, {
-          yPercent: -8,
-          opacity: 0.15,
-          ease: "none",
-          scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: true },
-        });
-      }
+
+        tl.to(bgRef.current, { scale: 1.6, yPercent: 8, ease: "none" }, 0)
+          .to(
+            contentRef.current,
+            { yPercent: -14, opacity: 0, ease: "none" },
+            0,
+          )
+          .to(
+            djRef.current,
+            { yPercent: -34, scale: 1.45, opacity: 0, ease: "none" },
+            0,
+          )
+          .to(cueRef.current, { opacity: 0, ease: "none" }, 0)
+          .fromTo(
+            wipeRef.current,
+            { scaleY: 0 },
+            { scaleY: 1, ease: "none" },
+            0.55,
+          );
+
+        return () => {
+          tl.scrollTrigger?.kill();
+          tl.kill();
+        };
+      });
     }, root);
     return () => ctx.revert();
   }, []);
@@ -264,6 +283,7 @@ export default function Hero() {
 
       {/* scroll cue */}
       <div
+        ref={cueRef}
         aria-hidden
         className="fade-up absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 lg:flex"
         style={{ ["--d" as string]: "2s" }}
@@ -271,6 +291,13 @@ export default function Hero() {
         <span className="text-[0.55rem] uppercase tracking-[0.4em] text-mist">{t.hero.scroll}</span>
         <span className="scroll-cue h-10 w-px bg-gradient-to-b from-acid to-transparent" />
       </div>
+
+      {/* cinematic wipe into the next scene */}
+      <div
+        ref={wipeRef}
+        aria-hidden
+        className="pointer-events-none absolute inset-0 z-20 origin-bottom scale-y-0 bg-[linear-gradient(to_top,#001a14_46%,rgba(182,255,0,.18)_74%,transparent_100%)]"
+      />
     </section>
   );
 }

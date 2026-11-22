@@ -123,8 +123,16 @@ export const si: Dict = {
     endOfStrip: "පටිය අවසන්",
     keepScrolling: "දිගටම අනුචලනය කරන්න",
   },
+  details: {
+    section: "04 — Event details",
+    headingTop: "ONE NIGHT.",
+    headingBottom: "EVERYTHING YOU NEED.",
+    note: "The date, the doors, the destination — the rest you feel on the floor.",
+    cta: "ටිකට් ගන්න",
+  },
+
   sponsors: {
-    section: "04 — Partners",
+    section: "05 — Partners",
     sub: "සංවිධායක සහ ප්‍රධාන අනුග්‍රාහකයන්",
     organizedBy: "සංවිධානය කරනු ලබන්නේ",
     blurb:
@@ -137,7 +145,7 @@ export const si: Dict = {
   },
 
   tickets: {
-    section: "05 — Tickets",
+    section: "06 — Tickets",
     generalEntry: "General entry",
     priceNote: (name: string, subtitle: string, date: string, time: string) =>
       `One price, one pass. ${name} — ${subtitle} on ${date}, ${time}.`,

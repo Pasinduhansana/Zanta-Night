@@ -58,6 +58,25 @@ export default function Navbar() {
     () => false,
   );
 
+  // hide the bar while scrolling down, bring it back on the way up
+  const [hidden, setHidden] = useState(false);
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (open) {
+        setHidden(false);
+      } else if (y > 160 && y > last + 8) {
+        setHidden(true);
+      } else if (y < last - 8 || y <= 160) {
+        setHidden(false);
+      }
+      last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [open]);
+
   // Close the menu when the route changes (render-phase adjustment).
   const [lastPath, setLastPath] = useState(pathname);
   if (lastPath !== pathname) {
@@ -79,6 +98,7 @@ export default function Navbar() {
       <header
         className={[
           "fixed inset-x-0 top-0 z-50 transition-all duration-500",
+          hidden ? "-translate-y-full" : "translate-y-0",
           scrolled
             ? "bg-abyss/85 backdrop-blur-xl border-b border-white/10 py-3"
             : "bg-transparent py-5 border-b border-transparent",

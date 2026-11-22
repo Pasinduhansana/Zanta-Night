@@ -111,6 +111,7 @@ export default function Experience() {
       <div ref={pinRef} className="relative mt-10 sm:mt-14">
         <div
           ref={viewportRef}
+          data-lenis-prevent
           className="no-scrollbar h-[74vh] min-h-[440px] snap-x snap-mandatory overflow-x-auto lg:h-[78vh] lg:overflow-hidden"
         >
           <div ref={trackRef} className="flex h-full w-max will-change-transform">
