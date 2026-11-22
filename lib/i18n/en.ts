@@ -30,7 +30,7 @@ export const en = {
     explore: "Explore the experience",
     scroll: "Scroll",
     poster: {
-      quote: "“Where food, sound and the night become one.”",
+      quote: "Where food, sound and the night become one",
       lead: "Food Festival &",
       highlight: "DJ Party",
       tail: "One Epic Night",

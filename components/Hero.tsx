@@ -215,7 +215,7 @@ export default function Hero() {
       {/* ------------------------------------------- green script — "Night" */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-[33%] z-[1] flex justify-center sm:top-[21%]"
+        className="pointer-events-none absolute inset-x-0 top-[33%] z-[1] flex justify-center sm:top-[17%]"
       >
         <div
           ref={scriptRef}
@@ -313,11 +313,11 @@ export default function Hero() {
                 data-at="0.45"
                 className="flex flex-wrap items-baseline gap-x-3 gap-y-1.5 font-medium uppercase tracking-[0.04em] text-bone"
               >
-                <span className="text-[clamp(0.95rem,2.4vw,1.6rem)]">{t.hero.poster.lead}</span>
-                <span className="bg-acid px-2 py-[3px] text-[clamp(0.95rem,2.4vw,1.6rem)] text-abyss">
+                <span className="text-[clamp(0.95rem,2.4vw,1rem)]">{t.hero.poster.lead}</span>
+                <span className="bg-acid px-2 py-[3px] text-[clamp(0.95rem,2.4vw,1rem)] text-abyss">
                   {t.hero.poster.highlight}
                 </span>
-                <span className="text-[clamp(0.95rem,2.4vw,1.6rem)]">{t.hero.poster.tail}</span>
+                <span className="text-[clamp(0.95rem,2.4vw,1rem)]">{t.hero.poster.tail}</span>
               </p>
 
               <span data-hero-in data-at="0.55" className="mt-2 block">
@@ -325,7 +325,7 @@ export default function Hero() {
                 <span
                   ref={nameRef}
                   aria-hidden
-                  className="block whitespace-nowrap font-display text-[clamp(2.6rem,9vw,7.5rem)] font-extrabold leading-[0.92] tracking-[-0.03em] text-white will-change-transform"
+                  className="block whitespace-nowrap font-display text-[clamp(2.6rem,9vw,4rem)] font-extrabold leading-[0.92] tracking-[-0.03em] text-white will-change-transform"
                 >
                   {EVENT.name}
                 </span>
