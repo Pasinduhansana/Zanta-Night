@@ -22,7 +22,7 @@ export const si: Dict = {
     dateShort: "DECEMBER 25",
     dec25Short: "Dec 25",
     yearConfirmed: "CONFIRMED",
-    yearPending: "TO BE ANNOUNCED",
+    yearPending: "2026",
     presents: (organizer: string) => `${organizer} presents`,
   },
 

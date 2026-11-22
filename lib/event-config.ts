@@ -36,7 +36,7 @@ export const EVENT = {
     shortLabel: "DECEMBER 25",
     longLabel: "December 25",
     yearLabel: eventYear ? String(eventYear) : null,
-    yearStatus: eventYear ? "CONFIRMED" : "TO BE ANNOUNCED",
+    yearStatus: eventYear ? "CONFIRMED" : "2026",
   },
 
   time: {

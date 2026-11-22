@@ -199,6 +199,16 @@
   }
 }
 
+/* logo mark — light tracing the hexagon outline */
+@keyframes hex-dash {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+.hex-dash {
+  animation: hex-dash 5s linear infinite;
+}
+
 .fog {
   position: absolute;
   border-radius: 9999px;
