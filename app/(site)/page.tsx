@@ -2,7 +2,6 @@ import Hero from "@/components/Hero";
 import Statement from "@/components/Statement";
 import Intro from "@/components/Intro";
 import Lineup from "@/components/Lineup";
-import Experience from "@/components/Experience";
 import Details from "@/components/Details";
 import Sponsors from "@/components/Sponsors";
 import TicketsSection from "@/components/TicketsSection";
@@ -15,7 +14,6 @@ export default function Home() {
       <Lineup />
       <Statement />
       <Intro />
-      <Experience />
       <Details />
       <Sponsors />
       <TicketsSection />
