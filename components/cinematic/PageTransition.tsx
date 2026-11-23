@@ -13,7 +13,13 @@ export default function PageTransition({ children }: { children: ReactNode }) {
     const tween = gsap.fromTo(
       el,
       { autoAlpha: 0, y: 16 },
-      { autoAlpha: 1, y: 0, duration: 0.7, ease: "power3.out" },
+      {
+        autoAlpha: 1,
+        y: 0,
+        duration: 0.7,
+        ease: "power3.out",
+        onComplete: () => gsap.set(el, { clearProps: "all" }),
+      },
     );
     return () => {
       tween.kill();
@@ -21,9 +27,5 @@ export default function PageTransition({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  return (
-    <div ref={ref} className="will-change-transform">
-      {children}
-    </div>
-  );
+  return <div ref={ref}>{children}</div>;
 }

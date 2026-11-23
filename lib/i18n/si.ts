@@ -75,7 +75,30 @@ export const si: Dict = {
 
   lineup: {
     section: "02 — Lineup",
-    count: "Four performers",
+    count: "Three chapters",
+    timeline: {
+      headingTop: "ONE NIGHT.",
+      headingBottom: "THREE CHAPTERS.",
+      hint: "Scroll to move through the night",
+      food: {
+        time: "3:00 PM – 12:00 AM",
+        title: "Food Festival",
+        description:
+          "Street food fired up from the first hour. Smoke, spice and late-night plates served all the way through to midnight.",
+      },
+      holi: {
+        time: "5:00 PM onwards",
+        title: "Holi Festival",
+        description:
+          "The air turns to colour. Powder clouds rise, the crowd moves together and every moment becomes a photograph.",
+      },
+      dj: {
+        time: "6:00 PM onwards",
+        title: "DJ Night",
+        description:
+          "The decks take over. Warm-up rolls into peak-hour sets and the dance floor stays alive until the final track.",
+      },
+    },
     headingTop: "FOUR NAMES.",
     headingBottom: "ONE NIGHT.",
     intro: (names: string) =>

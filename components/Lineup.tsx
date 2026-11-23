@@ -3,120 +3,138 @@
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRight, MoveDown } from "lucide-react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
-import { EVENT } from "@/lib/event-config";
 import { useT } from "@/components/providers/LanguageProvider";
-import { ArrowUpRight } from "lucide-react";
+import { EVENT } from "@/lib/event-config";
 
-const HORIZONTAL_QUERY = "(min-width: 1024px) and (prefers-reduced-motion: no-preference)";
-
-const subscribeHorizontal = (onChange: () => void) => {
-  const mq = window.matchMedia(HORIZONTAL_QUERY);
+const REDUCE_QUERY = "(prefers-reduced-motion: reduce)";
+const subscribeReduce = (onChange: () => void) => {
+  const mq = window.matchMedia(REDUCE_QUERY);
   mq.addEventListener("change", onChange);
   return () => mq.removeEventListener("change", onChange);
 };
-const getHorizontal = () => window.matchMedia(HORIZONTAL_QUERY).matches;
+const getReduce = () => window.matchMedia(REDUCE_QUERY).matches;
 
 /**
- * Section 4 — the lineup as a pinned horizontal sequence of full-screen
- * artist scenes (vertical stack on small screens / reduced motion).
+ * Section 2 — three cinematic chapters revealed sequentially by scroll:
+ * Food Festival → Holi Festival → DJ Night.
  */
 export default function Lineup() {
   const t = useT();
+  const reduced = useSyncExternalStore(subscribeReduce, getReduce, () => false);
   const rootRef = useRef<HTMLElement | null>(null);
   const pinRef = useRef<HTMLDivElement | null>(null);
-  const trackRef = useRef<HTMLDivElement | null>(null);
-  const headRef = useRef<HTMLDivElement | null>(null);
-  const horizontal = useSyncExternalStore(subscribeHorizontal, getHorizontal, () => false);
+  const progressRef = useRef<HTMLDivElement | null>(null);
+
+  const timeline = t.lineup.timeline;
+  const stages = [
+    {
+      image: "/images/lineup/food.jpg",
+      accent: "rgba(255,170,50,.28)",
+      ...timeline.food,
+    },
+    {
+      image: "/images/lineup/holi.jpg",
+      accent: "rgba(255,60,150,.3)",
+      ...timeline.holi,
+    },
+    {
+      image: "/images/lineup/dj.jpg",
+      accent: "rgba(0,143,85,.32)",
+      ...timeline.dj,
+    },
+  ];
 
   useEffect(() => {
     const root = rootRef.current;
     const pin = pinRef.current;
-    const track = trackRef.current;
-    if (!root || !pin || !track) return;
+    if (!root || !pin || reduced) return;
 
     const ctx = gsap.context(() => {
-      if (headRef.current) {
-        gsap.from(headRef.current.children, {
-          y: 46,
-          opacity: 0,
-          duration: 1,
-          ease: "power3.out",
-          stagger: 0.12,
-          scrollTrigger: { trigger: headRef.current, start: "top 84%" },
-        });
-      }
+      const panels = gsap.utils.toArray<HTMLElement>("[data-stage]");
+      const dots = gsap.utils.toArray<HTMLElement>("[data-stage-dot]");
 
-      const panels = gsap.utils.toArray<HTMLElement>("[data-artist]");
+      gsap.set(panels[0], { autoAlpha: 1, clipPath: "inset(0% 0% 0% 0%)" });
+      gsap.set(panels.slice(1), {
+        autoAlpha: 0,
+        clipPath: "inset(100% 0% 0% 0%)",
+      });
+      panels.forEach((panel, i) => {
+        const img = panel.querySelector("[data-stage-img]");
+        if (img) gsap.set(img, { scale: i === 0 ? 1.08 : 1.32 });
+      });
 
-      if (horizontal) {
-        // pinned horizontal journey with per-panel reveals
-        const distance = () => Math.max(1, track.scrollWidth - window.innerWidth);
-        const tween = gsap.to(track, {
-          x: () => -distance(),
-          ease: "none",
-          scrollTrigger: {
-            trigger: pin,
-            start: "top top",
-            end: () => `+=${distance()}`,
-            pin: true,
-            scrub: 0.75,
-            anticipatePin: 1,
-            invalidateOnRefresh: true,
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: pin,
+          start: "top top",
+          end: `+=${panels.length * 110}%`,
+          scrub: 0.85,
+          pin: true,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          refreshPriority: 1,
+        },
+      });
+
+      for (let i = 1; i < panels.length; i++) {
+        const at = i - 1;
+        const outgoing = panels[i - 1];
+        const incoming = panels[i];
+
+        tl.to(
+          outgoing,
+          {
+            autoAlpha: 0,
+            scale: 0.96,
+            filter: "blur(8px)",
+            duration: 0.85,
+            ease: "power2.inOut",
           },
-        });
-
-        panels.forEach((panel) => {
-          const img = panel.querySelector("[data-artist-img]");
-          const name = panel.querySelector("[data-artist-name]");
-          if (img) {
-            gsap.fromTo(
-              img,
-              { scale: 1.25 },
-              {
-                scale: 1,
-                ease: "none",
-                scrollTrigger: {
-                  trigger: panel,
-                  containerAnimation: tween,
-                  start: "left right",
-                  end: "center center",
-                  scrub: true,
-                },
-              },
-            );
-          }
-          if (name) {
-            gsap.fromTo(
-              name,
-              { yPercent: 45, opacity: 0 },
-              {
-                yPercent: 0,
-                opacity: 1,
-                ease: "power2.out",
-                scrollTrigger: {
-                  trigger: panel,
-                  containerAnimation: tween,
-                  start: "left 80%",
-                  end: "left 40%",
-                  scrub: true,
-                },
-              },
-            );
-          }
-        });
-      } else {
-        // vertical stack — entrances only
-        panels.forEach((panel) => {
-          gsap.from(panel, {
-            y: 70,
-            opacity: 0,
-            duration: 1,
-            ease: "power3.out",
-            scrollTrigger: { trigger: panel, start: "top 82%" },
-          });
-        });
+          at,
+        )
+          .to(
+            outgoing.querySelector("[data-stage-img]"),
+            { scale: 1.18, duration: 1, ease: "none" },
+            at,
+          )
+          .fromTo(
+            incoming,
+            { autoAlpha: 0, clipPath: "inset(100% 0% 0% 0%)" },
+            {
+              autoAlpha: 1,
+              clipPath: "inset(0% 0% 0% 0%)",
+              duration: 0.85,
+              ease: "power2.inOut",
+            },
+            at + 0.12,
+          )
+          .fromTo(
+            incoming.querySelector("[data-stage-img]"),
+            { scale: 1.32 },
+            { scale: 1.04, duration: 1.2, ease: "none" },
+            at + 0.12,
+          )
+          .fromTo(
+            incoming.querySelectorAll("[data-stage-copy] > *"),
+            { y: 54, opacity: 0 },
+            { y: 0, opacity: 1, stagger: 0.08, duration: 0.7, ease: "power3.out" },
+            at + 0.35,
+          )
+          .to(dots[i - 1], { backgroundColor: "rgba(200,210,206,.35)", scale: 1, duration: 0.4 }, at + 0.3)
+          .to(dots[i], { backgroundColor: "#b6ff00", scale: 1.5, duration: 0.4 }, at + 0.3);
       }
+
+      if (progressRef.current) {
+        tl.fromTo(progressRef.current, { scaleY: 0 }, { scaleY: 1, ease: "none", duration: 2 }, 0);
+      }
+      tl.to({}, { duration: 0.4 });
+
+      return () => {
+        tl.scrollTrigger?.kill();
+        tl.kill();
+      };
     }, root);
 
     const refresh = () => ScrollTrigger.refresh();
@@ -125,140 +143,117 @@ export default function Lineup() {
       window.removeEventListener("load", refresh);
       ctx.revert();
     };
-  }, [horizontal]);
-
-  const marqueeItems = [
-    ...EVENT.performers.map((p) => p.name),
-    `${EVENT.date.shortLabel}`,
-    EVENT.subtitle.toUpperCase(),
-    `${EVENT.ticket.priceLabel} ENTRY`,
-  ];
+  }, [reduced]);
 
   return (
-    <section id="lineup" ref={rootRef} className="grain relative overflow-hidden py-24 sm:py-36">
+    <section id="lineup" ref={rootRef} className="grain relative bg-abyss">
+      {/* ------------------------------------------------------------- intro */}
+      <div className="relative w-full px-6 pt-24 sm:px-14 sm:pt-32 lg:px-20">
+        <div className="flex items-center justify-between gap-6 border-b border-white/10 pb-5">
+          <span className="kicker text-acid">{t.lineup.section}</span>
+          <span className="kicker text-mist">{t.lineup.count}</span>
+        </div>
+        <div className="mt-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <h2 className="text-[clamp(2.6rem,7.5vw,6.5rem)] leading-[0.9] tracking-tight">
+            {timeline.headingTop}
+            <span className="block text-metallic-sheen">{timeline.headingBottom}</span>
+          </h2>
+          <p className="flex items-center gap-3 text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-mist lg:pb-3">
+            <MoveDown className="h-4 w-4 text-acid" />
+            {timeline.hint}
+          </p>
+        </div>
+      </div>
+
+      {/* ------------------------------------------------- pinned stage deck */}
       <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_45%_at_10%_20%,rgba(0,143,85,.18),transparent_70%)]"
-      />
-
-      <div className="relative w-full px-8 sm:px-14 lg:px-20">
-        <div ref={headRef}>
-          <div className="flex items-center justify-between gap-6 border-b border-white/10 pb-5">
-            <span className="kicker text-acid">{t.lineup.section}</span>
-            <span className="kicker text-mist">{t.lineup.count}</span>
-          </div>
-
-          <div className="mt-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <h2 className="text-[clamp(2.6rem,7.5vw,6.5rem)] leading-[0.9] tracking-tight">
-              {t.lineup.headingTop}
-              <span className="block text-metallic-sheen">{t.lineup.headingBottom}</span>
-            </h2>
-            <p className="max-w-sm text-mist lg:pb-3">
-              {t.lineup.intro(EVENT.performers.map((p) => p.name).join(", "))}
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* ------------------------------------------------- horizontal stage */}
-      <div ref={pinRef} className="relative mt-12 sm:mt-16">
-        <div
-          ref={trackRef}
-          className={`flex flex-col ${horizontal ? "will-change-transform lg:h-[86vh] lg:w-max lg:flex-row" : ""}`}
-        >
-          {EVENT.performers.map((artist) => (
-            <article
-              key={artist.slug}
-              data-artist
-              className={`relative h-[74vh] min-h-[480px] w-full shrink-0 overflow-hidden border-b border-white/10 ${
-                horizontal ? "lg:h-full lg:w-[86vw] lg:border-b-0 lg:border-r lg:border-white/10 xl:w-[78vw]" : ""
-              }`}
-            >
-              {/* plate */}
-              <div className="absolute inset-0 overflow-hidden">
-                <Image
-                  src={artist.backgroundImage}
-                  alt=""
-                  fill
-                  aria-hidden
-                  data-artist-img
-                  sizes="(max-width: 1024px) 100vw, 86vw"
-                  className="object-cover opacity-55 will-change-transform"
-                  onError={(e) => {
-                    e.currentTarget.style.display = "none";
-                  }}
-                />
-                <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(0,26,20,.94),rgba(0,26,20,.35)_55%,rgba(0,16,12,.7))]" />
-                <div className="absolute inset-0 bg-[radial-gradient(70%_60%_at_80%_90%,rgba(0,143,85,.35),transparent_65%)]" />
-              </div>
-
-              {/* artist cut-out */}
-              <div className="pointer-events-none absolute bottom-0 right-0 h-[68%] w-[74%] sm:w-[58%] lg:h-[84%] lg:w-[42%]">
-                <Image
-                  src={artist.image}
-                  alt={`${artist.name} — festival performer`}
-                  fill
-                  sizes="(max-width: 1024px) 74vw, 42vw"
-                  className="object-contain object-bottom drop-shadow-[0_24px_60px_rgba(0,0,0,.55)]"
-                  onError={(e) => {
-                    e.currentTarget.style.display = "none";
-                  }}
-                />
-              </div>
-
-              {/* content */}
-              <div className="relative flex h-full flex-col justify-between p-7 sm:p-10 lg:p-14">
-                <div className="flex items-start justify-between gap-4">
-                  <span className="font-display text-[clamp(3rem,7vw,6.5rem)] leading-none text-hollow-acid">
-                    {artist.index}
-                  </span>
-                  <span className="chip chip-acid">{t.event.dec25Short}</span>
-                </div>
-
-                <div data-artist-name className="max-w-[62%] will-change-transform">
-                  <p className="kicker text-acid">{t.lineup.performer}</p>
-                  <h3 className="mt-3 text-[clamp(2.6rem,7.5vw,7rem)] leading-[0.85] tracking-tight">
-                    {artist.name}
-                  </h3>
-                  <div className="mt-4 flex items-center gap-4">
-                    <span className="h-px w-12 bg-acid/70" />
-                    <p className="text-[0.72rem] font-semibold uppercase tracking-[0.24em] text-mist sm:text-sm">
-                      {t.lineup.lines[artist.slug]}
-                    </p>
-                  </div>
-                  <span className="mt-5 inline-flex items-center gap-2 text-[0.66rem] font-semibold uppercase tracking-[0.26em] text-bone/80">
-                    {EVENT.name}
-                    <ArrowUpRight className="h-3.5 w-3.5 text-acid" />
-                  </span>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-
-      {/* --------------------------------------------------------- marquee */}
-      <div className="relative mt-16 overflow-hidden border-y border-white/10 bg-forest/40 py-4">
-        <div className="marquee-track gap-8">
-          {[0, 1].map((dup) => (
-            <div key={dup} className="flex shrink-0 items-center gap-8 pr-8">
-              {marqueeItems.map((item, i) => (
-                <span key={`${dup}-${i}`} className="flex items-center gap-8">
-                  <span className="font-display text-2xl tracking-wide text-bone sm:text-3xl">
-                    {item}
-                  </span>
-                  <span className="h-1.5 w-1.5 rotate-45 bg-acid" />
-                </span>
-              ))}
+        ref={pinRef}
+        className={`relative mt-10 overflow-hidden ${reduced ? "" : "h-svh min-h-[620px]"}`}
+      >
+        {stages.map((stage, i) => (
+          <article
+            key={stage.title}
+            data-stage
+            style={{ opacity: i === 0 ? 1 : 0 }}
+            className={`${
+              reduced ? "relative min-h-[78svh] border-b border-white/10" : "absolute inset-0"
+            } will-change-transform`}
+          >
+            {/* atmospheric image plate */}
+            <div className="absolute inset-0 overflow-hidden">
+              <Image
+                src={stage.image}
+                alt=""
+                fill
+                priority={i === 0}
+                sizes="100vw"
+                data-stage-img
+                className="object-cover will-change-transform"
+                onError={(e) => {
+                  e.currentTarget.style.display = "none";
+                }}
+              />
+              <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(0,26,20,.97),rgba(0,26,20,.38)_58%,rgba(0,26,20,.72))]" />
+              <div
+                className="absolute inset-0"
+                style={{ background: `radial-gradient(72% 58% at 82% 84%, ${stage.accent}, transparent 68%)` }}
+              />
             </div>
-          ))}
-        </div>
-      </div>
 
-      <div className="relative mt-12 w-full px-8 text-center sm:px-14 lg:px-20">
-        <Link href="/booking?qty=1" className="btn-acid px-7 py-4 text-[0.72rem]">
-          {t.lineup.beThere(EVENT.ticket.priceLabel)}
-        </Link>
+            {/* chapter content */}
+            <div className="relative z-10 flex h-full flex-col justify-between px-6 pb-10 pt-8 sm:px-14 sm:pb-14 sm:pt-12 lg:px-20">
+              <div className="flex items-start justify-between gap-4">
+                <span className="font-display text-[clamp(7rem,20vw,19rem)] leading-none text-hollow opacity-40">
+                  0{i + 1}
+                </span>
+                <div className="shrink-0 text-right">
+                  <p className="kicker text-acid">{t.countdown.date}</p>
+                  <p className="mt-2 font-display text-[clamp(0.9rem,2vw,1.5rem)] font-semibold tracking-wide text-bone">
+                    {stage.time}
+                  </p>
+                </div>
+              </div>
+
+              <div data-stage-copy className="max-w-3xl pr-8 sm:pr-14">
+                <div className="flex items-center gap-4">
+                  <span className="h-px w-12 bg-acid/70" />
+                  <span className="kicker text-acid">Chapter 0{i + 1}</span>
+                </div>
+                <h3 className="mt-4 text-[clamp(2.8rem,9vw,8rem)] font-extrabold uppercase leading-[0.86] tracking-tight">
+                  {stage.title}
+                </h3>
+                <p className="mt-5 max-w-lg text-sm leading-relaxed text-mist sm:text-base">
+                  {stage.description}
+                </p>
+                <div className="mt-6 flex flex-wrap items-center gap-4">
+                  <span className="chip chip-acid">{stage.time}</span>
+                  {i === stages.length - 1 && (
+                    <Link href="/booking?qty=1" className="btn-acid px-6 py-3.5 text-[0.7rem]">
+                      {t.lineup.beThere(EVENT.ticket.priceLabel)}
+                      <ArrowUpRight className="h-4 w-4" />
+                    </Link>
+                  )}
+                </div>
+              </div>
+            </div>
+          </article>
+        ))}
+
+        {/* progress rail */}
+        {!reduced && (
+          <div className="pointer-events-none absolute right-5 top-1/2 z-20 flex -translate-y-1/2 flex-col items-center gap-4 sm:right-9">
+            <div className="relative h-24 w-px bg-white/15 sm:h-32">
+              <div ref={progressRef} className="absolute inset-x-0 top-0 h-full origin-top bg-acid" />
+            </div>
+            {stages.map((stage, i) => (
+              <span
+                key={stage.title}
+                data-stage-dot
+                className={`h-1.5 w-1.5 rounded-full ${i === 0 ? "bg-acid" : "bg-mist/35"}`}
+              />
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );
