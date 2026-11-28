@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Image from "next/image";
 import { gsap } from "@/lib/gsap";
 import { EVENT } from "@/lib/event-config";
 
@@ -17,7 +16,6 @@ const LINES = [
  */
 export default function Statement() {
   const rootRef = useRef<HTMLElement | null>(null);
-  const bgRef = useRef<HTMLDivElement | null>(null);
   const headRef = useRef<HTMLDivElement | null>(null);
   const footRef = useRef<HTMLDivElement | null>(null);
 
@@ -69,12 +67,6 @@ export default function Statement() {
             scrub: 0.8,
           },
         });
-        par.fromTo(
-          bgRef.current,
-          { yPercent: -8, scale: 1.16 },
-          { yPercent: 8, scale: 1.04, ease: "none" },
-          0,
-        );
         gsap.utils.toArray<HTMLElement>("[data-st-parallax]").forEach((el, i) => {
           par.to(el, { yPercent: -6 - i * 4, ease: "none" }, 0);
         });
@@ -93,41 +85,8 @@ export default function Statement() {
     <section
       ref={rootRef}
       aria-label="Enter the night"
-      className="grain relative isolate overflow-hidden bg-abyss py-28 sm:py-36 lg:py-44"
+      className="grain relative isolate overflow-hidden bg-[radial-gradient(120%_90%_at_50%_30%,#2a302e_0%,#171c1a_52%,#070b0a_100%)] py-28 sm:py-36 lg:py-44"
     >
-      {/* atmospheric plate */}
-      <div ref={bgRef} className="absolute inset-0 -z-10 origin-center will-change-transform">
-        <Image
-          src={EVENT.images.introCrowd}
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-cover opacity-35 mix-blend-luminosity"
-          onError={(e) => {
-            e.currentTarget.style.display = "none";
-          }}
-        />
-        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(0,26,20,.94),rgba(0,16,12,.45)_48%,rgba(0,26,20,.97))]" />
-        <div className="absolute inset-0 bg-[radial-gradient(75%_60%_at_78%_100%,rgba(0,143,85,.38),transparent_72%)]" />
-        <div className="fog fog-b right-[-14%] top-[6%] h-[38vh] w-[52vw] bg-[radial-gradient(circle,rgba(182,255,0,.14),transparent_70%)]" />
-        <span
-          aria-hidden
-          className="beam"
-          style={
-            {
-              "--x": "76%",
-              "--r1": "14deg",
-              "--r2": "28deg",
-              "--dur": "14s",
-              "--delay": "2.2s",
-              "--peak": "0.34",
-              "--w": "3px",
-            } as React.CSSProperties
-          }
-        />
-        <div className="vignette absolute inset-0" />
-      </div>
-
       {/* header */}
       <div ref={headRef} className="relative w-full px-6 sm:px-14 lg:px-20">
         <div className="flex items-center justify-between gap-6 border-b border-white/10 pb-5">
