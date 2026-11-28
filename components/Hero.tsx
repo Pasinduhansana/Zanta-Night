@@ -1,15 +1,22 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { Ticket } from "lucide-react";
+import { ArrowUpRight, Ticket } from "lucide-react";
 import { gsap } from "@/lib/gsap";
 import { EVENT } from "@/lib/event-config";
 import { useT } from "@/components/providers/LanguageProvider";
 
 const DjConsole3D = dynamic(() => import("@/components/three/DjConsole3D"), { ssr: false });
+
+const SIDE_CART_ARTISTS = EVENT.performers.map((performer, index) => ({
+  name: performer.name,
+  description: performer.line,
+  designation: index === 0 ? "Main Artist" : "Supporting Artist",
+  image: performer.image,
+}));
 
 /** Hero entrance waits for the first intro overlay; later visits play instantly. */
 let introPlayed = false;
@@ -29,6 +36,16 @@ export default function Hero() {
   const nameRef = useRef<HTMLSpanElement | null>(null);
   const ticketRef = useRef<HTMLAnchorElement | null>(null);
   const ctaRef = useRef<HTMLSpanElement | null>(null);
+  const [activeArtist, setActiveArtist] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(
+      () => setActiveArtist((i) => (i + 1) % SIDE_CART_ARTISTS.length),
+      5600,
+    );
+    return () => window.clearInterval(id);
+  }, []);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -227,23 +244,63 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* ----------------------------------------------- image 3 — side card */}
+      {/* --------------------------------------------- artist — side card */}
       <div
         aria-hidden
         className="pointer-events-none absolute right-[4%] top-[34%] z-20 hidden lg:block"
       >
         <div ref={sideRef} className="will-change-transform">
           <div className="relative aspect-[5/7] w-[clamp(150px,16vw,240px)] rotate-[4deg]">
-            <Image
-              src={EVENT.images.heroSideCard}
-              alt=""
-              fill
-              sizes="240px"
-              className="object-cover drop-shadow-[0_28px_60px_rgba(0,0,0,.55)]"
-              onError={(e) => {
-                e.currentTarget.style.display = "none";
-              }}
-            />
+            <div className="absolute inset-0 overflow-hidden rounded-[14px] border border-white/15 bg-[#151a19] shadow-[0_28px_60px_rgba(0,0,0,.55)]">
+              <div className="absolute inset-x-[6%] top-[4.5%] h-[43%] overflow-hidden rounded-[8px] bg-[radial-gradient(120%_100%_at_50%_10%,#2a302e,#151a19)]">
+                {SIDE_CART_ARTISTS.map((artist, i) => (
+                  <Image
+                    key={artist.name}
+                    src={artist.image}
+                    alt=""
+                    fill
+                    priority={i === 0}
+                    sizes="240px"
+                    className={`object-cover object-top transition-opacity duration-700 ease-out ${
+                      i === activeArtist ? "opacity-100" : "opacity-0"
+                    }`}
+                  />
+                ))}
+                <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#151a19] to-transparent" />
+              </div>
+
+              <div className="absolute left-[6%] right-[6%] top-[51%] border-t border-dashed border-acid/45" />
+
+              {SIDE_CART_ARTISTS.map((artist, i) => (
+                <div
+                  key={artist.name}
+                  className={`absolute inset-x-[6%] top-[55.5%] transition-opacity duration-700 ease-out ${
+                    i === activeArtist ? "opacity-100" : "opacity-0"
+                  }`}
+                >
+                  <p className="truncate font-display text-[0.72rem] font-semibold leading-tight tracking-[0.04em] text-bone">
+                    {artist.name}
+                  </p>
+                  <p className="mt-[5px] truncate text-[0.52rem] leading-tight text-mist/75">
+                    {artist.description}
+                  </p>
+                  <p
+                    className={`mt-[9px] truncate text-[0.5rem] font-semibold uppercase leading-tight tracking-[0.2em] ${
+                      i === 0 ? "text-acid" : "text-mist/60"
+                    }`}
+                  >
+                    {artist.designation}
+                  </p>
+                </div>
+              ))}
+
+              <div className="absolute bottom-[9%] right-[7%] flex h-[13%] w-[19%] items-center justify-center rounded-full border border-acid/60">
+                <ArrowUpRight className="h-3 w-3 text-acid" strokeWidth={2.2} />
+              </div>
+              <span className="absolute bottom-[6%] left-[6%] text-[0.42rem] font-semibold uppercase tracking-[0.3em] text-mist/50">
+                Zanta Night
+              </span>
+            </div>
           </div>
         </div>
       </div>
@@ -314,39 +371,7 @@ export default function Hero() {
 
             {/* ticket + cta */}
             <div className="flex shrink-0 flex-col items-start gap-4 lg:items-end">
-              <div data-hero-in data-at="0.62">
-                <Link
-                  ref={ticketRef}
-                  href="/booking?qty=1"
-                  aria-label={t.nav.getTicketsFrom(EVENT.ticket.priceLabel)}
-                  className="relative inline-flex items-center gap-4 rounded-[8px] border border-white/15 bg-white/[0.045] py-4 pl-5 pr-5 will-change-transform sm:gap-5 sm:pl-7 sm:pr-7"
-                >
-                  <span className="block text-left">
-                    <span className="block text-[0.55rem] font-semibold uppercase tracking-[0.3em] text-mist">
-                      {t.hero.from}
-                    </span>
-                    <span className="mt-1.5 block font-display text-[clamp(1.6rem,4vw,2.3rem)] font-semibold leading-none text-bone">
-                      {EVENT.ticket.priceLabel}
-                    </span>
-                  </span>
-                  <span
-                    aria-hidden
-                    className="hidden h-11 border-l border-dashed border-white/25 sm:block"
-                  />
-                  <span className="hidden text-left text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-acid sm:block">
-                    {t.event.category}
-                  </span>
-                  {/* ticket cutouts */}
-                  <span
-                    aria-hidden
-                    className="absolute -left-[9px] top-1/2 h-[18px] w-[18px] -translate-y-1/2 rounded-full bg-abyss"
-                  />
-                  <span
-                    aria-hidden
-                    className="absolute -right-[9px] top-1/2 h-[18px] w-[18px] -translate-y-1/2 rounded-full bg-abyss"
-                  />
-                </Link>
-              </div>
+
 
               <div data-hero-in data-at="0.75">
                 <span ref={ctaRef} className="inline-flex will-change-transform">

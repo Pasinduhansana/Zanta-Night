@@ -100,7 +100,6 @@ export const EVENT = {
     hero: "/images/hero-bg.svg",
     heroBackground: "/images/hero/background.svg",
     heroArtist: "/artists/Yakee.png",
-    heroSideCard: "/images/hero/side-card.svg",
     heroConsole: "/images/hero/dj-console.svg",
     introCrowd: "/images/intro-crowd.svg",
     food: "/images/exp-food.svg",
