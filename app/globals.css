@@ -139,7 +139,8 @@
 
 /* ------------------------------------------------------------------- texture */
 
-.grain::after {
+.grain::after,
+.page-shell::after {
   content: "";
   position: absolute;
   inset: 0;

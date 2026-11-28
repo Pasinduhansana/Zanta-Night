@@ -387,7 +387,7 @@ export default function ConfirmationView() {
         </button>
       </div>
 
-      <p className="mt-6 max-w-lg border-t border-white/10 pt-6 text-mist">
+      <p data-page-reveal className="mt-6 max-w-lg border-t border-white/10 pt-6 text-mist">
         {t.confirmation.refIntro}{" "}
         <strong className="font-semibold text-acid">{booking.reference}</strong>{" "}
         {t.confirmation.refOutro(t.event.dateShort)}

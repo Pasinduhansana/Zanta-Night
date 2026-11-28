@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import type { RefObject } from "react";
-import { gsap } from "@/lib/gsap";
+import { gsap, ScrollTrigger } from "@/lib/gsap";
 
 /** Shared GSAP entrances + scroll reveals for the inner pages. */
 export function usePageCinematics(ref: RefObject<HTMLElement | null>) {
@@ -24,14 +24,25 @@ export function usePageCinematics(ref: RefObject<HTMLElement | null>) {
         });
       }
 
-      root.querySelectorAll<HTMLElement>("[data-page-reveal]").forEach((el) => {
-        gsap.from(el, {
-          y: 46,
-          opacity: 0,
-          duration: 0.95,
-          ease: "power3.out",
-          scrollTrigger: { trigger: el, start: "top 88%", once: true },
-        });
+      const reveals = Array.from(root.querySelectorAll<HTMLElement>("[data-page-reveal]"));
+      if (!reveals.length) return;
+
+      gsap.set(reveals, { y: 46, opacity: 0, filter: "blur(8px)" });
+      ScrollTrigger.batch(reveals, {
+        start: "top 90%",
+        once: true,
+        interval: 0.12,
+        batchMax: 4,
+        onEnter: (batch) =>
+          gsap.to(batch, {
+            y: 0,
+            opacity: 1,
+            filter: "blur(0px)",
+            duration: 0.95,
+            stagger: 0.1,
+            ease: "power3.out",
+            overwrite: "auto",
+          }),
       });
     }, root);
 

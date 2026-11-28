@@ -180,7 +180,10 @@ export default function LoginView() {
       </div>
 
       {error && (
-        <p className="mt-7 flex items-start gap-2.5 border border-[#ff7a6b]/40 bg-[#ff7a6b]/10 px-5 py-4 text-sm text-[#ffb3aa]">
+        <p
+          data-page-reveal
+          className="mt-7 flex items-start gap-2.5 border border-[#ff7a6b]/40 bg-[#ff7a6b]/10 px-5 py-4 text-sm text-[#ffb3aa]"
+        >
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
           {error}
         </p>
