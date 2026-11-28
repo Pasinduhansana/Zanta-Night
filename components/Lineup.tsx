@@ -8,6 +8,8 @@ import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { useT } from "@/components/providers/LanguageProvider";
 import { EVENT } from "@/lib/event-config";
 import holyimg from "@/public/holy.png"
+import djnight from "@/public/djnight.png"
+import foodfestival from "@/public/foodfestival.png"
 
 const REDUCE_QUERY = "(prefers-reduced-motion: reduce)";
 const subscribeReduce = (onChange: () => void) => {
@@ -31,7 +33,7 @@ export default function Lineup() {
   const timeline = t.lineup.timeline;
   const stages = [
     {
-      image: "/images/lineup/food.jpg",
+      image: foodfestival,
       accent: "rgba(255,170,50,.28)",
       ...timeline.food,
     },
@@ -41,7 +43,7 @@ export default function Lineup() {
       ...timeline.holi,
     },
     {
-      image: "/images/lineup/dj.jpg",
+      image: djnight,
       accent: "rgba(0,143,85,.32)",
       ...timeline.dj,
     },
