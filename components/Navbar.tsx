@@ -6,13 +6,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Ticket } from "lucide-react";
 import { EVENT } from "@/lib/event-config";
-import {
-  LANGS,
-  useLang,
-  useSetLang,
-  useT,
-  type Lang,
-} from "@/components/providers/LanguageProvider";
+import { LANGS, useLang, useSetLang, useT, type Lang } from "@/components/providers/LanguageProvider";
 
 const LANG_LABELS: Record<Lang, string> = { en: "EN", si: "සිං" };
 
@@ -20,19 +14,25 @@ function LangSwitch({ className = "" }: { className?: string }) {
   const lang = useLang();
   const setLang = useSetLang();
   return (
-    <div role="group" aria-label="Language" className={`flex items-center gap-3 ${className}`}>
-      {LANGS.map((code) => (
-        <button
-          key={code}
-          type="button"
-          onClick={() => setLang(code)}
-          aria-pressed={lang === code}
-          className={`cursor-pointer leading-none transition-opacity ${
-            lang === code ? "opacity-100" : "opacity-50 hover:opacity-100"
-          }`}
-        >
-          {LANG_LABELS[code]}
-        </button>
+    <div
+      role="group"
+      aria-label="Language"
+      className={`flex items-center gap-3 ${className} border border-white/50 items-center rounded-[4px] h-10 px-4 sm:text-[0.78rem]`}
+    >
+      {LANGS.map((code, i) => (
+        <div className="flex flex-row items-center gap-2">
+          <button
+            key={code}
+            type="button"
+            onClick={() => setLang(code)}
+            aria-pressed={lang === code}
+            className={`cursor-pointer leading-none transition-opacity ${lang === code ? "opacity-100" : "opacity-50 hover:opacity-100"}`}
+          >
+            {LANG_LABELS[code]}
+          </button>
+
+          {i === 0 && <div className="h-6 border-r w-full border-white/50" />}
+        </div>
       ))}
     </div>
   );
@@ -83,22 +83,15 @@ export default function Navbar() {
       <header
         className={[
           "fixed inset-x-0 top-0 z-50 flex h-16 items-center justify-between px-4",
-          "pointer-events-none text-white mix-blend-difference transition-transform duration-500",
+          "pointer-events-none transition-transform duration-500",
           "sm:h-20 sm:px-8",
           hidden ? "-translate-y-full" : "translate-y-0",
         ].join(" ")}
       >
         {/* left — logo mark + brand (brand centres itself on desktop) */}
-        <div className="pointer-events-auto flex items-center">
-          <Link
-            href="/#home"
-            aria-label={`${EVENT.name} home`}
-            className="group/logo relative inline-flex items-center justify-center"
-          >
-            <span
-              aria-hidden
-              className="relative inline-flex h-9 w-9 shrink-0 items-center justify-center sm:h-[38px] sm:w-[38px]"
-            >
+        <div className="pointer-events-auto flex items-center text-white mix-blend-difference">
+          <Link href="/#home" aria-label={`${EVENT.name} home`} className="group/logo relative inline-flex items-center justify-center">
+            <span aria-hidden className="relative inline-flex h-9 w-9 shrink-0 items-center justify-center sm:h-[38px] sm:w-[38px]">
               <svg viewBox="0 0 48 48" className="absolute inset-0 h-full w-full overflow-visible">
                 <g
                   className="origin-center transition-transform duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover/logo:rotate-[60deg]"
@@ -124,9 +117,7 @@ export default function Navbar() {
                   />
                 </g>
               </svg>
-              <span className="relative font-display text-[11px] leading-none tracking-tight">
-                ZN
-              </span>
+              <span className="relative font-display text-[11px] leading-none tracking-tight">ZN</span>
             </span>
           </Link>
           <Link
@@ -137,12 +128,12 @@ export default function Navbar() {
           </Link>
         </div>
 
-        {/* right — plain text actions, reference style */}
-        <div className="pointer-events-auto flex items-center gap-5 text-[0.78rem] font-semibold uppercase leading-none tracking-[0.18em] sm:gap-7 sm:text-[0.9rem]">
+        {/* right — actions in a solid plate */}
+        <div className="pointer-events-auto flex h-9 items-center gap-4  px-4 text-[0.7rem] font-bold uppercase leading-none tracking-[0.16em]">
           <LangSwitch />
           <Link
             href="/booking"
-            className="hidden leading-none transition-opacity hover:opacity-70 sm:inline-flex"
+            className="hidden leading-none transition-opacity hover:opacity-60 sm:inline-flex items-center rounded-[4px]  bg-white  text-black sm:h-10 sm:gap-7 sm:px-6 sm:text-[0.78rem]"
           >
             {t.nav.getTickets}
           </Link>
@@ -152,7 +143,7 @@ export default function Navbar() {
             aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
             aria-expanded={open}
             aria-controls="site-menu"
-            className="cursor-pointer leading-none transition-opacity hover:opacity-70"
+            className="cursor-pointer uppercase leading-none transition-opacity hover:opacity-60 items-center rounded-[4px] border-1 border-white/50  text-white sm:h-10 sm:gap-7 sm:px-6 sm:text-[0.78rem]"
           >
             {t.nav.menu}
           </button>
@@ -190,9 +181,7 @@ export default function Navbar() {
                     onClick={close}
                     className="group flex items-baseline gap-4 border-b border-white/8 py-4 font-display text-5xl uppercase text-bone transition-colors hover:text-acid sm:text-6xl"
                   >
-                    <span className="font-sans text-[0.6rem] tracking-[0.3em] text-jade">
-                      0{i + 1}
-                    </span>
+                    <span className="font-sans text-[0.6rem] tracking-[0.3em] text-jade">0{i + 1}</span>
                     {t.nav[item.key]}
                   </Link>
                 </motion.div>
@@ -203,19 +192,11 @@ export default function Navbar() {
                 transition={{ delay: 0.4 }}
                 className="mt-8 flex flex-col items-stretch gap-4"
               >
-                <Link
-                  href="/booking"
-                  onClick={close}
-                  className="btn-acid w-full px-6 py-4 text-xs"
-                >
+                <Link href="/booking" onClick={close} className="btn-acid w-full px-6 py-4 text-xs">
                   <Ticket className="h-4 w-4" strokeWidth={2.5} />
                   {t.nav.getTicketsFrom(EVENT.ticket.priceLabel)}
                 </Link>
-                <Link
-                  href="/login"
-                  onClick={close}
-                  className="btn-ghost w-full border-acid/40 px-6 py-4 text-xs"
-                >
+                <Link href="/login" onClick={close} className="btn-ghost w-full border-acid/40 px-6 py-4 text-xs">
                   {t.nav.myTickets}
                 </Link>
                 <LangSwitch className="self-start" />

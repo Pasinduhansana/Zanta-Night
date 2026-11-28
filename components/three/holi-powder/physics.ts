@@ -8,8 +8,8 @@ export const HOLI_CLOUDS: readonly CloudConfig[] = [
   { id: 3, origin: [4.6, 1.05, -0.4], direction: [-0.95, 0.05, 0.1], speed: 2.6, spread: 0.65, color: "#8b46f5", delay: 0.62, weight: 0.13 },
   { id: 4, origin: [-3.9, -2.2, 0.9], direction: [0.65, 0.9, 0.05], speed: 2.6, spread: 0.7, color: "#ff7a1a", delay: 0.78, weight: 0.12 },
   { id: 5, origin: [4.0, -2.0, 0.8], direction: [-0.7, 0.85, 0.05], speed: 2.7, spread: 0.7, color: "#ff2f7e", delay: 0.85, weight: 0.11 },
-  { id: 6, origin: [-1.2, -2.8, 0.2], direction: [0.15, 1, 0.1], speed: 1.9, spread: 0.9, color: "#ffcf3a", delay: 1.02, weight: 0.1 },
-  { id: 7, origin: [1.5, -2.6, -0.2], direction: [-0.1, 1, 0.05], speed: 2.0, spread: 0.85, color: "#8b46f5", delay: 1.12, weight: 0.1 },
+  { id: 6, origin: [-5.6, 0.45, -1.1], direction: [1, 0.12, 0.12], speed: 2.2, spread: 0.62, color: "#ffcf3a", delay: 1.02, weight: 0.1 },
+  { id: 7, origin: [5.5, 0.2, -1.0], direction: [-1, 0.16, 0.1], speed: 2.3, spread: 0.66, color: "#ff7a1a", delay: 1.12, weight: 0.1 },
 ];
 
 const mulberry32 = (seed: number) => () => {

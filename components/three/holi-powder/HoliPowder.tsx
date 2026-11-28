@@ -47,7 +47,8 @@ export default function HoliPowder({ clock, className = "" }: HoliPowderProps) {
             "radial-gradient(38% 44% at 94% 44%, rgba(47,125,255,.5), transparent 72%)",
             "radial-gradient(34% 38% at 24% 24%, rgba(255,207,58,.4), transparent 72%)",
             "radial-gradient(34% 40% at 78% 76%, rgba(139,70,245,.42), transparent 72%)",
-            "radial-gradient(30% 34% at 50% 88%, rgba(255,122,26,.36), transparent 72%)",
+            "radial-gradient(30% 38% at 2% 82%, rgba(255,122,26,.4), transparent 72%)",
+            "radial-gradient(30% 38% at 98% 18%, rgba(255,207,58,.36), transparent 72%)",
           ].join(","),
         }}
       />

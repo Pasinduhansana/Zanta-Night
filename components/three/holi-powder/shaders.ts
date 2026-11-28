@@ -97,18 +97,23 @@ export const fragmentShader = /* glsl */ `
     float alpha = puff * mix(0.72, 1.0, grain) * vAlpha;
     if (alpha < 0.006) discard;
 
-    // soft directional studio lighting across each particle's volume
+    // volumetric puff shading — lit core, soft scattered rim
     vec2 d = vUv * 2.0 - 1.0;
-    vec3 normal = normalize(vec3(d, 0.85));
+    float dist = length(d);
+    vec3 normal = normalize(vec3(d, 0.75));
     vec3 lightDir = normalize(vec3(-0.45, 0.65, 0.6));
-    float lambert = 0.72 + 0.28 * clamp(dot(normal, lightDir), 0.0, 1.0);
-    float core = pow(max(0.0, 1.0 - length(d)), 3.0);
+    float lambert = 0.55 + 0.45 * clamp(dot(normal, lightDir), 0.0, 1.0);
+    float core = pow(clamp(1.0 - dist, 0.0, 1.0), 2.4);
+    float scatter = pow(clamp(dist, 0.0, 1.0), 1.6) * (0.35 + 0.25 * vSeed.y);
 
-    vec3 color = vColor * lambert + core * 0.1;
+    vec3 color = vColor * lambert + core * 0.16 + vColor * scatter * 0.18;
 
-    // distant grains lose saturation against the black stage
-    float depthFade = smoothstep(8.0, 15.0, vDepth);
-    color = mix(color, vec3(0.035, 0.03, 0.04), depthFade * 0.35);
+    // near puffs stay crisp and bright; distant grains fade into the stage
+    float depthFade = smoothstep(7.0, 15.0, vDepth);
+    float nearBoost = 1.0 - smoothstep(6.0, 12.0, vDepth);
+    color *= 1.0 + nearBoost * 0.16;
+    color = mix(color, vec3(0.035, 0.03, 0.04), depthFade * 0.45);
+    alpha *= 1.0 - depthFade * 0.38;
 
     gl_FragColor = vec4(color, alpha);
     #include <colorspace_fragment>

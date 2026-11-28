@@ -129,6 +129,11 @@
   text-transform: uppercase;
 }
 
+.kicker-lg {
+  font-size: clamp(0.82rem, 1.2vw, 1rem);
+  letter-spacing: 0.3em;
+}
+
 .hairline {
   border-color: rgba(200, 210, 206, 0.14);
 }

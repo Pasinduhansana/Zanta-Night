@@ -13,7 +13,7 @@ export default function Home() {
       <Hero />
       <Lineup />
       <Statement />
-      <Intro />
+      {/* <Intro /> */}
       <Details />
       <Sponsors />
       <TicketsSection />

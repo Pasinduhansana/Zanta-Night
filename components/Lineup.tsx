@@ -7,9 +7,9 @@ import { ArrowUpRight, MoveDown } from "lucide-react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { useT } from "@/components/providers/LanguageProvider";
 import { EVENT } from "@/lib/event-config";
-import holyimg from "@/public/holy.png"
-import djnight from "@/public/djnight.png"
-import foodfestival from "@/public/foodfestival.png"
+import holyimg from "@/public/holy.png";
+import djnight from "@/public/djnight.png";
+import foodfestival from "@/public/foodfestival.png";
 
 const REDUCE_QUERY = "(prefers-reduced-motion: reduce)";
 const subscribeReduce = (onChange: () => void) => {
@@ -97,11 +97,7 @@ export default function Lineup() {
           },
           at,
         )
-          .to(
-            outgoing.querySelector("[data-stage-img]"),
-            { scale: 1.18, duration: 1, ease: "none" },
-            at,
-          )
+          .to(outgoing.querySelector("[data-stage-img]"), { scale: 1.18, duration: 1, ease: "none" }, at)
           .fromTo(
             incoming,
             { autoAlpha: 0, clipPath: "inset(100% 0% 0% 0%)" },
@@ -113,14 +109,9 @@ export default function Lineup() {
             },
             at + 0.12,
           )
+          .fromTo(incoming.querySelector("[data-stage-img]"), { scale: 1.32 }, { scale: 1.04, duration: 1.2, ease: "none" }, at + 0.12)
           .fromTo(
-            incoming.querySelector("[data-stage-img]"),
-            { scale: 1.32 },
-            { scale: 1.04, duration: 1.2, ease: "none" },
-            at + 0.12,
-          )
-          .fromTo(
-            incoming.querySelectorAll("[data-stage-copy] > *"),
+            incoming.querySelectorAll("[data-stage-copy] > *:not([data-stage-static])"),
             { y: 54, opacity: 0 },
             { y: 0, opacity: 1, stagger: 0.08, duration: 0.7, ease: "power3.out" },
             at + 0.35,
@@ -153,8 +144,8 @@ export default function Lineup() {
       {/* ------------------------------------------------------------- intro */}
       <div className="relative w-full px-6 pt-24 sm:px-14 sm:pt-32 lg:px-20">
         <div className="flex items-center justify-between gap-6 border-b border-white/10 pb-5">
-          <span className="kicker text-acid">{t.lineup.section}</span>
-          <span className="kicker text-mist">{t.lineup.count}</span>
+          <span className="kicker kicker-lg text-acid">{t.lineup.section}</span>
+          <span className="kicker kicker-lg text-mist">{t.lineup.count}</span>
         </div>
         <div className="mt-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <h2 className="text-[clamp(2.6rem,7.5vw,6.5rem)] leading-[0.9] tracking-tight">
@@ -169,18 +160,13 @@ export default function Lineup() {
       </div>
 
       {/* ------------------------------------------------- pinned stage deck */}
-      <div
-        ref={pinRef}
-        className={`relative mt-10 overflow-hidden ${reduced ? "" : "h-svh min-h-[620px]"}`}
-      >
+      <div ref={pinRef} className={`relative mt-10 overflow-hidden ${reduced ? "" : "h-svh min-h-[620px]"}`}>
         {stages.map((stage, i) => (
           <article
             key={stage.title}
             data-stage
             style={{ opacity: i === 0 ? 1 : 0 }}
-            className={`${
-              reduced ? "relative min-h-[78svh] border-b border-white/10" : "absolute inset-0"
-            } will-change-transform`}
+            className={`${reduced ? "relative min-h-[78svh] border-b border-white/10" : "absolute inset-0"} will-change-transform`}
           >
             {/* atmospheric image plate */}
             <div className="absolute inset-0 overflow-hidden">
@@ -197,46 +183,35 @@ export default function Lineup() {
                 }}
               />
               <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(0,26,20,.97),rgba(0,26,20,.38)_58%,rgba(0,26,20,.72))]" />
-              <div
-                className="absolute inset-0"
-                style={{ background: `radial-gradient(72% 58% at 82% 84%, ${stage.accent}, transparent 68%)` }}
-              />
+              <div className="absolute inset-0" style={{ background: `radial-gradient(72% 58% at 82% 84%, ${stage.accent}, transparent 68%)` }} />
             </div>
 
             {/* chapter content */}
             <div className="relative z-10 flex h-full flex-col justify-between px-6 pb-10 pt-8 sm:px-14 sm:pb-14 sm:pt-12 lg:px-20">
               <div className="flex items-start justify-between gap-4">
-                <span className="font-display text-[clamp(7rem,20vw,19rem)] leading-none text-hollow opacity-40">
-                  0{i + 1}
-                </span>
-                <div className="shrink-0 text-right">
-                  <p className="kicker text-acid">{t.countdown.date}</p>
-                  <p className="mt-2 font-display text-[clamp(0.9rem,2vw,1.5rem)] font-semibold tracking-wide text-bone">
-                    {stage.time}
-                  </p>
-                </div>
+                <span className="font-display text-[clamp(7rem,20vw,19rem)] leading-none text-hollow opacity-40">0{i + 1}</span>
               </div>
 
-              <div data-stage-copy className="max-w-3xl pr-8 sm:pr-14">
-                <div className="flex items-center gap-4">
-                  <span className="h-px w-12 bg-acid/70" />
-                  <span className="kicker text-acid">Chapter 0{i + 1}</span>
+              <div className="absolute bottom-10 right-6 shrink-0 text-right sm:bottom-14 sm:right-14 lg:right-20">
+                <span className="kicker kicker-lg inline-block bg-white px-3 py-1.5 text-black">{t.countdown.date}</span>
+                <p className="mt-2 font-display text-[clamp(0.9rem,2vw,1.5rem)] font-semibold tracking-wide text-bone">{stage.time}</p>
+              </div>
+
+              <div data-stage-copy className="max-w-3xl pr-28 sm:pr-14">
+                <div data-stage-static className="flex items-center gap-4">
+                  <span className="kicker kicker-lg inline-block bg-white px-3 py-1.5 text-black">Chapter 0{i + 1}</span>
                 </div>
-                <h3 className="mt-4 text-[clamp(2.8rem,9vw,8rem)] font-extrabold uppercase leading-[0.86] tracking-tight">
-                  {stage.title}
-                </h3>
-                <p className="mt-5 max-w-lg text-sm leading-relaxed text-mist sm:text-base">
-                  {stage.description}
-                </p>
-                <div className="mt-6 flex flex-wrap items-center gap-4">
-                  <span className="chip chip-acid">{stage.time}</span>
-                  {i === stages.length - 1 && (
+                <h3 className="mt-4 text-[clamp(2.8rem,9vw,8rem)] font-extrabold uppercase leading-[0.86] tracking-tight">{stage.title}</h3>
+                <p className="mt-5 max-w-lg text-sm leading-relaxed text-mist sm:text-base">{stage.description}</p>
+
+                {i === stages.length - 1 && (
+                  <div className="mt-6 flex flex-wrap items-center gap-4">
                     <Link href="/booking?qty=1" className="btn-acid px-6 py-3.5 text-[0.7rem]">
                       {t.lineup.beThere(EVENT.ticket.priceLabel)}
                       <ArrowUpRight className="h-4 w-4" />
                     </Link>
-                  )}
-                </div>
+                  </div>
+                )}
               </div>
             </div>
           </article>
@@ -249,11 +224,7 @@ export default function Lineup() {
               <div ref={progressRef} className="absolute inset-x-0 top-0 h-full origin-top bg-acid" />
             </div>
             {stages.map((stage, i) => (
-              <span
-                key={stage.title}
-                data-stage-dot
-                className={`h-1.5 w-1.5 rounded-full ${i === 0 ? "bg-acid" : "bg-mist/35"}`}
-              />
+              <span key={stage.title} data-stage-dot className={`h-1.5 w-1.5 rounded-full ${i === 0 ? "bg-acid" : "bg-mist/35"}`} />
             ))}
           </div>
         )}

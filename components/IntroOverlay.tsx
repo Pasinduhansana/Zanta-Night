@@ -141,10 +141,10 @@ export default function IntroOverlay() {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_38%,rgba(0,0,0,.55)_100%)]"
       />
 
-      {/* the title — pure white */}
+      {/* the title — landing "Night" marker style */}
       <div
         ref={titleRef}
-        className="relative select-none whitespace-nowrap text-center font-display text-[clamp(2.6rem,12vw,9rem)] leading-none tracking-[0.06em] text-white opacity-0 will-change-transform"
+        className="relative select-none whitespace-nowrap text-center font-marker text-[clamp(3rem,14vw,10rem)] leading-none tracking-[0.06em] text-white opacity-0 will-change-transform"
       >
         ZANTA NIGHT
       </div>
