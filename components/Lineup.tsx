@@ -7,6 +7,7 @@ import { ArrowUpRight, MoveDown } from "lucide-react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { useT } from "@/components/providers/LanguageProvider";
 import { EVENT } from "@/lib/event-config";
+import holyimg from "@/public/holy.png"
 
 const REDUCE_QUERY = "(prefers-reduced-motion: reduce)";
 const subscribeReduce = (onChange: () => void) => {
@@ -35,7 +36,7 @@ export default function Lineup() {
       ...timeline.food,
     },
     {
-      image: "/images/lineup/holi.jpg",
+      image: holyimg,
       accent: "rgba(255,60,150,.3)",
       ...timeline.holi,
     },

@@ -93,12 +93,9 @@ export default function Hero() {
         par(bgRef.current, { yPercent: 10 });
         par(watermarkRef.current, { yPercent: -26 });
         par(scriptRef.current, { yPercent: -40 });
-        par(artistRef.current, { yPercent: -14, scale: 1.05 });
         par(sideRef.current, { yPercent: -60 });
         par(quoteRef.current, { yPercent: -70 });
         par(frontRef.current, { yPercent: -35 });
-        // console sinks and recedes with the scroll, never fading
-        par(consoleRevealRef.current, { yPercent: 48, scale: 0.68 });
 
         return () => {
           tl.scrollTrigger?.kill();
@@ -174,6 +171,22 @@ export default function Hero() {
       <h1 className="sr-only">
         {EVENT.name} — {t.event.subtitle}
       </h1>
+
+      {/* ------------------------------------------------ image 4 — dj console */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 -bottom-[125px] z-20 flex justify-center px-4"
+      >
+        <div
+          ref={consoleRevealRef}
+          data-dj-console-reveal
+          className="will-change-transform"
+        >
+          <div ref={consoleRef} className="will-change-transform">
+            <DjConsole3D className="aspect-[14/5] w-[min(92vw,980px)]" />
+          </div>
+        </div>
+      </div>
 
       {/* ------------------------------------------------ image 2 — background */}
       <div
@@ -305,21 +318,7 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* ------------------------------------------------ image 4 — dj console */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-[6%] z-20 flex justify-center px-4"
-      >
-        <div
-          ref={consoleRevealRef}
-          data-dj-console-reveal
-          className="will-change-transform"
-        >
-          <div ref={consoleRef} className="will-change-transform">
-            <DjConsole3D className="aspect-[14/5] w-[min(92vw,980px)]" />
-          </div>
-        </div>
-      </div>
+
 
       {/* -------------------------------------------------------- top quote */}
       <div
@@ -371,8 +370,6 @@ export default function Hero() {
 
             {/* ticket + cta */}
             <div className="flex shrink-0 flex-col items-start gap-4 lg:items-end">
-
-
               <div data-hero-in data-at="0.75">
                 <span ref={ctaRef} className="inline-flex will-change-transform">
                   <Link href="/booking?qty=1" className="btn-acid px-8 py-4 text-[0.72rem]">
