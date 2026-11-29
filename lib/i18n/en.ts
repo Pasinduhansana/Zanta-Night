@@ -26,7 +26,7 @@ export const en = {
 
   hero: {
     from: "From",
-    cta: (price: string) => `Get your ticket - ${price}`,
+    cta: (price: string) => (price ? `Get your ticket - ${price}` : "Get your ticket"),
     explore: "Explore the experience",
     scroll: "Scroll",
     poster: {
@@ -176,7 +176,7 @@ export const en = {
     section: "05 — Tickets",
     generalEntry: "General entry",
     priceNote: (name: string, subtitle: string, date: string, time: string) =>
-      `One price, one pass. ${name} — ${subtitle} on ${date}, ${time}.`,
+      `${name} — ${subtitle} on ${date}, ${time}.`,
     gateNote: (gate: string, date: string) =>
       `Advance price — ${gate} at the gate on ${date}.`,
     details: { date: "Date", time: "Time", venue: "Venue", entry: "Entry" },

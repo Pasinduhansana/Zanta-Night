@@ -18,9 +18,6 @@ const SIDE_CART_ARTISTS = EVENT.performers.map((performer, index) => ({
   image: performer.image,
 }));
 
-/** Hero entrance waits for the first intro overlay; later visits play instantly. */
-let introPlayed = false;
-
 export default function Hero() {
   const t = useT();
   const rootRef = useRef<HTMLElement | null>(null);
@@ -53,8 +50,7 @@ export default function Hero() {
     const root = rootRef.current;
     if (!root) return;
 
-    const enterAt = introPlayed ? 0 : 2.45;
-    introPlayed = true;
+    const enterAt = 0;
 
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
@@ -268,7 +264,7 @@ export default function Hero() {
       {/* ------------------------------------------------------- watermark */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-[58%] z-0 flex justify-center px-4 sm:top-[15%]"
+        className="pointer-events-none absolute inset-x-0 bottom-[44%] z-0 flex justify-center px-4 sm:top-[15%]"
       >
         <div
           ref={watermarkRef}
@@ -281,7 +277,7 @@ export default function Hero() {
       {/* ------------------------------------------- green script — "Night" */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-[38%] top-auto z-[1] flex justify-center sm:bottom-auto sm:top-[17%]"
+        className="pointer-events-none absolute inset-x-0 bottom-[42%] top-auto z-[1] flex justify-center sm:bottom-auto sm:top-[17%]"
       >
         <div
           ref={scriptRef}

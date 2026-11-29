@@ -2,16 +2,52 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
-import { AtSign, Camera, Globe, Music, Play } from "lucide-react";
+import { Globe } from "lucide-react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { EVENT } from "@/lib/event-config";
 import { useT } from "@/components/providers/LanguageProvider";
 
+type IconProps = { className?: string };
+
+function InstagramIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.8">
+      <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+      <circle cx="12" cy="12" r="4.2" />
+      <circle cx="17.6" cy="6.4" r="1.15" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function FacebookIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="currentColor">
+      <path d="M14.6 3h-2.3a4.6 4.6 0 0 0-4.6 4.6v2.6H5.2v4h2.5v6.8h4.2v-6.8h3l.7-4h-3.7V7.9c0-.9.7-1.6 1.6-1.6h2.1V3Z" />
+    </svg>
+  );
+}
+
+function TikTokIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="currentColor">
+      <path d="M14.2 2.5v11.9a3.7 3.7 0 1 1-3.2-3.67V7.95a6.7 6.7 0 1 0 5.7 6.6V8.4a6.3 6.3 0 0 0 3.8 1.25V5.8a3.9 3.9 0 0 1-3.8-3.3Z" />
+    </svg>
+  );
+}
+
+function YoutubeIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="currentColor">
+      <path d="M21.4 7.2a2.7 2.7 0 0 0-1.9-1.9C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.5.5A2.7 2.7 0 0 0 2.6 7.2 28 28 0 0 0 2.1 12a28 28 0 0 0 .5 4.8 2.7 2.7 0 0 0 1.9 1.9c1.6.5 7.5.5 7.5.5s5.9 0 7.5-.5a2.7 2.7 0 0 0 1.9-1.9 28 28 0 0 0 .5-4.8 28 28 0 0 0-.5-4.8ZM10 15.2V8.8l5.6 3.2L10 15.2Z" />
+    </svg>
+  );
+}
+
 const SOCIAL_ICONS = [
-  { match: /instagram/i, Icon: Camera },
-  { match: /tiktok/i, Icon: Music },
-  { match: /facebook/i, Icon: AtSign },
-  { match: /youtube/i, Icon: Play },
+  { match: /instagram/i, Icon: InstagramIcon },
+  { match: /tiktok/i, Icon: TikTokIcon },
+  { match: /facebook/i, Icon: FacebookIcon },
+  { match: /youtube/i, Icon: YoutubeIcon },
 ] as const;
 
 export default function Footer() {

@@ -154,7 +154,6 @@ export default function Lineup() {
         <div className="mt-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <h2 className="text-[clamp(2.2rem,8.5vw,6.5rem)] leading-[0.9] tracking-tight sm:text-[clamp(2.6rem,7.5vw,6.5rem)]">
             {timeline.headingTop}
-            <span className="block text-metallic-sheen">{timeline.headingBottom}</span>
           </h2>
           <p className="flex items-center gap-3 text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-mist lg:pb-3">
             <MoveDown className="h-4 w-4 text-acid" />

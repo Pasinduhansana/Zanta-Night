@@ -15,14 +15,16 @@ export default function Sponsors() {
     >
       <div className="w-full px-8 sm:px-14 lg:px-20">
         <div className="flex items-center justify-between gap-6 border-b border-white/10 pb-5">
-          <span className="kicker kicker-lg text-acid">{t.sponsors.section}</span>
-          <span className="kicker text-mist">{t.sponsors.sub}</span>
+          <span className="kicker kicker-lg text-acid max-sm:whitespace-nowrap">
+            {t.sponsors.section}
+          </span>
+          <span className="kicker text-mist max-sm:hidden">{t.sponsors.sub}</span>
         </div>
 
         <div className="mt-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <span className="kicker text-mist">{t.sponsors.organizedBy}</span>
-            <p className="mt-3 flex items-center gap-4 text-[clamp(1.9rem,8vw,5.4rem)] leading-[0.9] font-display tracking-tight text-metallic sm:text-[clamp(2.4rem,7vw,5.4rem)]">
+            <span className="kicker text-mist max-sm:hidden">{t.sponsors.organizedBy}</span>
+            <p className="mt-3 flex items-center gap-4 whitespace-nowrap text-[clamp(1.9rem,8vw,5.4rem)] leading-[0.9] font-display tracking-tight text-metallic sm:text-[clamp(2.4rem,7vw,5.4rem)]">
               {EVENT.organizer}
             </p>
           </div>

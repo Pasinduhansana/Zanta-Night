@@ -77,86 +77,32 @@ export default function TicketsSection() {
       ref={rootRef}
       className="grain relative overflow-hidden bg-[radial-gradient(120%_90%_at_50%_30%,#2a302e_0%,#171c1a_52%,#070b0a_100%)] py-24 sm:py-36"
     >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(75%_60%_at_50%_100%,rgba(0,143,85,.28),transparent_72%)]"
-      />
-
-      {/* dramatic lighting behind the offer */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[62vh] w-[86vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(182,255,0,.13),transparent_66%)] blur-2xl pulse-slow"
-      />
-      <span
-        aria-hidden
-        className="beam"
-        style={
-          {
-            "--x": "18%",
-            "--r1": "-20deg",
-            "--r2": "-6deg",
-            "--dur": "13s",
-            "--delay": "0.4s",
-            "--peak": "0.34",
-            "--w": "2px",
-          } as React.CSSProperties
-        }
-      />
-      <span
-        aria-hidden
-        className="beam"
-        style={
-          {
-            "--x": "84%",
-            "--r1": "16deg",
-            "--r2": "30deg",
-            "--dur": "15s",
-            "--delay": "2.6s",
-            "--peak": "0.3",
-            "--w": "3px",
-          } as React.CSSProperties
-        }
-      />
-
       <div className="relative w-full px-8 sm:px-14 lg:px-20">
         <div className="flex items-center justify-between gap-6 border-b border-white/10 pb-5">
           <span className="kicker kicker-lg text-acid">{t.tickets.section}</span>
-          <span className="kicker text-mist">{t.event.category}</span>
+          <span className="kicker text-mist max-sm:hidden">{t.event.category}</span>
         </div>
 
         <div
           data-ticket-panel
-          className="mt-10 grid overflow-hidden border border-white/12 bg-forest/50 backdrop-blur-sm lg:grid-cols-[1.25fr_1fr]"
+          className="mt-10 grid overflow-hidden border border-white/12 bg-abyss/60 backdrop-blur-sm lg:grid-cols-[1.25fr_1fr]"
         >
           {/* left — offer */}
           <div className="relative p-7 sm:p-10 lg:p-12">
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_80%_at_0%_0%,rgba(182,255,0,.1),transparent_65%)]"
-            />
             <div className="relative">
               <span className="kicker text-acid">{t.tickets.generalEntry}</span>
               <p
                 data-ticket-price
-                className="mt-4 font-display text-[clamp(3rem,14vw,9rem)] leading-[0.85] text-metallic will-change-transform sm:text-[clamp(4rem,12vw,9rem)]"
+                className="mt-4 font-display text-[clamp(3rem,14vw,9rem)] leading-[0.85] text-white will-change-transform sm:text-[clamp(4rem,12vw,9rem)]"
               >
                 {EVENT.ticket.priceLabel}
               </p>
               <p className="mt-3 text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-acid">
                 {t.tickets.gateNote(EVENT.ticket.gatePriceLabel, t.event.dateShort)}
               </p>
-              <p className="mt-4 max-w-md text-mist">
-                {t.tickets.priceNote(
-                  EVENT.name,
-                  t.event.subtitle,
-                  t.event.dateShort,
-                  EVENT.time.label,
-                )}
-              </p>
-
               <div className="mt-8 grid gap-px border border-white/10 bg-white/10 sm:grid-cols-2">
                 {details.map((d) => (
-                  <div key={d.label} className="flex items-start gap-3.5 bg-forest/80 p-4">
+                  <div key={d.label} className="flex items-start gap-3.5 bg-black/40 p-4">
                     <d.icon className="mt-0.5 h-4 w-4 shrink-0 text-acid" strokeWidth={1.8} />
                     <div>
                       <p className="text-[0.56rem] font-semibold uppercase tracking-[0.28em] text-mist">
@@ -184,7 +130,7 @@ export default function TicketsSection() {
               </span>
             </div>
 
-            <div className="mt-5 flex flex-wrap items-center gap-4 sm:gap-5">
+            <div className="mt-5 flex flex-wrap items-center gap-4 max-sm:justify-center sm:gap-5">
               <button
                 type="button"
                 onClick={() => setQty((q) => Math.max(1, q - 1))}
@@ -206,7 +152,7 @@ export default function TicketsSection() {
               >
                 <Plus className="h-4 w-4" />
               </button>
-              <span className="ml-auto text-right">
+              <span className="ml-auto text-right max-sm:ml-0 max-sm:text-center">
                 <span className="block text-[0.56rem] font-semibold uppercase tracking-[0.28em] text-mist">
                   {t.tickets.total}
                 </span>

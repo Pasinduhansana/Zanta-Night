@@ -44,10 +44,13 @@ export default function Navbar() {
 
   // hide the bar while scrolling down, bring it back on the way up
   const [hidden, setHidden] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     let last = window.scrollY;
+    setScrolled(last > 24);
     const onScroll = () => {
       const y = window.scrollY;
+      setScrolled(y > 24);
       if (open) {
         setHidden(false);
       } else if (y > 160 && y > last + 8) {
@@ -82,8 +85,11 @@ export default function Navbar() {
       <header
         className={[
           "fixed inset-x-0 top-0 z-50 flex h-16 items-center justify-between px-4",
-          "pointer-events-none transition-transform duration-500",
+          "pointer-events-none transition-[transform,background-color,backdrop-filter] duration-500",
           "sm:h-20 sm:px-8",
+          scrolled && !hidden
+            ? "border-b border-white/10 bg-abyss/70 backdrop-blur-xl supports-[backdrop-filter]:bg-abyss/60"
+            : "border-b border-transparent bg-transparent backdrop-blur-none",
           hidden ? "-translate-y-full" : "translate-y-0",
         ].join(" ")}
       >

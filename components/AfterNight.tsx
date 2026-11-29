@@ -90,11 +90,17 @@ export default function AfterNight() {
         </p>
 
         <div data-after-line className="mt-9 flex flex-wrap items-center justify-center gap-4">
-          <Link href="/booking?qty=1" className="btn-acid px-7 py-4 text-[0.72rem]">
+          <Link
+            href="/booking?qty=1"
+            className="btn-acid w-[15rem] justify-center px-7 py-4 text-[0.72rem]"
+          >
             <Ticket className="h-4 w-4" strokeWidth={2.5} />
-            {t.hero.cta(EVENT.ticket.priceLabel)}
+            {t.hero.cta("")}
           </Link>
-          <Link href="/login" className="btn-ghost px-7 py-4 text-[0.72rem]">
+          <Link
+            href="/login"
+            className="btn-ghost w-[15rem] justify-center px-7 py-4 text-[0.72rem]"
+          >
             {t.nav.myTickets}
           </Link>
         </div>

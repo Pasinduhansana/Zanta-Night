@@ -107,13 +107,12 @@ export default function Details() {
       <div className="relative w-full px-8 sm:px-14 lg:px-20">
         <div className="flex items-center justify-between gap-6 border-b border-white/10 pb-5">
           <span className="kicker kicker-lg text-acid">{t.details.section}</span>
-          <span className="kicker text-mist">{t.event.category}</span>
         </div>
 
         <div className="mt-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <h2 className="text-[clamp(2.1rem,8vw,6rem)] leading-[0.9] tracking-tight sm:text-[clamp(2.6rem,7vw,6rem)]">
-            {t.details.headingTop}
-            <span className="block text-metallic-sheen">{t.details.headingBottom}</span>
+            {t.details.headingTop} {" "}
+            <span className="inline text-metallic-sheen sm:block">{t.details.headingBottom}</span>
           </h2>
           <p className="max-w-sm text-mist lg:pb-3">{t.details.note}</p>
         </div>

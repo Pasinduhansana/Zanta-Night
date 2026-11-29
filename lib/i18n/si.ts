@@ -28,7 +28,8 @@ export const si: Dict = {
 
   hero: {
     from: "From",
-    cta: (price: string) => `ඔබේ ටිකට් පත ගන්න — ${price}`,
+    cta: (price: string) =>
+      price ? `ඔබේ ටිකට් පත ගන්න — ${price}` : "ඔබේ ටිකට් පත ගන්න",
     explore: "අත්දැකීම නරඹන්න",
     scroll: "Scroll",
     poster: {
@@ -178,7 +179,7 @@ export const si: Dict = {
     section: "05 — Tickets",
     generalEntry: "General entry",
     priceNote: (name: string, subtitle: string, date: string, time: string) =>
-      `One price, one pass. ${name} — ${subtitle} on ${date}, ${time}.`,
+      `${name} — ${subtitle} on ${date}, ${time}.`,
     gateNote: (gate: string, date: string) =>
       `Advance price — ${gate} at the gate on ${date}.`,
     details: { date: "දිනය", time: "වේලාව", venue: "ස්ථානය", entry: "ඇතුළුවීම" },
