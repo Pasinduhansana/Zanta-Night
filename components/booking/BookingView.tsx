@@ -426,7 +426,7 @@ export default function BookingView() {
     <div
       ref={rootRef}
       data-ghost="BOOKING"
-      className="page-shell w-full px-8 pb-24 pt-32 sm:px-14 lg:px-20 sm:pt-36"
+      className="page-shell w-full px-8 pt-28 pb-12 sm:px-14 sm:py-16 lg:px-20"
     >
       <div data-page-head>
         <Link

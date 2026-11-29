@@ -63,6 +63,10 @@ export default function Hero() {
           [watermarkRef.current, { opacity: 0, scale: 0.96, y: 44, duration: 1.5, delay: enterAt }],
           [scriptRef.current, { opacity: 0, scale: 0.86, duration: 1.35, delay: enterAt + 0.18 }],
           [artistRef.current, { opacity: 0, y: 70, duration: 1.4, delay: enterAt + 0.1 }],
+          [
+            consoleRevealRef.current,
+            { opacity: 0, yPercent: 75, duration: 1.5, delay: enterAt + 0.25 },
+          ],
         ];
         inTweens.forEach(([el, vars]) => {
           if (el) gsap.from(el, { ease: "power3.out", ...vars });

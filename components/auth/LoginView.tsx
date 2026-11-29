@@ -168,7 +168,7 @@ export default function LoginView() {
     <div
       ref={rootRef}
       data-ghost="LOGIN"
-      className="page-shell mx-auto w-full max-w-xl px-5 pb-24 pt-40 sm:px-8"
+      className="page-shell mx-auto w-full max-w-xl px-5 pt-28 pb-12 sm:px-8 sm:py-16"
     >
       <div data-page-head>
         <span className="chip chip-acid">{t.auth.login.kicker}</span>

@@ -152,7 +152,7 @@ export const en = {
     keepScrolling: "Keep scrolling",
   },
   details: {
-    section: "04 — Event details",
+    section: "03 — Event details",
     headingTop: "ONE NIGHT.",
     headingBottom: "EVERYTHING YOU NEED.",
     note: "The date, the doors, the destination — the rest you feel on the floor.",
@@ -160,7 +160,7 @@ export const en = {
   },
 
   sponsors: {
-    section: "05 — Partners",
+    section: "04 — Partners",
     sub: "Organizer & main sponsors",
     organizedBy: "Organized by",
     blurb:
@@ -173,7 +173,7 @@ export const en = {
   },
 
   tickets: {
-    section: "06 — Tickets",
+    section: "05 — Tickets",
     generalEntry: "General entry",
     priceNote: (name: string, subtitle: string, date: string, time: string) =>
       `One price, one pass. ${name} — ${subtitle} on ${date}, ${time}.`,

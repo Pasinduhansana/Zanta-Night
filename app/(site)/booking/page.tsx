@@ -13,7 +13,7 @@ export default function BookingPage() {
   return (
     <Suspense
       fallback={
-        <div className="w-full px-8 pt-40 pb-24 sm:px-14 lg:px-20">
+        <div className="w-full px-8 pt-28 pb-12 sm:px-14 sm:py-16 lg:px-20">
           <div className="skeleton h-96 w-full" />
         </div>
       }

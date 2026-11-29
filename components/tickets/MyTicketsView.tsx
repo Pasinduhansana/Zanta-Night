@@ -151,7 +151,7 @@ export default function MyTicketsView() {
       <section
         ref={rootRef}
         data-ghost="TICKETS"
-        className="page-shell mx-auto w-full max-w-4xl px-5 pt-40 pb-24 sm:px-8"
+        className="page-shell mx-auto w-full max-w-4xl px-5 pt-28 pb-12 sm:px-8 sm:py-16"
       >
         <div data-page-head className="flex items-center gap-3 text-mist">
           <Loader2 className="h-4 w-4 animate-spin text-acid" />
@@ -168,7 +168,7 @@ export default function MyTicketsView() {
       <section
         ref={rootRef}
         data-ghost="TICKETS"
-        className="page-shell mx-auto w-full max-w-2xl px-5 pt-40 pb-24 sm:px-8"
+        className="page-shell mx-auto w-full max-w-2xl px-5 pt-28 pb-12 sm:px-8 sm:py-16"
       >
         <div data-page-head className="border border-[#ff7a6b]/40 bg-[#ff7a6b]/8 p-8 sm:p-10">
           <AlertTriangle className="h-7 w-7 text-[#ff7a6b]" />
@@ -205,7 +205,7 @@ export default function MyTicketsView() {
     <section
       ref={rootRef}
       data-ghost="TICKETS"
-      className="page-shell mx-auto w-full max-w-4xl px-5 pb-24 pt-32 sm:px-8 sm:pt-36"
+      className="page-shell mx-auto w-full max-w-4xl px-5 pt-28 pb-12 sm:px-8 sm:py-16"
     >
       <div data-page-head className="flex flex-wrap items-start justify-between gap-4">
         <div>

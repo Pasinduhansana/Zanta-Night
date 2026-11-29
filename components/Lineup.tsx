@@ -193,7 +193,9 @@ export default function Lineup() {
               </div>
 
               <div className="absolute bottom-10 right-6 shrink-0 text-right sm:bottom-14 sm:right-14 lg:right-20">
-                <span className="kicker kicker-lg inline-block bg-white px-3 py-1.5 text-black">{t.countdown.date}</span>
+                <span className="kicker kicker-lg inline-block bg-white px-3 py-1.5 text-black">
+                  {t.tickets.details.time}
+                </span>
                 <p className="mt-2 font-display text-[clamp(0.9rem,2vw,1.5rem)] font-semibold tracking-wide text-bone">{stage.time}</p>
               </div>
 
@@ -202,7 +204,7 @@ export default function Lineup() {
                   <span className="kicker kicker-lg inline-block bg-white px-3 py-1.5 text-black">Chapter 0{i + 1}</span>
                 </div>
                 <h3 className="mt-4 text-[clamp(2.8rem,9vw,8rem)] font-extrabold uppercase leading-[0.86] tracking-tight">{stage.title}</h3>
-                <p className="mt-5 max-w-lg text-sm leading-relaxed text-mist sm:text-base">{stage.description}</p>
+                <p className="mt-5 max-w-lg text-sm leading-relaxed text-mist sm:text-[18px]">{stage.description}</p>
 
                 {i === stages.length - 1 && (
                   <div className="mt-6 flex flex-wrap items-center gap-4">

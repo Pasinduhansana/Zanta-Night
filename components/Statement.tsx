@@ -85,12 +85,12 @@ export default function Statement() {
     <section
       ref={rootRef}
       aria-label="Enter the night"
-      className="grain relative isolate overflow-hidden bg-[radial-gradient(120%_90%_at_50%_30%,#2a302e_0%,#171c1a_52%,#070b0a_100%)] py-28 sm:py-36 lg:py-44"
+      className="grain relative isolate overflow-hidden bg-[radial-gradient(120%_90%_at_50%_30%,#2a302e_0%,#171c1a_52%,#070b0a_100%)] py-12 sm:py-12 lg:py-16"
     >
       {/* header */}
       <div ref={headRef} className="relative w-full px-6 sm:px-14 lg:px-20">
         <div className="flex items-center justify-between gap-6 border-b border-white/10 pb-5">
-          <span className="kicker text-acid">01 — The night</span>
+          <span className="kicker kicker-lg text-acid">01 — The night</span>
           <span className="kicker text-mist">Dec 25</span>
         </div>
         <div className="mt-6 flex flex-wrap items-center gap-4">

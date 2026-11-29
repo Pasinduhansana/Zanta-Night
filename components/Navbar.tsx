@@ -17,16 +17,15 @@ function LangSwitch({ className = "" }: { className?: string }) {
     <div
       role="group"
       aria-label="Language"
-      className={`flex items-center gap-3 ${className} border border-white/50 items-center rounded-[4px] h-10 px-4 sm:text-[0.78rem]`}
+      className={`flex items-center h-10 gap-3 rounded-[4px] border border-white/50 px-3 sm:text-[0.78rem] ${className}`}
     >
       {LANGS.map((code, i) => (
-        <div className="flex flex-row items-center gap-2">
+        <div key={code} className="flex flex-row items-center gap-2">
           <button
-            key={code}
             type="button"
             onClick={() => setLang(code)}
             aria-pressed={lang === code}
-            className={`cursor-pointer leading-none transition-opacity ${lang === code ? "opacity-100" : "opacity-50 hover:opacity-100"}`}
+            className={`cursor-pointer leading-none transition-opacity ${lang === code ? "opacity-100 " : "opacity-50 hover:opacity-100"}`}
           >
             {LANG_LABELS[code]}
           </button>
@@ -143,7 +142,7 @@ export default function Navbar() {
             aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
             aria-expanded={open}
             aria-controls="site-menu"
-            className="cursor-pointer uppercase leading-none transition-opacity hover:opacity-60 items-center rounded-[4px] border-1 border-white/50  text-white sm:h-10 sm:gap-7 sm:px-6 sm:text-[0.78rem]"
+            className="inline-flex h-10 cursor-pointer items-center rounded-[4px] border border-white/50 px-3 text-[0.7rem] uppercase leading-none transition-opacity hover:opacity-60 sm:px-6 sm:text-[0.78rem]"
           >
             {t.nav.menu}
           </button>
@@ -168,7 +167,7 @@ export default function Navbar() {
               transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
               className="relative flex h-full flex-col justify-center gap-2 px-7 pt-16 sm:px-14"
             >
-              <span className="kicker mb-6 text-jade">{t.nav.menu}</span>
+              <span className="mb-6 text-jade text-[20px] font-semibold">{t.nav.menu}</span>
               {EVENT.nav.map((item, i) => (
                 <motion.div
                   key={item.key}
@@ -181,7 +180,7 @@ export default function Navbar() {
                     onClick={close}
                     className="group flex items-baseline gap-4 border-b border-white/8 py-4 font-display text-5xl uppercase text-bone transition-colors hover:text-acid sm:text-6xl"
                   >
-                    <span className="font-sans text-[0.6rem] tracking-[0.3em] text-jade">0{i + 1}</span>
+                    <span className="font-sans text-[20px] tracking-[0.3em] text-jade">0{i + 1}</span>
                     {t.nav[item.key]}
                   </Link>
                 </motion.div>
@@ -190,16 +189,23 @@ export default function Navbar() {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 }}
-                className="mt-8 flex flex-col items-stretch gap-4"
+                className="mt-8 flex flex-row items-stretch gap-2 sm:gap-3"
               >
-                <Link href="/booking" onClick={close} className="btn-acid w-full px-6 py-4 text-xs">
-                  <Ticket className="h-4 w-4" strokeWidth={2.5} />
+                <Link
+                  href="/booking"
+                  onClick={close}
+                  className="btn-acid min-w-0 flex-1 px-3 py-3.5 text-[0.6rem] sm:px-6 sm:py-4 sm:text-xs"
+                >
+                  <Ticket className="h-4 w-4 shrink-0" strokeWidth={2.5} />
                   {t.nav.getTicketsFrom(EVENT.ticket.priceLabel)}
                 </Link>
-                <Link href="/login" onClick={close} className="btn-ghost w-full border-acid/40 px-6 py-4 text-xs">
+                <Link
+                  href="/login"
+                  onClick={close}
+                  className="btn-ghost min-w-0 flex-1 border-acid/40 px-3 py-3.5 text-[0.6rem] sm:px-6 sm:py-4 sm:text-xs"
+                >
                   {t.nav.myTickets}
                 </Link>
-                <LangSwitch className="self-start" />
               </motion.div>
             </motion.div>
           </motion.div>

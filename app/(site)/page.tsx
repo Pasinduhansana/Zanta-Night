@@ -11,8 +11,8 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Lineup />
       <Statement />
+      <Lineup />
       {/* <Intro /> */}
       <Details />
       <Sponsors />
