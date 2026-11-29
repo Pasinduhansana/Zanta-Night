@@ -17,7 +17,7 @@ function LangSwitch({ className = "" }: { className?: string }) {
     <div
       role="group"
       aria-label="Language"
-      className={`flex items-center h-10 gap-3 rounded-[4px] border border-white/50 px-3 sm:text-[0.78rem] ${className}`}
+      className={`flex h-9 items-center gap-3 rounded-[4px] border border-white/50 px-3 sm:h-10 sm:text-[0.78rem] ${className}`}
     >
       {LANGS.map((code, i) => (
         <div key={code} className="flex flex-row items-center gap-2">
@@ -142,7 +142,7 @@ export default function Navbar() {
             aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
             aria-expanded={open}
             aria-controls="site-menu"
-            className="inline-flex h-10 cursor-pointer items-center rounded-[4px] border border-white/50 px-3 text-[0.7rem] uppercase leading-none transition-opacity hover:opacity-60 sm:px-6 sm:text-[0.78rem]"
+            className="inline-flex h-9 cursor-pointer items-center rounded-[4px] border border-white/50 px-3 text-[0.7rem] uppercase leading-none transition-opacity hover:opacity-60 sm:h-10 sm:px-6 sm:text-[0.78rem]"
           >
             {t.nav.menu}
           </button>
@@ -165,7 +165,7 @@ export default function Navbar() {
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: -24, opacity: 0 }}
               transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              className="relative flex h-full flex-col justify-center gap-2 px-7 pt-16 sm:px-14"
+              className="relative flex h-full flex-col justify-center gap-2 overflow-y-auto px-6 pt-20 sm:px-14 sm:pt-16"
             >
               <span className="mb-6 text-jade text-[20px] font-semibold">{t.nav.menu}</span>
               {EVENT.nav.map((item, i) => (
@@ -178,7 +178,7 @@ export default function Navbar() {
                   <Link
                     href={item.href}
                     onClick={close}
-                    className="group flex items-baseline gap-4 border-b border-white/8 py-4 font-display text-5xl uppercase text-bone transition-colors hover:text-acid sm:text-6xl"
+                    className="group flex items-baseline gap-3 border-b border-white/8 py-3 font-display text-[clamp(2.1rem,10vw,6rem)] uppercase text-bone transition-colors hover:text-acid sm:gap-4 sm:py-4 sm:text-6xl"
                   >
                     <span className="font-sans text-[20px] tracking-[0.3em] text-jade">0{i + 1}</span>
                     {t.nav[item.key]}

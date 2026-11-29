@@ -152,7 +152,7 @@ export default function Lineup() {
           <span className="kicker kicker-lg text-mist">{t.lineup.count}</span>
         </div>
         <div className="mt-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <h2 className="text-[clamp(2.6rem,7.5vw,6.5rem)] leading-[0.9] tracking-tight">
+          <h2 className="text-[clamp(2.2rem,8.5vw,6.5rem)] leading-[0.9] tracking-tight sm:text-[clamp(2.6rem,7.5vw,6.5rem)]">
             {timeline.headingTop}
             <span className="block text-metallic-sheen">{timeline.headingBottom}</span>
           </h2>
@@ -191,12 +191,14 @@ export default function Lineup() {
             </div>
 
             {/* chapter content */}
-            <div className="relative z-10 flex h-full flex-col justify-between px-6 pb-10 pt-8 sm:px-14 sm:pb-14 sm:pt-12 lg:px-20">
+            <div className="relative z-10 flex h-full flex-col justify-between px-5 pb-28 pt-6 sm:px-14 sm:pb-14 sm:pt-12 lg:px-20">
               <div className="flex items-start justify-between gap-4">
-                <span className="font-display text-[clamp(7rem,20vw,19rem)] leading-none text-hollow opacity-40">0{i + 1}</span>
+                <span className="font-display text-[clamp(4.5rem,18vw,19rem)] leading-none text-hollow opacity-40 sm:text-[clamp(7rem,20vw,19rem)]">
+                  0{i + 1}
+                </span>
               </div>
 
-              <div className="absolute bottom-10 right-6 shrink-0 text-right sm:bottom-14 sm:right-14 lg:right-20">
+              <div className="absolute bottom-8 right-5 shrink-0 text-right sm:bottom-14 sm:right-14 lg:right-20">
                 <span className="kicker kicker-lg inline-block bg-white px-3 py-1.5 text-black">
                   {t.tickets.details.time}
                 </span>
@@ -207,7 +209,7 @@ export default function Lineup() {
                 <div data-stage-static className="flex items-center gap-4">
                   <span className="kicker kicker-lg inline-block bg-white px-3 py-1.5 text-black">Chapter 0{i + 1}</span>
                 </div>
-                <h3 className="mt-4 text-[clamp(2.8rem,9vw,8rem)] font-extrabold uppercase leading-[0.86] tracking-tight">{stage.title}</h3>
+                <h3 className="mt-4 text-[clamp(2rem,11vw,8rem)] font-extrabold uppercase leading-[0.86] tracking-tight sm:text-[clamp(2.8rem,9vw,8rem)]">{stage.title}</h3>
                 <p className="mt-5 max-w-lg text-sm leading-relaxed text-mist sm:text-[18px]">{stage.description}</p>
 
                 {i === stages.length - 1 && (
@@ -225,7 +227,7 @@ export default function Lineup() {
 
         {/* progress rail */}
         {!reduced && (
-          <div className="pointer-events-none absolute right-5 top-1/2 z-20 flex -translate-y-1/2 flex-col items-center gap-4 sm:right-9">
+          <div className="pointer-events-none absolute right-5 top-1/2 z-20 hidden -translate-y-1/2 flex-col items-center gap-4 sm:flex sm:right-9">
             <div className="relative h-24 w-px bg-white/15 sm:h-32">
               <div ref={progressRef} className="absolute inset-x-0 top-0 h-full origin-top bg-acid" />
             </div>

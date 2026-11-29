@@ -1,16 +1,20 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import type { RefObject } from "react";
 import Image from "next/image";
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { EVENT } from "@/lib/event-config";
 
+type ConsoleMotion = { x: number; y: number };
+
 type DjConsole3DProps = {
   className?: string;
+  motionRef?: RefObject<ConsoleMotion>;
 };
 
-export default function DjConsole3D({ className = "" }: DjConsole3DProps) {
+export default function DjConsole3D({ className = "", motionRef }: DjConsole3DProps) {
   const hostRef = useRef<HTMLDivElement | null>(null);
   const fallbackRef = useRef<HTMLImageElement | null>(null);
 
@@ -22,7 +26,7 @@ export default function DjConsole3D({ className = "" }: DjConsole3DProps) {
     let dispose3d: (() => void) | null = null;
 
     try {
-      dispose3d = buildScene(host);
+      dispose3d = buildScene(host, motionRef);
       if (!disposed) {
         fallbackRef.current?.style.setProperty("display", "none");
       } else {
@@ -37,7 +41,7 @@ export default function DjConsole3D({ className = "" }: DjConsole3DProps) {
       disposed = true;
       dispose3d?.();
     };
-  }, []);
+  }, [motionRef]);
 
   return (
     <div ref={hostRef} className={`relative ${className}`}>
@@ -156,7 +160,7 @@ function makeScreenTexture(): THREE.CanvasTexture {
   return tex;
 }
 
-function buildScene(host: HTMLElement) {
+function buildScene(host: HTMLElement, motionRef?: RefObject<ConsoleMotion>) {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const scene = new THREE.Scene();
@@ -509,8 +513,8 @@ function buildScene(host: HTMLElement) {
       velocity = 0;
     }
     tilt += (tiltTarget - tilt) * 0.08;
-    rig.rotation.y = spin;
-    rig.rotation.x = tilt;
+    rig.rotation.y = spin + (motionRef?.current?.y ?? 0);
+    rig.rotation.x = tilt + (motionRef?.current?.x ?? 0);
 
     if (!reduce) {
       led.emissiveIntensity = 0.7 + Math.sin(t * 1.7) * 0.1;

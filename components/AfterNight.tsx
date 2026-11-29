@@ -76,7 +76,7 @@ export default function AfterNight() {
           After the night
         </p>
 
-        <h2 className="mt-7 font-display text-[clamp(2.6rem,8vw,7rem)] leading-[0.9] tracking-tight">
+        <h2 className="mt-7 font-display text-[clamp(1.9rem,8.5vw,7rem)] leading-[0.9] tracking-tight sm:text-[clamp(2.6rem,8vw,7rem)]">
           <span data-after-line className="block text-metallic-sheen">
             THE NIGHT ENDS.
           </span>

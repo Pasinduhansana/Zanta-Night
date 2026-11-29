@@ -111,7 +111,7 @@ export default function Statement() {
             <div className="overflow-hidden pb-[0.08em]">
               <span
                 data-st-line
-                className={`block whitespace-nowrap font-display text-[clamp(2.9rem,11vw,10rem)] font-extrabold uppercase leading-[0.88] tracking-[-0.035em] ${line.cls}`}
+                className={`block whitespace-nowrap font-display text-[clamp(1.9rem,8.5vw,10rem)] font-extrabold uppercase leading-[0.88] tracking-[-0.035em] sm:text-[clamp(2.9rem,11vw,10rem)] ${line.cls}`}
               >
                 {line.text}
               </span>

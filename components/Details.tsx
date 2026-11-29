@@ -111,7 +111,7 @@ export default function Details() {
         </div>
 
         <div className="mt-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <h2 className="text-[clamp(2.6rem,7vw,6rem)] leading-[0.9] tracking-tight">
+          <h2 className="text-[clamp(2.1rem,8vw,6rem)] leading-[0.9] tracking-tight sm:text-[clamp(2.6rem,7vw,6rem)]">
             {t.details.headingTop}
             <span className="block text-metallic-sheen">{t.details.headingBottom}</span>
           </h2>
@@ -127,7 +127,7 @@ export default function Details() {
               className="flex flex-col gap-2 border-b border-white/12 py-7 will-change-transform sm:flex-row sm:items-baseline sm:justify-between sm:gap-8"
             >
               <span className="kicker shrink-0 text-mist sm:w-40">{row.label}</span>
-              <span className="flex-1 font-display text-[clamp(1.9rem,5vw,4.2rem)] leading-[0.95] tracking-tight text-bone">
+              <span className="flex-1 font-display text-[clamp(1.4rem,6vw,4.2rem)] leading-[0.95] tracking-tight text-bone sm:text-[clamp(1.9rem,5vw,4.2rem)]">
                 {row.value}
               </span>
               <span className="shrink-0 text-[0.64rem] font-semibold uppercase tracking-[0.24em] text-acid/90 sm:max-w-[16rem] sm:text-right">

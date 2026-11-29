@@ -138,7 +138,7 @@ export default function TicketsSection() {
               <span className="kicker text-acid">{t.tickets.generalEntry}</span>
               <p
                 data-ticket-price
-                className="mt-4 font-display text-[clamp(4rem,12vw,9rem)] leading-[0.85] text-metallic will-change-transform"
+                className="mt-4 font-display text-[clamp(3rem,14vw,9rem)] leading-[0.85] text-metallic will-change-transform sm:text-[clamp(4rem,12vw,9rem)]"
               >
                 {EVENT.ticket.priceLabel}
               </p>
@@ -184,7 +184,7 @@ export default function TicketsSection() {
               </span>
             </div>
 
-            <div className="mt-5 flex items-center gap-5">
+            <div className="mt-5 flex flex-wrap items-center gap-4 sm:gap-5">
               <button
                 type="button"
                 onClick={() => setQty((q) => Math.max(1, q - 1))}

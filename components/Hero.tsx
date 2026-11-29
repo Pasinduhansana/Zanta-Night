@@ -31,6 +31,8 @@ export default function Hero() {
   const sideRef = useRef<HTMLDivElement | null>(null);
   const consoleRef = useRef<HTMLDivElement | null>(null);
   const consoleRevealRef = useRef<HTMLDivElement | null>(null);
+  const consoleStageRef = useRef<HTMLDivElement | null>(null);
+  const consoleMotionRef = useRef({ x: 0.16, y: 0 });
   const quoteRef = useRef<HTMLDivElement | null>(null);
   const frontRef = useRef<HTMLDivElement | null>(null);
   const nameRef = useRef<HTMLSpanElement | null>(null);
@@ -65,7 +67,12 @@ export default function Hero() {
           [artistRef.current, { opacity: 0, y: 70, duration: 1.4, delay: enterAt + 0.1 }],
           [
             consoleRevealRef.current,
-            { opacity: 0, yPercent: 75, duration: 1.5, delay: enterAt + 0.25 },
+            {
+              opacity: 0,
+              y: () => window.innerHeight,
+              duration: 1.6,
+              delay: enterAt + 0.25,
+            },
           ],
         ];
         inTweens.forEach(([el, vars]) => {
@@ -99,7 +106,49 @@ export default function Hero() {
         par(scriptRef.current, { yPercent: -40 });
         par(sideRef.current, { yPercent: -60 });
         par(quoteRef.current, { yPercent: -70 });
-        par(frontRef.current, { yPercent: -35 });
+        if (window.innerWidth >= 640) par(frontRef.current, { yPercent: -35 });
+
+        if (consoleRef.current) {
+          const morph = gsap.timeline({
+            scrollTrigger: {
+              trigger: root,
+              start: "bottom 85%",
+              end: "bottom 5%",
+              scrub: 1,
+            },
+          });
+          morph
+            .to(
+              consoleMotionRef.current,
+              { x: Math.PI / 2, y: 0.16, ease: "none" },
+              0,
+            )
+            .fromTo(
+              consoleRef.current,
+              { x: 0, y: 0, scale: 1 },
+              {
+                x: () => (window.innerWidth < 768 ? window.innerWidth * 0.18 : window.innerWidth * 0.26),
+                y: () => -window.innerHeight * 0.18,
+                scale: 0.78,
+                ease: "none",
+              },
+              0,
+            );
+        }
+
+        const nextSection = root.nextElementSibling;
+        if (nextSection && consoleStageRef.current) {
+          gsap.to(consoleStageRef.current, {
+            autoAlpha: 0,
+            ease: "none",
+            scrollTrigger: {
+              trigger: nextSection,
+              start: "bottom 70%",
+              end: "bottom 20%",
+              scrub: true,
+            },
+          });
+        }
 
         return () => {
           tl.scrollTrigger?.kill();
@@ -170,7 +219,7 @@ export default function Hero() {
     <section
       id="home"
       ref={rootRef}
-      className="relative isolate min-h-[100svh] overflow-hidden bg-abyss"
+      className="relative isolate z-30 min-h-[100svh] overflow-hidden bg-abyss"
     >
       <h1 className="sr-only">
         {EVENT.name} — {t.event.subtitle}
@@ -178,8 +227,9 @@ export default function Hero() {
 
       {/* ------------------------------------------------ image 4 — dj console */}
       <div
+        ref={consoleStageRef}
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 -bottom-[125px] z-20 flex justify-center px-4"
+        className="pointer-events-none fixed inset-x-0 -bottom-[125px] z-20 flex justify-center px-4 [perspective:1200px]"
       >
         <div
           ref={consoleRevealRef}
@@ -187,7 +237,10 @@ export default function Hero() {
           className="will-change-transform"
         >
           <div ref={consoleRef} className="will-change-transform">
-            <DjConsole3D className="aspect-[14/5] w-[min(92vw,980px)]" />
+            <DjConsole3D
+              className="aspect-[14/5] w-[min(86vw,880px)]"
+              motionRef={consoleMotionRef}
+            />
           </div>
         </div>
       </div>
@@ -215,11 +268,11 @@ export default function Hero() {
       {/* ------------------------------------------------------- watermark */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-[26%] z-0 flex justify-center px-4 sm:top-[15%]"
+        className="pointer-events-none absolute inset-x-0 top-[58%] z-0 flex justify-center px-4 sm:top-[15%]"
       >
         <div
           ref={watermarkRef}
-          className="select-none font-display text-[clamp(7rem,30vw,26rem)] font-black uppercase leading-none tracking-[-0.04em] text-white/[0.055] will-change-transform"
+          className="select-none font-display text-[clamp(4rem,32vw,26rem)] font-black uppercase leading-none tracking-[-0.04em] text-white/[0.055] will-change-transform sm:text-[clamp(7rem,30vw,26rem)]"
         >
           {EVENT.wordmark[0]}
         </div>
@@ -228,11 +281,11 @@ export default function Hero() {
       {/* ------------------------------------------- green script — "Night" */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-[33%] z-[1] flex justify-center sm:top-[17%]"
+        className="pointer-events-none absolute inset-x-0 bottom-[38%] top-auto z-[1] flex justify-center sm:bottom-auto sm:top-[17%]"
       >
         <div
           ref={scriptRef}
-          className="font-marker -rotate-3 text-[clamp(4rem,16vw,14rem)] leading-none text-acid [text-shadow:0_0_36px_rgba(182,255,0,.35),0_0_90px_rgba(182,255,0,.18)] will-change-transform"
+          className="font-marker -rotate-3 text-[clamp(3rem,18vw,14rem)] leading-none text-acid [text-shadow:0_0_36px_rgba(182,255,0,.35),0_0_90px_rgba(182,255,0,.18)] will-change-transform sm:text-[clamp(4rem,16vw,14rem)]"
         >
           {scriptWord}
         </div>
@@ -245,7 +298,7 @@ export default function Hero() {
       >
         <div
           ref={artistRef}
-          className="relative h-[clamp(340px,70vh,840px)] w-[min(94vw,700px)] will-change-transform"
+          className="relative h-[clamp(240px,46svh,500px)] w-[min(90vw,700px)] will-change-transform sm:h-[clamp(340px,70vh,840px)] sm:w-[min(94vw,700px)]"
         >
           <Image
             src={EVENT.images.heroArtist}
@@ -327,7 +380,7 @@ export default function Hero() {
       {/* -------------------------------------------------------- top quote */}
       <div
         ref={quoteRef}
-        className="absolute inset-x-0 top-24 z-30 flex justify-center px-6 will-change-transform sm:top-28"
+        className="absolute inset-x-0 top-[5.25rem] z-30 flex justify-center px-6 will-change-transform sm:top-28"
       >
         <p
           data-hero-in
@@ -341,16 +394,16 @@ export default function Hero() {
       {/* ------------------------------------------------------- front block */}
       <div
         ref={frontRef}
-        className="absolute inset-x-0 bottom-0 z-30 will-change-transform"
+        className="absolute inset-x-0 top-[8.5rem] z-30 will-change-transform sm:top-auto sm:bottom-0"
       >
-        <div className="px-6 pb-10 sm:px-10 lg:px-16 lg:pb-14">
-          <div className="flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+        <div className="px-6 sm:px-10 sm:pb-10 lg:px-16 lg:pb-14">
+          <div className="flex flex-col gap-4 sm:gap-7 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
             {/* headline */}
             <div className="min-w-0">
               <p
                 data-hero-in
                 data-at="0.45"
-                className="flex flex-wrap items-baseline gap-x-3 gap-y-1.5 font-medium uppercase tracking-[0.04em] text-bone"
+                className="flex flex-wrap items-baseline gap-x-3 gap-y-1.5 font-medium uppercase tracking-[0.04em] text-bone max-sm:justify-center max-sm:text-center"
               >
                 <span className="text-[clamp(0.95rem,2.4vw,1rem)]">{t.hero.poster.lead}</span>
                 <span className="bg-acid px-2 py-[3px] text-[clamp(0.95rem,2.4vw,1rem)] text-abyss">
@@ -366,17 +419,20 @@ export default function Hero() {
               <p
                 data-hero-in
                 data-at="0.68"
-                className="mt-4 text-[0.62rem] font-medium uppercase tracking-[0.3em] text-mist sm:text-[0.85rem]"
+                className="mt-3 text-[0.62rem] font-medium uppercase tracking-[0.3em] text-mist max-sm:text-center sm:mt-4 sm:text-[0.85rem]"
               >
                 {EVENT.venue.statusLabel}
               </p>
             </div>
 
             {/* ticket + cta */}
-            <div className="flex shrink-0 flex-col items-start gap-4 lg:items-end">
+            <div className="flex shrink-0 flex-col items-start gap-4 max-sm:items-center lg:items-end">
               <div data-hero-in data-at="0.75">
                 <span ref={ctaRef} className="inline-flex will-change-transform">
-                  <Link href="/booking?qty=1" className="btn-acid px-8 py-4 text-[0.72rem]">
+                  <Link
+                    href="/booking?qty=1"
+                    className="btn-acid px-6 py-3.5 text-[0.68rem] sm:px-8 sm:py-4 sm:text-[0.72rem]"
+                  >
                     <Ticket className="h-4 w-4" strokeWidth={2.5} />
                     {t.hero.cta(EVENT.ticket.priceLabel)}
                   </Link>
@@ -389,9 +445,9 @@ export default function Hero() {
           <div
             data-hero-in
             data-at="0.85"
-            className="mt-8 flex items-center justify-between gap-4 border-t border-white/10 pt-4 text-[0.85rem] font-medium uppercase tracking-[0.25em] text-mist/70"
+            className="mt-5 flex items-center justify-between gap-4 border-t border-white/10 pt-4 text-[0.6rem] font-medium uppercase tracking-[0.2em] text-mist/70 max-sm:absolute max-sm:inset-x-0 max-sm:top-[calc(100svh-12.5rem)] max-sm:mt-0 max-sm:flex-col max-sm:items-center max-sm:justify-center max-sm:gap-1 max-sm:px-6 max-sm:text-center sm:mt-8 sm:text-[0.85rem] sm:tracking-[0.25em]"
           >
-            <span className="truncate">
+            <span className="truncate max-sm:whitespace-normal">
               {EVENT.date.shortLabel} · {EVENT.time.label}
             </span>
             <span
