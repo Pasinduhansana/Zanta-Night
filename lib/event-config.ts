@@ -107,8 +107,12 @@ export const EVENT = {
     party: "/images/exp-party.svg",
   },
 
-  /** Social links shown in the closing scene — fill in real profiles. */
-  socials: [] as { label: string; href: string }[],
+  /** Social links shown in the closing scene — replace with official profiles. */
+  socials: [
+    { label: "Instagram", href: "https://www.instagram.com/" },
+    { label: "TikTok", href: "https://www.tiktok.com/" },
+    { label: "Facebook", href: "https://www.facebook.com/" },
+  ] as { label: string; href: string }[],
 
   nav: [
     { key: "home", href: "/#home" },
