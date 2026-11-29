@@ -140,7 +140,11 @@ export default function Lineup() {
   }, [reduced]);
 
   return (
-    <section id="lineup" ref={rootRef} className="grain relative bg-abyss">
+    <section
+      id="lineup"
+      ref={rootRef}
+      className="grain relative bg-[radial-gradient(120%_90%_at_50%_30%,#2a302e_0%,#171c1a_52%,#070b0a_100%)]"
+    >
       {/* ------------------------------------------------------------- intro */}
       <div className="relative w-full px-6 pt-24 sm:px-14 sm:pt-32 lg:px-20">
         <div className="flex items-center justify-between gap-6 border-b border-white/10 pb-5">

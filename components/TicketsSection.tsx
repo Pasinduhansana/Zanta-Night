@@ -72,7 +72,11 @@ export default function TicketsSection() {
   ];
 
   return (
-    <section id="tickets" ref={rootRef} className="grain relative overflow-hidden py-24 sm:py-36">
+    <section
+      id="tickets"
+      ref={rootRef}
+      className="grain relative overflow-hidden bg-[radial-gradient(120%_90%_at_50%_30%,#2a302e_0%,#171c1a_52%,#070b0a_100%)] py-24 sm:py-36"
+    >
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(75%_60%_at_50%_100%,rgba(0,143,85,.28),transparent_72%)]"

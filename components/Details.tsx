@@ -85,7 +85,11 @@ export default function Details() {
   }, []);
 
   return (
-    <section id="details" ref={rootRef} className="grain relative overflow-hidden py-24 sm:py-32">
+    <section
+      id="details"
+      ref={rootRef}
+      className="grain relative overflow-hidden bg-[radial-gradient(120%_90%_at_50%_30%,#2a302e_0%,#171c1a_52%,#070b0a_100%)] py-24 sm:py-32"
+    >
       {/* ghost date */}
       <span
         ref={ghostRef}
