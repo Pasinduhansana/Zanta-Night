@@ -105,9 +105,10 @@ export default function Hero() {
         if (window.innerWidth >= 640) par(frontRef.current, { yPercent: -35 });
 
         if (consoleRef.current) {
-          const head = root.nextElementSibling?.querySelector<HTMLElement>(
-            "[data-statement-lines], [data-statement-head]",
-          );
+          const next = root.nextElementSibling;
+          const head =
+            next?.querySelector<HTMLElement>("[data-statement-lines]") ??
+            next?.querySelector<HTMLElement>("[data-statement-head]");
           const targetX = () => {
             if (!head) return window.innerWidth * 0.28;
             const rect = head.getBoundingClientRect();

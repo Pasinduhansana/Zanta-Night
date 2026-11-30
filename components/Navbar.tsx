@@ -47,7 +47,6 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     let last = window.scrollY;
-    setScrolled(last > 24);
     const onScroll = () => {
       const y = window.scrollY;
       setScrolled(y > 24);
