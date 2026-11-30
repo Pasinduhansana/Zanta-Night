@@ -728,20 +728,33 @@ export default function BookingView() {
           {bank && (
             <div data-page-reveal className="page-panel card-sheen p-6">
               <p className="kicker text-acid">{t.booking.bank.heading}</p>
-              <div className="mt-4 border border-white/10 bg-abyss/70 px-5 py-4">
-                {[bank.name, bank.branch].filter(Boolean).join(" — ") && (
-                  <p className="font-medium text-bone">
-                    {[bank.name, bank.branch].filter(Boolean).join(" — ")}
-                  </p>
-                )}
-                <p className="mt-0.5 font-display text-xl tracking-wider text-acid">
-                  {bank.accountNumber}
-                </p>
-                {bank.mobileNumber && (
-                  <p className="mt-1 text-sm text-mist">
-                    {t.booking.bank.mobile} — {bank.mobileNumber}
-                  </p>
-                )}
+              <div className="mt-4 divide-y divide-white/10 border border-white/10 bg-abyss/70 px-5">
+                {(
+                  [
+                    [t.booking.bank.name, bank.name, false],
+                    [t.booking.bank.branch, bank.branch, false],
+                    [t.booking.bank.mobile, bank.mobileNumber, false],
+                    [t.booking.bank.account, bank.accountNumber, true],
+                  ] as const
+                ).map(([label, value, accent]) => (
+                  <div
+                    key={label}
+                    className="flex items-baseline justify-between gap-4 py-3 text-sm"
+                  >
+                    <span className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-mist">
+                      {label}
+                    </span>
+                    <span
+                      className={`text-right font-medium ${
+                        accent
+                          ? "font-display text-lg tracking-wider text-acid"
+                          : "text-bone"
+                      }`}
+                    >
+                      {value || "?"}
+                    </span>
+                  </div>
+                ))}
               </div>
               <p className="mt-3 text-[0.8rem] uppercase tracking-[0.14em] text-mist">
                 {t.booking.bank.instruction}

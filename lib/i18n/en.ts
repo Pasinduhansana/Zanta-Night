@@ -298,7 +298,10 @@ export const en = {
     bank: {
       heading: "Bank details",
       instruction: "Submit your payment slip once you have paid to the above bank.",
+      name: "Bank name",
+      branch: "Branch",
       mobile: "Mobile",
+      account: "Account",
     },
   },
   confirmation: {

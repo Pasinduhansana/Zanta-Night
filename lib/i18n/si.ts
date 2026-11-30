@@ -304,7 +304,10 @@ export const si: Dict = {
     bank: {
       heading: "බැංකු විස්තර",
       instruction: "ඉහත බැංකුවට ගෙවීම සිදු කළ පසු ගෙවීම් රිසිට් පත ඉදිරිපත් කරන්න.",
+      name: "බැංකු නාමය",
+      branch: "ශාඛාව",
       mobile: "ජංගම",
+      account: "ගිණුම් අංකය",
     },
   },
   confirmation: {
