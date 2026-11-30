@@ -104,6 +104,7 @@ export default function Hero() {
         par(quoteRef.current, { yPercent: -70 });
         if (window.innerWidth >= 640) par(frontRef.current, { yPercent: -35 });
 
+        const morphEndViewport = 0.45;
         if (consoleRef.current) {
           const next = root.nextElementSibling;
           const head =
@@ -120,7 +121,7 @@ export default function Hero() {
             const sectionTop = root.getBoundingClientRect().bottom + window.scrollY;
             const headRect = head.getBoundingClientRect();
             const headCenterDoc = headRect.top + window.scrollY + headRect.height / 2;
-            const endScroll = sectionTop - vh * 0.05;
+            const endScroll = sectionTop - vh * morphEndViewport;
             const targetCenter = headCenterDoc - endScroll;
             const consoleHeight = consoleRef.current.offsetHeight;
             const baseCenter = vh + 125 - consoleHeight / 2;
@@ -130,9 +131,9 @@ export default function Hero() {
           const morph = gsap.timeline({
             scrollTrigger: {
               trigger: root,
-              start: "bottom 85%",
-              end: "bottom 5%",
-              scrub: 1,
+              start: "bottom bottom",
+              end: `bottom ${morphEndViewport * 100}%`,
+              scrub: 0.6,
               invalidateOnRefresh: true,
             },
           });
@@ -152,13 +153,13 @@ export default function Hero() {
              consoleStageRef.current,
              { y: 0 },
              {
-               y: () => -(nextSection.offsetHeight + window.innerHeight * 0.05),
-               ease: "none",
-               scrollTrigger: {
-                 trigger: nextSection,
-                 start: "top 5%",
-                 end: "bottom top",
-                 scrub: true,
+                y: () => -(nextSection.offsetHeight + window.innerHeight * morphEndViewport),
+                ease: "none",
+                scrollTrigger: {
+                  trigger: nextSection,
+                  start: `top ${morphEndViewport * 100}%`,
+                  end: "bottom top",
+                  scrub: 0.6,
                  invalidateOnRefresh: true,
                },
              },
