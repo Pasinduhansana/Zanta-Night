@@ -6,6 +6,7 @@ import { gsap } from "@/lib/gsap";
 import { EVENT } from "@/lib/event-config";
 import { useT } from "@/components/providers/LanguageProvider";
 import { Ticket } from "lucide-react";
+import { useTextReveal } from "@/components/cinematic/usePageCinematics";
 
 /**
  * Section 5 — premium editorial event details.
@@ -15,6 +16,7 @@ export default function Details() {
   const t = useT();
   const rootRef = useRef<HTMLElement | null>(null);
   const ghostRef = useRef<HTMLSpanElement | null>(null);
+  useTextReveal(rootRef);
 
   const rows = [
     {
@@ -106,15 +108,22 @@ export default function Details() {
 
       <div className="relative w-full px-8 sm:px-14 lg:px-20">
         <div className="flex items-center justify-between gap-6 border-b border-white/10 pb-5">
-          <span className="kicker kicker-lg text-acid">{t.details.section}</span>
+          <span data-text-reveal className="kicker kicker-lg text-acid">
+            {t.details.section}
+          </span>
         </div>
 
         <div className="mt-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <h2 className="text-[clamp(2.1rem,8vw,6rem)] leading-[0.9] tracking-tight sm:text-[clamp(2.6rem,7vw,6rem)]">
+          <h2
+            data-text-reveal
+            className="text-[clamp(2.1rem,8vw,6rem)] leading-[0.9] tracking-tight sm:text-[clamp(2.6rem,7vw,6rem)]"
+          >
             {t.details.headingTop} {" "}
             <span className="inline text-metallic-sheen sm:block">{t.details.headingBottom}</span>
           </h2>
-          <p className="max-w-sm text-mist lg:pb-3">{t.details.note}</p>
+          <p data-text-reveal className="max-w-sm text-mist lg:pb-3">
+            {t.details.note}
+          </p>
         </div>
 
         {/* editorial rows */}

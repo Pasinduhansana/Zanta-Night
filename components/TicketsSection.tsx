@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { gsap } from "@/lib/gsap";
+import { useTextReveal } from "@/components/cinematic/usePageCinematics";
 import { EVENT, bookingHref } from "@/lib/event-config";
 import { useT } from "@/components/providers/LanguageProvider";
 import { CalendarDays, Clock, MapPin, Minus, Plus, Ticket, Users } from "lucide-react";
@@ -10,6 +11,7 @@ import { CalendarDays, Clock, MapPin, Minus, Plus, Ticket, Users } from "lucide-
 export default function TicketsSection() {
   const t = useT();
   const rootRef = useRef<HTMLElement | null>(null);
+  useTextReveal(rootRef);
   const [qty, setQty] = useState(1);
   const [stock, setStock] = useState<{ remaining: number; capacity: number } | null>(null);
   const total = EVENT.ticket.price * qty;
@@ -79,8 +81,12 @@ export default function TicketsSection() {
     >
       <div className="relative w-full px-8 sm:px-14 lg:px-20">
         <div className="flex items-center justify-between gap-6 border-b border-white/10 pb-5">
-          <span className="kicker kicker-lg text-acid">{t.tickets.section}</span>
-          <span className="kicker text-mist max-sm:hidden">{t.event.category}</span>
+          <span data-text-reveal className="kicker kicker-lg text-acid">
+            {t.tickets.section}
+          </span>
+          <span data-text-reveal className="kicker text-mist max-sm:hidden">
+            {t.event.category}
+          </span>
         </div>
 
         <div
@@ -90,7 +96,9 @@ export default function TicketsSection() {
           {/* left — offer */}
           <div className="relative p-7 sm:p-10 lg:p-12">
             <div className="relative">
-              <span className="kicker text-acid">{t.tickets.generalEntry}</span>
+              <span data-text-reveal className="kicker text-acid">
+                {t.tickets.generalEntry}
+              </span>
               <p
                 data-ticket-price
                 className="mt-4 font-display text-[clamp(3rem,14vw,9rem)] leading-[0.85] text-white will-change-transform sm:text-[clamp(4rem,12vw,9rem)]"

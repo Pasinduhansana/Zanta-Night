@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { gsap } from "@/lib/gsap";
+import { useTextReveal } from "@/components/cinematic/usePageCinematics";
 import { EVENT } from "@/lib/event-config";
 
 const LINES = [
@@ -16,8 +17,7 @@ const LINES = [
  */
 export default function Statement() {
   const rootRef = useRef<HTMLElement | null>(null);
-  const headRef = useRef<HTMLDivElement | null>(null);
-  const footRef = useRef<HTMLDivElement | null>(null);
+  useTextReveal(rootRef);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -27,18 +27,6 @@ export default function Statement() {
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        // --------------------------------------------------- staged entrances
-        if (headRef.current) {
-          gsap.from(headRef.current.children, {
-            y: 28,
-            opacity: 0,
-            duration: 0.9,
-            stagger: 0.12,
-            ease: "power3.out",
-            scrollTrigger: { trigger: headRef.current, start: "top 86%", once: true },
-          });
-        }
-
         gsap.from("[data-st-line]", {
           yPercent: 115,
           opacity: 0,
@@ -47,15 +35,6 @@ export default function Statement() {
           stagger: 0.16,
           ease: "power4.out",
           scrollTrigger: { trigger: "[data-st-lines]", start: "top 84%", once: true },
-        });
-
-        gsap.from("[data-st-foot]", {
-          y: 34,
-          opacity: 0,
-          duration: 1,
-          stagger: 0.12,
-          ease: "power3.out",
-          scrollTrigger: { trigger: footRef.current, start: "top 90%", once: true },
         });
 
         // -------------------------------------------------- scrubbed parallax
@@ -92,12 +71,15 @@ export default function Statement() {
         className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#070b0a] via-[#070b0a]/70 to-transparent sm:h-40"
       />
       {/* header */}
-      <div ref={headRef} data-statement-head className="relative w-full px-6 sm:px-14 lg:px-20">
-        <div className="flex items-center justify-between gap-6 border-b border-white/10 pb-5">
+      <div data-statement-head className="relative w-full px-6 sm:px-14 lg:px-20">
+        <div
+          data-text-reveal
+          className="flex items-center justify-between gap-6 border-b border-white/10 pb-5"
+        >
           <span className="kicker kicker-lg text-acid">01 — The night</span>
           <span className="kicker text-mist">Dec 25</span>
         </div>
-        <div className="mt-6 flex flex-wrap items-center gap-4">
+        <div data-text-reveal className="mt-6 flex flex-wrap items-center gap-4">
           <span className="chip chip-acid">Food · Colour · Sound</span>
           <span className="h-px w-16 bg-acid/50" />
           <span className="kicker text-mist">VIA Ground Thalgaswela</span>
@@ -122,14 +104,11 @@ export default function Statement() {
       </div>
 
       {/* closing note */}
-      <div
-        ref={footRef}
-        className="relative mt-16 flex w-full flex-col gap-8 border-t border-white/10 px-6 pt-8 sm:mt-24 sm:flex-row sm:items-end sm:justify-between sm:px-14 lg:px-20"
-      >
-        <p data-st-foot className="max-w-md text-sm leading-relaxed text-mist sm:text-base">
+      <div className="relative mt-16 flex w-full flex-col gap-8 border-t border-white/10 px-6 pt-8 sm:mt-24 sm:flex-row sm:items-end sm:justify-between sm:px-14 lg:px-20">
+        <p data-text-reveal className="max-w-md text-sm leading-relaxed text-mist sm:text-base">
           Food, colour and sound collide under one sky. Come for the table, stay for the drop.
         </p>
-        <div data-st-foot className="flex flex-wrap items-center gap-4">
+        <div data-text-reveal className="flex flex-wrap items-center gap-4">
           <span className="h-px w-12 bg-acid/70" />
           <span className="kicker text-bone">Zanta Night</span>
           <span className="kicker text-mist">{EVENT.time.label}</span>

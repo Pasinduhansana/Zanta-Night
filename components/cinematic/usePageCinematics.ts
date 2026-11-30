@@ -49,3 +49,35 @@ export function usePageCinematics(ref: RefObject<HTMLElement | null>) {
     return () => ctx.revert();
   }, [ref]);
 }
+
+/** Scrubbed slide + fade + blur reveal, matching the After the Night section. */
+export function useTextReveal(ref: RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const root = ref.current;
+    if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const ctx = gsap.context(() => {
+      const items = Array.from(root.querySelectorAll<HTMLElement>("[data-text-reveal]"));
+      if (!items.length) return;
+      gsap.fromTo(
+        items,
+        { y: 70, opacity: 0, filter: "blur(8px)" },
+        {
+          y: 0,
+          opacity: 1,
+          filter: "blur(0px)",
+          stagger: 0.18,
+          ease: "none",
+          scrollTrigger: {
+            trigger: root,
+            start: "top 75%",
+            end: "top 15%",
+            scrub: 0.6,
+          },
+        },
+      );
+    }, root);
+
+    return () => ctx.revert();
+  }, [ref]);
+}
