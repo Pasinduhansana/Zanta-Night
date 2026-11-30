@@ -105,7 +105,9 @@ export default function Hero() {
         if (window.innerWidth >= 640) par(frontRef.current, { yPercent: -35 });
 
         if (consoleRef.current) {
-          const head = root.nextElementSibling?.querySelector<HTMLElement>("[data-statement-head]");
+          const head = root.nextElementSibling?.querySelector<HTMLElement>(
+            "[data-statement-lines], [data-statement-head]",
+          );
           const targetX = () => {
             if (!head) return window.innerWidth * 0.28;
             const rect = head.getBoundingClientRect();
@@ -134,7 +136,7 @@ export default function Hero() {
             },
           });
           morph
-            .to(consoleMotionRef.current, { x: Math.PI / 2, y: 0.16, ease: "none" }, 0)
+            .to(consoleMotionRef.current, { x: Math.PI / 2, y: 1.6, ease: "none" }, 0)
             .fromTo(
               consoleRef.current,
               { x: 0, y: 0, scale: 1 },
@@ -231,7 +233,7 @@ export default function Hero() {
     <section
       id="home"
       ref={rootRef}
-      className="relative isolate z-30 min-h-[100svh] overflow-hidden bg-abyss"
+      className="relative isolate z-40 min-h-[100svh] overflow-hidden bg-abyss"
     >
       <h1 className="sr-only">
         {EVENT.name} — {t.event.subtitle}
@@ -241,7 +243,7 @@ export default function Hero() {
       <div
         ref={consoleStageRef}
         aria-hidden
-        className="pointer-events-none fixed inset-x-0 -bottom-[125px] z-20 flex justify-center px-4 [perspective:1200px]"
+        className="pointer-events-none fixed inset-x-0 -bottom-[125px] z-40 flex justify-center px-4 [perspective:1200px]"
       >
         <div
           ref={consoleRevealRef}

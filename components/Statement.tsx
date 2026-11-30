@@ -87,7 +87,11 @@ export default function Statement() {
       </div>
 
       {/* statement */}
-      <div data-st-lines className="relative mt-16 w-full px-6 sm:mt-24 sm:px-14 lg:px-20">
+      <div
+        data-st-lines
+        data-statement-lines
+        className="relative mt-16 w-full px-6 sm:mt-24 sm:px-14 lg:px-20"
+      >
         {LINES.map((line, i) => (
           <div key={line.text} data-st-parallax className="will-change-transform">
             <div className="overflow-hidden pb-[0.08em]">

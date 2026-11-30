@@ -163,8 +163,10 @@ function makeScreenTexture(): THREE.CanvasTexture {
 function buildScene(host: HTMLElement, motionRef?: RefObject<ConsoleMotion>) {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  const BASE_FOV = 33;
+  const VIEW_EXPANSION = 2.6;
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(33, 1, 0.1, 100);
+  const camera = new THREE.PerspectiveCamera(BASE_FOV, 1, 0.1, 100);
   camera.position.set(0, 2.1, 10.8);
   camera.lookAt(0, 0.45, 0);
 
@@ -181,9 +183,8 @@ function buildScene(host: HTMLElement, motionRef?: RefObject<ConsoleMotion>) {
 
   const canvas = renderer.domElement;
   canvas.style.position = "absolute";
-  canvas.style.inset = "0";
+  canvas.style.left = "0";
   canvas.style.width = "100%";
-  canvas.style.height = "100%";
   canvas.style.touchAction = "pan-y";
   canvas.style.cursor = "grab";
   canvas.setAttribute("aria-hidden", "true");
@@ -316,16 +317,7 @@ function buildScene(host: HTMLElement, motionRef?: RefObject<ConsoleMotion>) {
     geometries.push(geo);
     return add(new THREE.Mesh(geo, mat)).translateX(x).translateY(y).translateZ(z) as THREE.Mesh;
   };
-  const cyl = (
-    rt: number,
-    rb: number,
-    h: number,
-    seg: number,
-    mat: THREE.Material,
-    x: number,
-    y: number,
-    z: number,
-  ) => {
+  const cyl = (rt: number, rb: number, h: number, seg: number, mat: THREE.Material, x: number, y: number, z: number) => {
     const geo = new THREE.CylinderGeometry(rt, rb, h, seg);
     geometries.push(geo);
     return add(new THREE.Mesh(geo, mat)).translateX(x).translateY(y).translateZ(z) as THREE.Mesh;
@@ -484,10 +476,18 @@ function buildScene(host: HTMLElement, motionRef?: RefObject<ConsoleMotion>) {
   const resize = () => {
     const w = host.clientWidth || 1;
     const h = host.clientHeight || 1;
-    camera.aspect = w / h;
+    const canvasHeight = h * VIEW_EXPANSION;
+    const halfFov = Math.tan(THREE.MathUtils.degToRad(BASE_FOV) * 0.5);
+
+    camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(halfFov * VIEW_EXPANSION));
+    camera.aspect = w / canvasHeight;
     camera.updateProjectionMatrix();
-    renderer.setSize(w, h, false);
+
+    canvas.style.top = `${-(canvasHeight - h) / 2}px`;
+    canvas.style.height = `${canvasHeight}px`;
+    renderer.setSize(w, canvasHeight, false);
   };
+
   resize();
   const ro = new ResizeObserver(resize);
   ro.observe(host);

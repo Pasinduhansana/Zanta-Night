@@ -551,3 +551,11 @@ html.lenis body {
     transition-duration: 0.01ms !important;
   }
 }
+.dj-console-canvas {
+  position: absolute;
+  inset: -25% 0;
+  width: 100%;
+  height: 150%;
+  overflow: visible;
+  pointer-events: none;
+}
