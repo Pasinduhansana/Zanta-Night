@@ -149,7 +149,7 @@ export default function Lineup() {
       <div className="relative w-full px-6 pt-24 sm:px-14 sm:pt-32 lg:px-20">
         <div className="flex items-center justify-between gap-6 border-b border-white/10 pb-5">
           <span className="kicker kicker-lg text-acid">{t.lineup.section}</span>
-          <span className="kicker kicker-lg text-mist">{t.lineup.count}</span>
+          <span className="kicker kicker-lg text-mist max-sm:hidden">{t.lineup.count}</span>
         </div>
         <div className="mt-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <h2 className="text-[clamp(2.2rem,8.5vw,6.5rem)] leading-[0.9] tracking-tight sm:text-[clamp(2.6rem,7.5vw,6.5rem)]">
