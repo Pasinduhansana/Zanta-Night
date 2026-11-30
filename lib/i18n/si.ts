@@ -251,7 +251,8 @@ export const si: Dict = {
       notesPlaceholder: "අප දැනගත යුතු දෙයක් තිබේද…",
     },
     reserving: "වෙන් කරමින්…",
-    submit: (total: string) => `වෙන් කිරීම තහවුරු කරන්න — ${total}`,
+    submit: (total: string) =>
+      total ? `වෙන් කිරීම තහවුරු කරන්න — ${total}` : "වෙන් කිරීම තහවුරු කරන්න",
     payNote:
       "වෙන් කිරීමෙන් පසු බැංකු හෝ ජංගම මාරුවෙන් ගෙවන්න — තහවුරු කිරීමේ පිටුවේ රිසිට් පත උඩුගත කරන්න",
     summaryTitle: "ඇණවුම් සාරාංශය",

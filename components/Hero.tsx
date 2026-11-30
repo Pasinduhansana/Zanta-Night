@@ -105,48 +105,64 @@ export default function Hero() {
         if (window.innerWidth >= 640) par(frontRef.current, { yPercent: -35 });
 
         if (consoleRef.current) {
+          const head = root.nextElementSibling?.querySelector<HTMLElement>("[data-statement-head]");
+          const targetX = () => {
+            if (!head) return window.innerWidth * 0.28;
+            const rect = head.getBoundingClientRect();
+            return rect.left + rect.width * 0.82 - window.innerWidth / 2;
+          };
+          const targetY = () => {
+            const vh = window.innerHeight;
+            if (!head || !consoleRef.current) return -vh * 0.78;
+            const sectionTop = root.getBoundingClientRect().bottom + window.scrollY;
+            const headRect = head.getBoundingClientRect();
+            const headCenterDoc = headRect.top + window.scrollY + headRect.height / 2;
+            const endScroll = sectionTop - vh * 0.05;
+            const targetCenter = headCenterDoc - endScroll;
+            const consoleHeight = consoleRef.current.offsetHeight;
+            const baseCenter = vh + 125 - consoleHeight / 2;
+            return targetCenter - baseCenter;
+          };
+
           const morph = gsap.timeline({
             scrollTrigger: {
               trigger: root,
               start: "bottom 85%",
               end: "bottom 5%",
               scrub: 1,
+              invalidateOnRefresh: true,
             },
           });
           morph
-            .to(
-              consoleMotionRef.current,
-              { x: Math.PI / 2, y: 0.16, ease: "none" },
-              0,
-            )
+            .to(consoleMotionRef.current, { x: Math.PI / 2, y: 0.16, ease: "none" }, 0)
             .fromTo(
               consoleRef.current,
               { x: 0, y: 0, scale: 1 },
-              {
-                x: () => (window.innerWidth < 768 ? window.innerWidth * 0.18 : window.innerWidth * 0.26),
-                y: () => -window.innerHeight * 0.18,
-                scale: 0.78,
-                ease: "none",
-              },
-              0,
-            );
-        }
+              { x: targetX, y: targetY, scale: 0.72, ease: "none" },
+               0,
+             );
+         }
 
-        const nextSection = root.nextElementSibling;
-        if (nextSection && consoleStageRef.current) {
-          gsap.to(consoleStageRef.current, {
-            autoAlpha: 0,
-            ease: "none",
-            scrollTrigger: {
-              trigger: nextSection,
-              start: "bottom 70%",
-              end: "bottom 20%",
-              scrub: true,
-            },
-          });
-        }
+         const nextSection = root.nextElementSibling as HTMLElement | null;
+         if (nextSection && consoleStageRef.current) {
+           gsap.fromTo(
+             consoleStageRef.current,
+             { y: 0 },
+             {
+               y: () => -(nextSection.offsetHeight + window.innerHeight * 0.05),
+               ease: "none",
+               scrollTrigger: {
+                 trigger: nextSection,
+                 start: "top 5%",
+                 end: "bottom top",
+                 scrub: true,
+                 invalidateOnRefresh: true,
+               },
+             },
+           );
+         }
 
-        return () => {
+         return () => {
           tl.scrollTrigger?.kill();
           tl.kill();
         };

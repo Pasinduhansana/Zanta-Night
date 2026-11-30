@@ -246,7 +246,7 @@ export const en = {
       notesPlaceholder: "Anything we should know…",
     },
     reserving: "Reserving…",
-    submit: (total: string) => `Confirm booking — ${total}`,
+    submit: (total: string) => (total ? `Confirm booking — ${total}` : "Confirm booking"),
     payNote:
       "Pay by bank or mobile transfer after booking — upload your slip on the confirmation page",
     summaryTitle: "Order summary",

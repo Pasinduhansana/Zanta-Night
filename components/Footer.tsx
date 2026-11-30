@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Globe } from "lucide-react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { EVENT } from "@/lib/event-config";
@@ -52,6 +53,7 @@ const SOCIAL_ICONS = [
 
 export default function Footer() {
   const t = useT();
+  const pathname = usePathname();
   const rootRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -80,6 +82,8 @@ export default function Footer() {
     }, root);
     return () => ctx.revert();
   }, []);
+
+  if (pathname === "/booking") return null;
 
   return (
     <footer

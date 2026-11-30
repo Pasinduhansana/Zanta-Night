@@ -637,12 +637,12 @@ export default function BookingView() {
                 )}
               </div>
             ) : (
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
                 <button
                   type="button"
                   onClick={() => void sendOtp()}
                   disabled={otpBusy || !normalizedEmail}
-                  className="btn-ghost px-5 py-3 text-[0.65rem] disabled:opacity-60"
+                  className="btn-ghost w-full justify-center px-5 py-3 text-[0.65rem] disabled:opacity-60 sm:w-auto"
                 >
                   {otpBusy ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -651,7 +651,7 @@ export default function BookingView() {
                   )}
                   {otpBusy ? t.booking.verify.sending : t.booking.verify.verifyEmail}
                 </button>
-                <span className="text-[0.62rem] uppercase tracking-[0.2em] text-mist/70">
+                <span className="text-[0.7rem] uppercase tracking-[0.2em] text-mist/70 max-sm:text-center">
                   {t.booking.verify.hint}
                 </span>
                 {otpError && (
@@ -706,25 +706,49 @@ export default function BookingView() {
             ) : (
               <>
                 <Ticket className="h-4 w-4" strokeWidth={2.5} />
-                {t.booking.submit(`LKR ${total.toLocaleString("en-US")}`)}
+                {t.booking.submit("")}
               </>
             )}
           </button>
 
           {!isVerified && (
-            <p className="flex items-center gap-2 text-[0.62rem] uppercase tracking-[0.2em] text-[#ffc53d]">
+            <p className="flex items-center gap-2 text-[0.7rem] uppercase tracking-[0.18em] text-[#ffc53d]">
               <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
               {t.booking.verify.required}
             </p>
           )}
 
-          <p className="text-[0.62rem] uppercase tracking-[0.2em] text-mist/60">
+          <p className="text-[0.7rem] uppercase tracking-[0.18em] text-mist/60">
             {t.booking.payNote}
           </p>
         </form>
 
         {/* summary */}
         <aside data-page-reveal className="space-y-5 lg:sticky lg:top-28 lg:h-fit">
+          {bank && (
+            <div data-page-reveal className="page-panel card-sheen p-6">
+              <p className="kicker text-acid">{t.booking.bank.heading}</p>
+              <div className="mt-4 border border-white/10 bg-abyss/70 px-5 py-4">
+                {[bank.name, bank.branch].filter(Boolean).join(" — ") && (
+                  <p className="font-medium text-bone">
+                    {[bank.name, bank.branch].filter(Boolean).join(" — ")}
+                  </p>
+                )}
+                <p className="mt-0.5 font-display text-xl tracking-wider text-acid">
+                  {bank.accountNumber}
+                </p>
+                {bank.mobileNumber && (
+                  <p className="mt-1 text-sm text-mist">
+                    {t.booking.bank.mobile} — {bank.mobileNumber}
+                  </p>
+                )}
+              </div>
+              <p className="mt-3 text-[0.8rem] uppercase tracking-[0.14em] text-mist">
+                {t.booking.bank.instruction}
+              </p>
+            </div>
+          )}
+
           <div className="page-panel card-sheen">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-6 py-4">
               <span className="kicker text-acid">{t.booking.summaryTitle}</span>
@@ -732,15 +756,7 @@ export default function BookingView() {
             </div>
 
             <div className="space-y-4 px-6 py-6 text-sm">
-              {[
-                [t.booking.rows.event, `${EVENT.name} — ${t.event.subtitle}`],
-                [
-                  t.booking.rows.date,
-                  `${t.event.dateShort}${EVENT.date.year ? ` ${EVENT.date.year}` : ""}`,
-                ],
-                [t.booking.rows.time, EVENT.time.label],
-                [t.booking.rows.venue, EVENT.venue.statusLabel],
-              ].map(([k, v]) => (
+              {[[t.booking.rows.event, `${EVENT.name} — ${t.event.subtitle}`]].map(([k, v]) => (
                 <div key={k} className="flex items-start justify-between gap-6">
                   <span className="text-mist">{k}</span>
                   <span className="text-right font-medium uppercase tracking-wide text-bone">
@@ -765,7 +781,7 @@ export default function BookingView() {
                 LKR {total.toLocaleString("en-US")}
               </span>
             </div>
-            <p className="border-t border-white/10 px-6 py-4 text-[0.6rem] uppercase tracking-[0.18em] text-acid/90">
+            <p className="border-t border-white/10 px-6 py-4 text-[0.7rem] uppercase tracking-[0.16em] text-acid/90">
               {t.booking.gateNote(EVENT.ticket.gatePriceLabel, t.event.dateShort)}
             </p>
             {stock && (
@@ -777,30 +793,6 @@ export default function BookingView() {
               </div>
             )}
           </div>
-
-          {bank && (
-            <div data-page-reveal className="page-panel card-sheen p-6">
-              <p className="kicker text-acid">{t.booking.bank.heading}</p>
-              <div className="mt-4 border border-white/10 bg-abyss/70 px-5 py-4">
-                {[bank.name, bank.branch].filter(Boolean).join(" — ") && (
-                  <p className="font-medium text-bone">
-                    {[bank.name, bank.branch].filter(Boolean).join(" — ")}
-                  </p>
-                )}
-                <p className="mt-0.5 font-display text-xl tracking-wider text-acid">
-                  {bank.accountNumber}
-                </p>
-                {bank.mobileNumber && (
-                  <p className="mt-1 text-sm text-mist">
-                    {t.booking.bank.mobile} — {bank.mobileNumber}
-                  </p>
-                )}
-              </div>
-              <p className="mt-3 text-[0.7rem] uppercase tracking-[0.16em] text-mist">
-                {t.booking.bank.instruction}
-              </p>
-            </div>
-          )}
 
           <div data-page-reveal className="page-panel card-sheen p-6">
             <p className="kicker text-mist">{t.booking.whatNext}</p>

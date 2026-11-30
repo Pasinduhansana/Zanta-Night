@@ -92,7 +92,7 @@ export default function Statement() {
         className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#070b0a] via-[#070b0a]/70 to-transparent sm:h-40"
       />
       {/* header */}
-      <div ref={headRef} className="relative w-full px-6 sm:px-14 lg:px-20">
+      <div ref={headRef} data-statement-head className="relative w-full px-6 sm:px-14 lg:px-20">
         <div className="flex items-center justify-between gap-6 border-b border-white/10 pb-5">
           <span className="kicker kicker-lg text-acid">01 — The night</span>
           <span className="kicker text-mist">Dec 25</span>
