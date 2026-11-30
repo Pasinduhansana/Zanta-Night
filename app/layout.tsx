@@ -1,18 +1,24 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, Noto_Sans_Sinhala, Space_Grotesk } from "next/font/google";
+import { Manrope, Noto_Sans_Sinhala, Outfit, Permanent_Marker } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/components/providers/LanguageProvider";
 import { EVENT } from "@/lib/event-config";
 
-const anton = Anton({
-  variable: "--font-anton",
-  weight: "400",
+const outfit = Outfit({
+  variable: "--font-outfit",
   subsets: ["latin"],
   display: "swap",
 });
 
-const grotesk = Space_Grotesk({
-  variable: "--font-grotesk",
+const manrope = Manrope({
+  variable: "--font-manrope",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const marker = Permanent_Marker({
+  variable: "--font-marker",
+  weight: "400",
   subsets: ["latin"],
   display: "swap",
 });
@@ -50,7 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${anton.variable} ${grotesk.variable} ${sinhala.variable} h-full antialiased`}
+      className={`${outfit.variable} ${manrope.variable} ${marker.variable} ${sinhala.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col  bg-abyss text-bone">
         <LanguageProvider>{children}</LanguageProvider>

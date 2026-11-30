@@ -1,29 +1,42 @@
 "use client";
 
+import { useRef } from "react";
 import { Camera, Flame, Car, Star } from "lucide-react";
 import { EVENT } from "@/lib/event-config";
 import { useT } from "@/components/providers/LanguageProvider";
+import { useTextReveal } from "@/components/cinematic/usePageCinematics";
 
 const ICONS = [Camera, Flame, Car];
 
 export default function Sponsors() {
   const t = useT();
+  const rootRef = useRef<HTMLElement | null>(null);
+  useTextReveal(rootRef);
   return (
-    <section id="sponsors" className="relative border-y border-white/10 bg-abyss py-20 sm:py-28">
+    <section
+      id="sponsors"
+      ref={rootRef}
+      className="relative border-y border-white/10 bg-[radial-gradient(120%_90%_at_50%_30%,#2a302e_0%,#171c1a_52%,#070b0a_100%)] py-20 sm:py-28"
+    >
       <div className="w-full px-8 sm:px-14 lg:px-20">
         <div className="flex items-center justify-between gap-6 border-b border-white/10 pb-5">
-          <span className="kicker text-acid">{t.sponsors.section}</span>
-          <span className="kicker text-mist">{t.sponsors.sub}</span>
+          <span data-text-reveal className="kicker kicker-lg text-acid max-sm:whitespace-nowrap">
+            {t.sponsors.section}
+          </span>
+          <span className="kicker text-mist max-sm:hidden">{t.sponsors.sub}</span>
         </div>
 
         <div className="mt-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <span className="kicker text-mist">{t.sponsors.organizedBy}</span>
-            <p className="mt-3 flex items-center gap-4 text-[clamp(2.4rem,7vw,5.4rem)] leading-[0.9] font-display tracking-tight text-metallic">
+            <span className="kicker text-mist max-sm:hidden">{t.sponsors.organizedBy}</span>
+            <p
+              data-text-reveal
+              className="mt-3 flex items-center gap-4 whitespace-nowrap text-[clamp(1.9rem,8vw,5.4rem)] leading-[0.9] font-display tracking-tight text-metallic sm:text-[clamp(2.4rem,7vw,5.4rem)]"
+            >
               {EVENT.organizer}
             </p>
           </div>
-          <p className="max-w-xs text-sm leading-relaxed text-mist lg:pb-4">
+          <p data-text-reveal className="max-w-xs text-sm leading-relaxed text-mist lg:pb-4">
             {t.sponsors.blurb}
           </p>
         </div>

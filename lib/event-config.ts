@@ -36,7 +36,7 @@ export const EVENT = {
     shortLabel: "DECEMBER 25",
     longLabel: "December 25",
     yearLabel: eventYear ? String(eventYear) : null,
-    yearStatus: eventYear ? "CONFIRMED" : "TO BE ANNOUNCED",
+    yearStatus: eventYear ? "CONFIRMED" : "2026",
   },
 
   time: {
@@ -74,9 +74,10 @@ export const EVENT = {
     /** Hours the guest has to upload a slip before the booking expires. */
     windowHours: 48,
     bank: {
-      name: "",
-      accountName: "",
-      accountNumber: "",
+      name: process.env.BANK_NAME ?? "",
+      branch: process.env.BANK_BRANCH ?? "",
+      accountNumber: process.env.BANK_ACCOUNT_NO ?? "",
+      mobileNumber: process.env.BANK_MOBILE_NO ?? "",
     },
     wallets: [] as { label: string; number: string }[],
     extraNote: "",
@@ -97,11 +98,30 @@ export const EVENT = {
 
   images: {
     hero: "/images/hero-bg.svg",
+    heroBackground: "/images/hero/background.svg",
+    heroArtist: "/artists/Yakee.png",
+    heroConsole: "/images/hero/dj-console.svg",
     introCrowd: "/images/intro-crowd.svg",
     food: "/images/exp-food.svg",
     lights: "/images/exp-lights.svg",
     party: "/images/exp-party.svg",
   },
+
+  /** Social links shown in the closing scene and footer. */
+  socials: [
+    {
+      label: "TikTok",
+      href: "https://www.tiktok.com/@zanta.night?_r=1&_d=f4310b119gbjgd&sec_uid=MS4wLjABAAAAPiUzfee93xa2jWoznEA9nI-hkq7oZKekWqxigUeWyQUZsU5nHj1hwRp_b-fm2SCY&share_author_id=7706081410213528583&sharer_language=en&source=h5_m&u_code=f6eh2d7kk5hg1m&timestamp=1796026815&user_id=7706081410213528583&sec_user_id=MS4wLjABAAAAPiUzfee93xa2jWoznEA9nI-hkq7oZKekWqxigUeWyQUZsU5nHj1hwRp_b-fm2SCY&item_author_type=1&utm_source=copy&utm_campaign=client_share&utm_medium=android&share_iid=7713414164409108225&share_link_id=d631353b-eee4-4c4c-beb7-14f0c49ba34e&share_app_id=1233&ugbiz_name=ACCOUNT&ug_btm=b8727%2Cb9716&social_share_type=5&enable_checksum=1",
+    },
+    {
+      label: "Instagram",
+      href: "https://www.instagram.com/zantanight?evlk=Y3F2dHRjN3Q5amF2",
+    },
+    {
+      label: "Facebook",
+      href: "https://www.facebook.com/profile.php?id=61595205879864&mibextid=ZbWKwL",
+    },
+  ] as { label: string; href: string }[],
 
   nav: [
     { key: "home", href: "/#home" },

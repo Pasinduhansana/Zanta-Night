@@ -20,15 +20,22 @@ export const en = {
     dateShort: "DECEMBER 25",
     dec25Short: "Dec 25",
     yearConfirmed: "CONFIRMED",
-    yearPending: "TO BE ANNOUNCED",
+    yearPending: "2026",
     presents: (organizer: string) => `${organizer} presents`,
   },
 
   hero: {
     from: "From",
-    cta: (price: string) => `Get your ticket — ${price}`,
+    cta: (price: string) => (price ? `Get your ticket - ${price}` : "Get your ticket"),
     explore: "Explore the experience",
     scroll: "Scroll",
+    poster: {
+      quote: "Where food, sound and the night become one",
+      lead: "Food Festival &",
+      highlight: "DJ Party",
+      tail: "Epic Holy Festival",
+      handle: "@zantanight",
+    },
   },
 
   countdown: {
@@ -66,7 +73,30 @@ export const en = {
 
   lineup: {
     section: "02 — Lineup",
-    count: "Four performers",
+    count: "Three chapters",
+    timeline: {
+      headingTop: "ONE NIGHT.",
+      headingBottom: "THREE CHAPTERS.",
+      hint: "Scroll to move through the night",
+      food: {
+        time: "3:00 PM – 12:00 AM",
+        title: "Food Festival",
+        description:
+          "Street food fired up from the first hour. Smoke, spice and late-night plates served all the way through to midnight.",
+      },
+      holi: {
+        time: "5:00 PM onwards",
+        title: "Holi Festival",
+        description:
+          "The air turns to colour. Powder clouds rise, the crowd moves together and every moment becomes a photograph.",
+      },
+      dj: {
+        time: "6:00 PM onwards",
+        title: "DJ Night",
+        description:
+          "The decks take over. Warm-up rolls into peak-hour sets and the dance floor stays alive until the final track.",
+      },
+    },
     headingTop: "FOUR NAMES.",
     headingBottom: "ONE NIGHT.",
     intro: (names: string) =>
@@ -121,6 +151,14 @@ export const en = {
     endOfStrip: "End of the strip",
     keepScrolling: "Keep scrolling",
   },
+  details: {
+    section: "03 — Event details",
+    headingTop: "ONE NIGHT.",
+    headingBottom: "EVERYTHING YOU NEED.",
+    note: "The date, the doors, the destination — the rest you feel on the floor.",
+    cta: "Get tickets",
+  },
+
   sponsors: {
     section: "04 — Partners",
     sub: "Organizer & main sponsors",
@@ -138,7 +176,7 @@ export const en = {
     section: "05 — Tickets",
     generalEntry: "General entry",
     priceNote: (name: string, subtitle: string, date: string, time: string) =>
-      `One price, one pass. ${name} — ${subtitle} on ${date}, ${time}.`,
+      `${name} — ${subtitle} on ${date}, ${time}.`,
     gateNote: (gate: string, date: string) =>
       `Advance price — ${gate} at the gate on ${date}.`,
     details: { date: "Date", time: "Time", venue: "Venue", entry: "Entry" },
@@ -208,7 +246,7 @@ export const en = {
       notesPlaceholder: "Anything we should know…",
     },
     reserving: "Reserving…",
-    submit: (total: string) => `Confirm booking — ${total}`,
+    submit: (total: string) => (total ? `Confirm booking — ${total}` : "Confirm booking"),
     payNote:
       "Pay by bank or mobile transfer after booking — upload your slip on the confirmation page",
     summaryTitle: "Order summary",
@@ -256,6 +294,14 @@ export const en = {
     purchases: {
       title: "Your previous purchases",
       note: "You can book again — these are your earlier bookings.",
+    },
+    bank: {
+      heading: "Bank details",
+      instruction: "Submit your payment slip once you have paid to the above bank.",
+      name: "Bank name",
+      branch: "Branch",
+      mobile: "Mobile",
+      account: "Account",
     },
   },
   confirmation: {
@@ -324,6 +370,7 @@ export const en = {
       `Transfer the exact amount, write ${reference} as the deposit note, then upload the slip.`,
     bankTransfer: "Bank transfer",
     bankFallback: "Bank",
+    mobile: "Mobile",
     paymentUnconfigured:
       "Bank & wallet details will be announced shortly — your booking and reference stay valid, upload the slip here once you have paid.",
     slip: "Payment slip",

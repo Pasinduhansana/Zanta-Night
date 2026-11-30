@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -16,6 +16,7 @@ import { useT } from "@/components/providers/LanguageProvider";
 import QrCode from "@/components/QrCode";
 import TicketDownload from "@/components/tickets/TicketDownload";
 import type { Dict } from "@/lib/i18n/en";
+import { usePageCinematics } from "@/components/cinematic/usePageCinematics";
 
 type MyTicket = {
   ticketId: string;
@@ -102,6 +103,9 @@ async function fetchMine(): Promise<State> {
 }
 
 export default function MyTicketsView() {
+  const rootRef = useRef<HTMLElement | null>(null);
+  usePageCinematics(rootRef);
+
   const t = useT();
   const router = useRouter();
   const [state, setState] = useState<State>({ status: "loading" });
@@ -144,35 +148,44 @@ export default function MyTicketsView() {
 
   if (state.status === "loading") {
     return (
-      <div className="mx-auto w-full max-w-4xl px-5 pt-40 pb-24 sm:px-8">
-        <div className="flex items-center gap-3 text-mist">
+      <section
+        ref={rootRef}
+        data-ghost="TICKETS"
+        className="page-shell mx-auto w-full max-w-4xl px-5 pt-28 pb-12 sm:px-8 sm:py-16"
+      >
+        <div data-page-head className="flex items-center gap-3 text-mist">
           <Loader2 className="h-4 w-4 animate-spin text-acid" />
-          <span className="kicker">{t.auth.tickets.loading}</span>
+          <span className="kicker text-acid">{t.auth.tickets.loading}</span>
         </div>
-        <div className="skeleton mt-6 h-40 w-full" />
-        <div className="skeleton mt-4 h-40 w-full" />
-      </div>
+        <div data-page-reveal className="skeleton mt-6 h-40 w-full" />
+        <div data-page-reveal className="skeleton mt-4 h-40 w-full" />
+      </section>
     );
   }
 
   if (state.status === "error") {
     return (
-      <div className="mx-auto w-full max-w-2xl px-5 pt-40 pb-24 sm:px-8">
-        <div className="border border-[#ff7a6b]/40 bg-[#ff7a6b]/8 p-8">
+      <section
+        ref={rootRef}
+        data-ghost="TICKETS"
+        className="page-shell mx-auto w-full max-w-2xl px-5 pt-28 pb-12 sm:px-8 sm:py-16"
+      >
+        <div data-page-head className="border border-[#ff7a6b]/40 bg-[#ff7a6b]/8 p-8 sm:p-10">
           <AlertTriangle className="h-7 w-7 text-[#ff7a6b]" />
-          <p className="mt-4 text-mist">
+          <p className="mt-5 text-mist">
             {state.message || t.auth.tickets.errors.server}
           </p>
+          <div className="mt-8 border-t border-white/10" />
           <button
             type="button"
             onClick={load}
-            className="btn-ghost mt-6 px-6 py-3.5 text-[0.7rem]"
+            className="btn-ghost px-6 py-3.5 text-[0.7rem]"
           >
             <RefreshCw className="h-4 w-4" />
             {t.confirmation.retry}
           </button>
         </div>
-      </div>
+      </section>
     );
   }
 
@@ -189,14 +202,18 @@ export default function MyTicketsView() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-4xl px-5 pb-24 pt-32 sm:px-8 sm:pt-36">
-      <div className="flex flex-wrap items-start justify-between gap-4">
+    <section
+      ref={rootRef}
+      data-ghost="TICKETS"
+      className="page-shell mx-auto w-full max-w-4xl px-5 pt-28 pb-12 sm:px-8 sm:py-16"
+    >
+      <div data-page-head className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <span className="kicker text-acid">{t.auth.tickets.kicker}</span>
-          <h1 className="mt-3 text-[clamp(2.4rem,6vw,4.6rem)] leading-[0.92]">
+          <h1 className="mt-3 text-[clamp(2.4rem,6vw,4.6rem)] leading-[0.92] text-metallic-sheen">
             {t.auth.tickets.title}
           </h1>
-          <p className="mt-3 text-sm text-mist">{t.auth.tickets.signedInAs(email)}</p>
+          <p className="mt-4 text-sm text-mist">{t.auth.tickets.signedInAs(email)}</p>
         </div>
         <div className="flex gap-3">
           <button
@@ -220,29 +237,28 @@ export default function MyTicketsView() {
       </div>
 
       {bookings.length === 0 && (
-        <div className="mt-10 border border-white/12 bg-forest/40 p-8">
+        <div data-page-reveal className="page-panel mt-10 p-10">
           <Ticket className="h-7 w-7 text-acid" />
-          <p className="mt-4 text-mist">{t.auth.tickets.empty}</p>
+          <p className="mt-5 max-w-md border-t border-white/10 pt-6 text-mist">{t.auth.tickets.empty}</p>
         </div>
       )}
 
-      <div className="mt-8 space-y-6">
+      <div className="mt-10 space-y-8">
         {bookings.map((booking) => {
           const ui = paymentUi(booking.status, t);
           const bookingTickets = ticketsByRef.get(booking.reference) ?? [];
           return (
             <div
               key={booking.reference}
-              className="border border-white/12 bg-forest/40"
+              data-page-reveal
+              className="page-panel card-sheen"
             >
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-5 py-3.5">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-5 py-4 sm:px-6">
                 <div className="flex flex-wrap items-baseline gap-3">
-                  <span className="font-display text-xl tracking-wider text-acid">
+                  <span className="font-display text-xl tracking-wider text-metallic-sheen">
                     {booking.reference}
                   </span>
-                  <span className="text-[0.62rem] uppercase tracking-[0.2em] text-mist">
-                    {t.auth.tickets.qty(booking.quantity)}
-                  </span>
+                  <span className="chip">{t.auth.tickets.qty(booking.quantity)}</span>
                   <span className="text-[0.62rem] uppercase tracking-[0.2em] text-mist/70">
                     {formatDate(booking.createdAt)}
                   </span>
@@ -260,7 +276,7 @@ export default function MyTicketsView() {
                   {bookingTickets.map((ticket) => (
                     <div
                       key={ticket.ticketId}
-                      className="border border-white/12 bg-abyss/50 p-4"
+                      className="card-sheen border border-white/12 bg-abyss/50 p-5"
                     >
                       <QrCode
                         value={ticket.ticketId}
@@ -282,16 +298,16 @@ export default function MyTicketsView() {
                               : ""}
                           </span>
                         ) : (
-                          <span className="text-[0.58rem] uppercase tracking-[0.16em] text-acid">
+                          <span className="chip chip-acid">
                             {t.auth.tickets.ready}
                           </span>
                         )}
                       </div>
-                      <p className="mt-3 text-[0.58rem] uppercase tracking-[0.16em] text-mist/70">
+                      <p className="mt-4 text-[0.58rem] uppercase tracking-[0.16em] text-mist/70">
                         Downloads: {ticket.downloadCount}
                       </p>
                       {ticket.downloadHistory.length > 0 && (
-                        <div className="mt-2 space-y-1 border-t border-white/10 pt-2">
+                        <div className="mt-3 space-y-1 border-t border-acid/20 pt-3">
                           {[...ticket.downloadHistory].reverse().map((download, index) => (
                             <p key={`${download.at}-${index}`} className="text-[0.55rem] text-mist/60">
                               {download.format.toUpperCase()} · {formatDateTime(download.at)}
@@ -327,6 +343,6 @@ export default function MyTicketsView() {
           );
         })}
       </div>
-    </div>
+    </section>
   );
 }

@@ -22,15 +22,23 @@ export const si: Dict = {
     dateShort: "DECEMBER 25",
     dec25Short: "Dec 25",
     yearConfirmed: "CONFIRMED",
-    yearPending: "TO BE ANNOUNCED",
+    yearPending: "2026",
     presents: (organizer: string) => `${organizer} presents`,
   },
 
   hero: {
     from: "From",
-    cta: (price: string) => `ඔබේ ටිකට් පත ගන්න — ${price}`,
+    cta: (price: string) =>
+      price ? `ඔබේ ටිකට් පත ගන්න — ${price}` : "ඔබේ ටිකට් පත ගන්න",
     explore: "අත්දැකීම නරඹන්න",
     scroll: "Scroll",
+    poster: {
+      quote: "“Where food, sound and the night become one.”",
+      lead: "Food Festival &",
+      highlight: "DJ Party",
+      tail: "Epic Holy Festival",
+      handle: "@zantanight",
+    },
   },
 
   countdown: {
@@ -68,7 +76,30 @@ export const si: Dict = {
 
   lineup: {
     section: "02 — Lineup",
-    count: "Four performers",
+    count: "Three chapters",
+    timeline: {
+      headingTop: "ONE NIGHT.",
+      headingBottom: "THREE CHAPTERS.",
+      hint: "Scroll to move through the night",
+      food: {
+        time: "3:00 PM – 12:00 AM",
+        title: "Food Festival",
+        description:
+          "Street food fired up from the first hour. Smoke, spice and late-night plates served all the way through to midnight.",
+      },
+      holi: {
+        time: "5:00 PM onwards",
+        title: "Holi Festival",
+        description:
+          "The air turns to colour. Powder clouds rise, the crowd moves together and every moment becomes a photograph.",
+      },
+      dj: {
+        time: "6:00 PM onwards",
+        title: "DJ Night",
+        description:
+          "The decks take over. Warm-up rolls into peak-hour sets and the dance floor stays alive until the final track.",
+      },
+    },
     headingTop: "FOUR NAMES.",
     headingBottom: "ONE NIGHT.",
     intro: (names: string) =>
@@ -123,6 +154,14 @@ export const si: Dict = {
     endOfStrip: "පටිය අවසන්",
     keepScrolling: "දිගටම අනුචලනය කරන්න",
   },
+  details: {
+    section: "03 — Event details",
+    headingTop: "ONE NIGHT.",
+    headingBottom: "EVERYTHING YOU NEED.",
+    note: "The date, the doors, the destination — the rest you feel on the floor.",
+    cta: "ටිකට් ගන්න",
+  },
+
   sponsors: {
     section: "04 — Partners",
     sub: "සංවිධායක සහ ප්‍රධාන අනුග්‍රාහකයන්",
@@ -140,7 +179,7 @@ export const si: Dict = {
     section: "05 — Tickets",
     generalEntry: "General entry",
     priceNote: (name: string, subtitle: string, date: string, time: string) =>
-      `One price, one pass. ${name} — ${subtitle} on ${date}, ${time}.`,
+      `${name} — ${subtitle} on ${date}, ${time}.`,
     gateNote: (gate: string, date: string) =>
       `Advance price — ${gate} at the gate on ${date}.`,
     details: { date: "දිනය", time: "වේලාව", venue: "ස්ථානය", entry: "ඇතුළුවීම" },
@@ -212,7 +251,8 @@ export const si: Dict = {
       notesPlaceholder: "අප දැනගත යුතු දෙයක් තිබේද…",
     },
     reserving: "වෙන් කරමින්…",
-    submit: (total: string) => `වෙන් කිරීම තහවුරු කරන්න — ${total}`,
+    submit: (total: string) =>
+      total ? `වෙන් කිරීම තහවුරු කරන්න — ${total}` : "වෙන් කිරීම තහවුරු කරන්න",
     payNote:
       "වෙන් කිරීමෙන් පසු බැංකු හෝ ජංගම මාරුවෙන් ගෙවන්න — තහවුරු කිරීමේ පිටුවේ රිසිට් පත උඩුගත කරන්න",
     summaryTitle: "ඇණවුම් සාරාංශය",
@@ -260,6 +300,14 @@ export const si: Dict = {
     purchases: {
       title: "ඔබේ පෙර මිලදී ගැනීම්",
       note: "ඔබට නැවත වෙන් කළ හැක — මේවා ඔබේ පෙර වෙන් කිරීම්ය.",
+    },
+    bank: {
+      heading: "බැංකු විස්තර",
+      instruction: "ඉහත බැංකුවට ගෙවීම සිදු කළ පසු ගෙවීම් රිසිට් පත ඉදිරිපත් කරන්න.",
+      name: "බැංකු නාමය",
+      branch: "ශාඛාව",
+      mobile: "ජංගම",
+      account: "ගිණුම් අංකය",
     },
   },
   confirmation: {
@@ -329,6 +377,7 @@ export const si: Dict = {
       `නිවැරදි මුදල මාරු කර ගෙවන්න, තැන්පත් සටහන ලෙස ${reference} ලියන්න, ඉන්පසු රිසිට් පත උඩුගත කරන්න.`,
     bankTransfer: "බැංකු මාරුව",
     bankFallback: "බැංකුව",
+    mobile: "ජංගම",
     paymentUnconfigured:
       "බැංකු සහ පසුම්බි විස්තර ඉක්මනින් නිවේදනය වේ — ඔබේ වෙන් කිරීම සහ අංකය වලංගු වන අතර, ගෙවීම සිදු කළ පසු මෙහිදී රිසිට් පත උඩුගත කරන්න.",
     slip: "ගෙවීම් රිසිට් පත",

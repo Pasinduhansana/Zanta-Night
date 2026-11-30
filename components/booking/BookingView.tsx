@@ -16,6 +16,7 @@ import {
 import { EVENT } from "@/lib/event-config";
 import { useT } from "@/components/providers/LanguageProvider";
 import type { Dict } from "@/lib/i18n/en";
+import { usePageCinematics } from "@/components/cinematic/usePageCinematics";
 
 type ServerErrorState = {
   code?: string;
@@ -52,7 +53,7 @@ function Field({ label, error, hint, children }: FieldProps) {
 }
 
 const inputClass =
-  "mt-2 w-full border border-white/15 bg-abyss/60 px-4 py-3.5 text-bone placeholder:text-mist/40 outline-none transition-colors focus:border-acid focus:bg-abyss/90";
+  "mt-3 w-full border border-white/10 bg-abyss/60 px-4 py-4 text-bone placeholder:text-mist/40 outline-none transition-colors focus:border-acid focus:bg-abyss/90";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -119,6 +120,8 @@ function verifyErrorText(
 
 export default function BookingView() {
   const t = useT();
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  usePageCinematics(rootRef);
   const router = useRouter();
   const searchParams = useSearchParams();
   const initialQty = Math.min(
@@ -129,6 +132,12 @@ export default function BookingView() {
   const [submitting, setSubmitting] = useState(false);
   const [serverError, setServerError] = useState<ServerErrorState | null>(null);
   const [stock, setStock] = useState<{ remaining: number; capacity: number } | null>(null);
+  const [bank, setBank] = useState<{
+    name: string;
+    branch: string;
+    accountNumber: string;
+    mobileNumber: string;
+  } | null>(null);
 
   const [sessionEmail, setSessionEmail] = useState<string | null>(null);
   const [otpStep, setOtpStep] = useState(false);
@@ -158,11 +167,24 @@ export default function BookingView() {
     let cancelled = false;
     void fetch("/api/event", { cache: "no-store" })
       .then((r) => r.json())
-      .then((data: { ok: boolean; remaining?: number; capacity?: number }) => {
-        if (!cancelled && data.ok) {
-          setStock({ remaining: data.remaining ?? 0, capacity: data.capacity ?? 0 });
-        }
-      })
+      .then(
+        (data: {
+          ok: boolean;
+          remaining?: number;
+          capacity?: number;
+          paymentConfigured?: boolean;
+          payment?: {
+            bank: { name: string; branch: string; accountNumber: string; mobileNumber: string };
+          };
+        }) => {
+          if (!cancelled && data.ok) {
+            setStock({ remaining: data.remaining ?? 0, capacity: data.capacity ?? 0 });
+            if (data.paymentConfigured && data.payment?.bank?.accountNumber) {
+              setBank(data.payment.bank);
+            }
+          }
+        },
+      )
       .catch(() => {});
     return () => {
       cancelled = true;
@@ -401,40 +423,47 @@ export default function BookingView() {
   };
 
   return (
-    <div className="w-full px-8 pb-24 pt-32 sm:px-14 lg:px-20 sm:pt-36">
-      <Link
-        href="/#tickets"
-        className="inline-flex items-center gap-2 text-[0.65rem] font-semibold uppercase tracking-[0.26em] text-mist transition-colors hover:text-acid"
-      >
-        <ArrowLeft className="h-3.5 w-3.5" />
-        {t.booking.back}
-      </Link>
+    <div
+      ref={rootRef}
+      data-ghost="BOOKING"
+      className="page-shell w-full px-8 pt-28 pb-12 sm:px-14 sm:py-16 lg:px-20"
+    >
+      <div data-page-head>
+        <Link
+          href="/#tickets"
+          className="inline-flex items-center gap-2 kicker text-mist transition-colors hover:text-acid"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" />
+          {t.booking.back}
+        </Link>
 
-      <div className="mt-7 border-b border-white/10 pb-8">
-        <span className="kicker text-acid">{t.booking.step}</span>
-        <h1 className="mt-3 text-[clamp(2.6rem,7vw,5.5rem)] leading-[0.9]">
-          {t.booking.headingTop}
-          <span className="block text-metallic-sheen">{t.booking.headingBottom}</span>
-        </h1>
+        <div className="mt-9 border-b border-white/10 pb-9">
+          <span className="chip chip-acid">{t.booking.step}</span>
+          <h1 className="mt-5 font-display text-[clamp(2.6rem,7vw,5.5rem)] leading-[0.9]">
+            {t.booking.headingTop}
+            <span className="block text-metallic-sheen">{t.booking.headingBottom}</span>
+          </h1>
+          <div className="mt-8 h-px w-24 bg-acid" />
+        </div>
       </div>
 
       {/* previous purchases for a returning buyer — form fields stay intact */}
       {showPurchases && purchases && (
-        <div className="mt-8 border border-acid/30 bg-forest/40">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-5 py-3.5">
+        <div data-page-reveal className="page-panel card-sheen mt-10">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-6 py-4">
             <span className="kicker text-acid">{t.booking.purchases.title}</span>
             <span className="text-[0.6rem] uppercase tracking-[0.2em] text-mist/70">
               {normalizedEmail}
             </span>
           </div>
-          <p className="px-5 pt-3 text-sm text-mist">{t.booking.purchases.note}</p>
-          <div className="space-y-2 p-4">
+          <p className="px-6 pt-4 text-sm text-mist">{t.booking.purchases.note}</p>
+          <div className="space-y-3 p-5">
             {purchases.bookings.map((b) => {
               const status = PURCHASE_STATUS[b.status];
               return (
                 <div
                   key={b.reference}
-                  className="flex flex-wrap items-center justify-between gap-3 border border-white/10 bg-abyss/50 px-4 py-3"
+                  className="flex flex-wrap items-center justify-between gap-3 border border-white/10 bg-abyss/50 px-5 py-4 transition-colors hover:border-acid/40"
                 >
                   <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
                     <span className="font-display text-lg tracking-wider text-acid">
@@ -473,15 +502,20 @@ export default function BookingView() {
 
       <div className="mt-10 grid gap-8 lg:grid-cols-[1.3fr_1fr]">
         {/* form */}
-        <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-6">
+        <form
+          onSubmit={handleSubmit(onSubmit)}
+          noValidate
+          data-page-reveal
+          className="page-panel card-sheen space-y-7 p-6 sm:p-8"
+        >
           {serverErrorText && (
-            <p className="flex items-center gap-2.5 border border-[#ff7a6b]/40 bg-[#ff7a6b]/10 px-4 py-3 text-sm text-[#ffb3aa]">
+            <p className="flex items-center gap-2.5 border border-[#ff7a6b]/40 bg-[#ff7a6b]/10 px-5 py-4 text-sm text-[#ffb3aa]">
               <AlertTriangle className="h-4 w-4 shrink-0" />
               {serverErrorText}
             </p>
           )}
           {soldOut && (
-            <p className="flex items-center gap-2.5 border border-[#ff7a6b]/40 bg-[#ff7a6b]/10 px-4 py-3 text-sm text-[#ffb3aa]">
+            <p className="flex items-center gap-2.5 border border-[#ff7a6b]/40 bg-[#ff7a6b]/10 px-5 py-4 text-sm text-[#ffb3aa]">
               <AlertTriangle className="h-4 w-4 shrink-0" />
               {t.booking.soldOut}
             </p>
@@ -497,7 +531,7 @@ export default function BookingView() {
             />
           </Field>
 
-          <div className="grid gap-6 sm:grid-cols-2">
+          <div className="grid gap-7 sm:grid-cols-2">
             <Field label={t.booking.fields.email} error={errors.email?.message}>
               <input
                 type="email"
@@ -532,18 +566,16 @@ export default function BookingView() {
           </div>
 
           {/* email verification — sits below the details, never resets them */}
-          <div className="border border-white/12 bg-abyss/40 px-4 py-3.5">
+          <div data-page-reveal className="page-panel card-sheen px-5 py-5 sm:px-6">
             {isVerified ? (
-              <div className="flex flex-wrap items-center gap-2.5 text-sm">
+              <div className="flex flex-wrap items-center gap-3">
                 <BadgeCheck className="h-5 w-5 text-acid" strokeWidth={2.5} />
-                <span className="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-acid">
-                  {t.booking.verify.verified}
-                </span>
-                <span className="text-mist">{normalizedEmail}</span>
+                <span className="chip chip-acid">{t.booking.verify.verified}</span>
+                <span className="text-sm text-mist">{normalizedEmail}</span>
               </div>
             ) : otpStep ? (
-              <div className="space-y-3">
-                <p className="text-sm text-mist">
+              <div className="space-y-4">
+                <p className="text-sm text-bone/90">
                   {t.booking.verify.codeSentTo(otpSentTo)}
                 </p>
                 <div className="flex flex-wrap items-center gap-3">
@@ -558,7 +590,7 @@ export default function BookingView() {
                     }}
                     placeholder={t.booking.verify.codePlaceholder}
                     maxLength={4}
-                    className="w-40 border border-white/15 bg-abyss/60 px-4 py-3 text-center font-display text-xl tracking-[0.4em] text-bone outline-none transition-colors focus:border-acid"
+                    className="w-40 border border-white/10 bg-abyss/80 px-4 py-3.5 text-center font-display text-2xl tracking-[0.4em] text-bone outline-none transition-colors focus:border-acid"
                   />
                   <button
                     type="button"
@@ -592,7 +624,7 @@ export default function BookingView() {
                       setOtpCode("");
                       setOtpError(null);
                     }}
-                    className="text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-mist transition-colors hover:text-acid"
+                    className="kicker text-mist transition-colors hover:text-acid"
                   >
                     {t.booking.verify.changeEmail}
                   </button>
@@ -605,12 +637,12 @@ export default function BookingView() {
                 )}
               </div>
             ) : (
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
                 <button
                   type="button"
                   onClick={() => void sendOtp()}
                   disabled={otpBusy || !normalizedEmail}
-                  className="btn-ghost px-5 py-3 text-[0.65rem] disabled:opacity-60"
+                  className="btn-ghost w-full justify-center px-5 py-3 text-[0.65rem] disabled:opacity-60 sm:w-auto"
                 >
                   {otpBusy ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -619,7 +651,7 @@ export default function BookingView() {
                   )}
                   {otpBusy ? t.booking.verify.sending : t.booking.verify.verifyEmail}
                 </button>
-                <span className="text-[0.6rem] uppercase tracking-[0.16em] text-mist/60">
+                <span className="text-[0.7rem] uppercase tracking-[0.2em] text-mist/70 max-sm:text-center">
                   {t.booking.verify.hint}
                 </span>
                 {otpError && (
@@ -632,7 +664,7 @@ export default function BookingView() {
             )}
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2">
+          <div className="grid gap-7 sm:grid-cols-2">
             <Field
               label={t.booking.fields.tickets}
               error={errors.quantity?.message}
@@ -664,7 +696,7 @@ export default function BookingView() {
           <button
             type="submit"
             disabled={submitting || soldOut || !isVerified}
-            className="btn-acid w-full px-7 py-4 text-[0.75rem] disabled:opacity-70"
+            className="btn-acid w-full px-7 py-5 text-[0.8rem] disabled:opacity-70"
           >
             {submitting ? (
               <>
@@ -674,41 +706,70 @@ export default function BookingView() {
             ) : (
               <>
                 <Ticket className="h-4 w-4" strokeWidth={2.5} />
-                {t.booking.submit(`LKR ${total.toLocaleString("en-US")}`)}
+                {t.booking.submit("")}
               </>
             )}
           </button>
 
           {!isVerified && (
-            <p className="flex items-center gap-2 text-[0.62rem] uppercase tracking-[0.2em] text-[#ffc53d]">
+            <p className="flex items-center gap-2 text-[0.7rem] uppercase tracking-[0.18em] text-[#ffc53d]">
               <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
               {t.booking.verify.required}
             </p>
           )}
 
-          <p className="text-[0.62rem] uppercase tracking-[0.2em] text-mist/60">
+          <p className="text-[0.7rem] uppercase tracking-[0.18em] text-mist/60">
             {t.booking.payNote}
           </p>
         </form>
 
         {/* summary */}
-        <aside className="lg:sticky lg:top-28 lg:h-fit">
-          <div className="border border-white/12 bg-forest/50">
-            <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
+        <aside data-page-reveal className="space-y-5 lg:sticky lg:top-28 lg:h-fit">
+          {bank && (
+            <div data-page-reveal className="page-panel card-sheen p-6">
+              <p className="kicker text-acid">{t.booking.bank.heading}</p>
+              <div className="mt-4 divide-y divide-white/10 border border-white/10 bg-abyss/70 px-5">
+                {(
+                  [
+                    [t.booking.bank.name, bank.name, false],
+                    [t.booking.bank.branch, bank.branch, false],
+                    [t.booking.bank.mobile, bank.mobileNumber, false],
+                    [t.booking.bank.account, bank.accountNumber, true],
+                  ] as const
+                ).map(([label, value, accent]) => (
+                  <div
+                    key={label}
+                    className="flex items-baseline justify-between gap-4 py-3 text-sm"
+                  >
+                    <span className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-mist">
+                      {label}
+                    </span>
+                    <span
+                      className={`text-right font-medium ${
+                        accent
+                          ? "font-display text-lg tracking-wider text-acid"
+                          : "text-bone"
+                      }`}
+                    >
+                      {value || "?"}
+                    </span>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-3 text-[0.8rem] uppercase tracking-[0.14em] text-mist">
+                {t.booking.bank.instruction}
+              </p>
+            </div>
+          )}
+
+          <div className="page-panel card-sheen">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-6 py-4">
               <span className="kicker text-acid">{t.booking.summaryTitle}</span>
-              <span className="kicker text-mist">{t.event.category}</span>
+              <span className="chip">{t.event.category}</span>
             </div>
 
-            <div className="space-y-3.5 px-5 py-5 text-sm">
-              {[
-                [t.booking.rows.event, `${EVENT.name} — ${t.event.subtitle}`],
-                [
-                  t.booking.rows.date,
-                  `${t.event.dateShort}${EVENT.date.year ? ` ${EVENT.date.year}` : ""}`,
-                ],
-                [t.booking.rows.time, EVENT.time.label],
-                [t.booking.rows.venue, EVENT.venue.statusLabel],
-              ].map(([k, v]) => (
+            <div className="space-y-4 px-6 py-6 text-sm">
+              {[[t.booking.rows.event, `${EVENT.name} — ${t.event.subtitle}`]].map(([k, v]) => (
                 <div key={k} className="flex items-start justify-between gap-6">
                   <span className="text-mist">{k}</span>
                   <span className="text-right font-medium uppercase tracking-wide text-bone">
@@ -718,7 +779,7 @@ export default function BookingView() {
               ))}
             </div>
 
-            <div className="border-t border-dashed border-white/20 px-5 py-4 text-sm">
+            <div className="border-t border-dashed border-white/20 px-6 py-5 text-sm">
               <div className="flex items-center justify-between">
                 <span className="text-mist">
                   {EVENT.ticket.priceLabel} × {quantity}
@@ -727,17 +788,17 @@ export default function BookingView() {
               </div>
             </div>
 
-            <div className="flex items-center justify-between border-t border-white/10 bg-abyss/60 px-5 py-4">
+            <div className="flex items-center justify-between border-t border-white/10 bg-abyss/60 px-6 py-5">
               <span className="kicker text-mist">{t.booking.total}</span>
-              <span className="font-display text-3xl leading-none text-acid tabular-nums">
+              <span className="font-display text-4xl leading-none text-metallic-sheen tabular-nums">
                 LKR {total.toLocaleString("en-US")}
               </span>
             </div>
-            <p className="border-t border-white/10 px-5 py-3 text-[0.6rem] uppercase tracking-[0.18em] text-acid/90">
+            <p className="border-t border-white/10 px-6 py-4 text-[0.7rem] uppercase tracking-[0.16em] text-acid/90">
               {t.booking.gateNote(EVENT.ticket.gatePriceLabel, t.event.dateShort)}
             </p>
             {stock && (
-              <div className="flex items-center justify-between border-t border-white/10 px-5 py-3 text-[0.62rem] uppercase tracking-[0.18em] text-mist">
+              <div className="flex items-center justify-between border-t border-white/10 px-6 py-4 text-[0.62rem] uppercase tracking-[0.18em] text-mist">
                 <span>{t.booking.ticketsLeft}</span>
                 <span className={stock.remaining <= 20 ? "text-[#ffc53d]" : "text-bone"}>
                   {stock.remaining} / {stock.capacity}
@@ -746,9 +807,9 @@ export default function BookingView() {
             )}
           </div>
 
-          <div className="mt-4 border border-white/10 bg-abyss/50 p-5">
+          <div data-page-reveal className="page-panel card-sheen p-6">
             <p className="kicker text-mist">{t.booking.whatNext}</p>
-            <ol className="mt-3 space-y-2 text-[0.8rem] text-mist">
+            <ol className="mt-4 space-y-3 text-[0.85rem] text-mist">
               {t.booking.steps.map((step, i) => (
                 <li key={step}>
                   {i + 1} — {step}

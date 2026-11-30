@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: var(--font-anton), var(--font-sinhala), "Arial Narrow", Impact, sans-serif;
-  --font-sans: var(--font-grotesk), var(--font-sinhala), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-outfit), var(--font-sinhala), "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-manrope), var(--font-sinhala), ui-sans-serif, system-ui, sans-serif;
 
   --color-abyss: #001a14;
   --color-forest: #002d20;
@@ -129,13 +129,23 @@
   text-transform: uppercase;
 }
 
+.kicker-lg {
+  font-size: clamp(0.82rem, 1.2vw, 1rem);
+  letter-spacing: 0.3em;
+}
+
 .hairline {
   border-color: rgba(200, 210, 206, 0.14);
 }
 
+.font-marker {
+  font-family: var(--font-marker), "Segoe Print", cursive;
+}
+
 /* ------------------------------------------------------------------- texture */
 
-.grain::after {
+.grain::after,
+.page-shell::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -197,6 +207,16 @@
   75% {
     opacity: var(--peak, 0.35);
   }
+}
+
+/* logo mark — light tracing the hexagon outline */
+@keyframes hex-dash {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+.hex-dash {
+  animation: hex-dash 5s linear infinite;
 }
 
 .fog {
@@ -289,7 +309,7 @@
   gap: 0.6rem;
   background: var(--color-acid);
   color: var(--color-abyss);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   overflow: hidden;
@@ -483,6 +503,42 @@
   }
 }
 
+/* --------------------------- inner-page background — matches the landing hero */
+
+.page-shell {
+  position: relative;
+  min-height: 100svh;
+  background: radial-gradient(120% 90% at 50% 30%, #2a302e 0%, #171c1a 52%, #070b0a 100%);
+}
+
+.page-panel {
+  border: 1px solid rgba(200, 210, 206, 0.12);
+  background: rgba(0, 26, 20, 0.5);
+}
+
+/* -------------------------------------------------------------------- lenis */
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -494,4 +550,12 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+.dj-console-canvas {
+  position: absolute;
+  inset: -25% 0;
+  width: 100%;
+  height: 150%;
+  overflow: visible;
+  pointer-events: none;
 }

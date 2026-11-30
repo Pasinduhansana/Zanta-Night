@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AlertTriangle, ArrowLeft, KeyRound, Loader2, Mail } from "lucide-react";
 import { useT } from "@/components/providers/LanguageProvider";
+import { usePageCinematics } from "@/components/cinematic/usePageCinematics";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -56,6 +57,8 @@ function mapError(
 
 export default function LoginView() {
   const t = useT();
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  usePageCinematics(rootRef);
   const router = useRouter();
 
   const [step, setStep] = useState<Step>("email");
@@ -159,25 +162,40 @@ export default function LoginView() {
   };
 
   const inputClass =
-    "mt-2 w-full border border-white/15 bg-abyss/60 px-4 py-3.5 text-bone placeholder:text-mist/40 outline-none transition-colors focus:border-acid focus:bg-abyss/90";
+    "mt-3 w-full border border-white/10 bg-abyss/60 px-4 py-4 text-bone placeholder:text-mist/40 outline-none transition-colors focus:border-acid focus:bg-abyss/90";
 
   return (
-    <div className="mx-auto w-full max-w-xl px-5 pb-24 pt-40 sm:px-8">
-      <span className="kicker text-acid">{t.auth.login.kicker}</span>
-      <h1 className="mt-3 text-[clamp(2.4rem,6vw,4.2rem)] leading-[0.92]">
-        {t.auth.login.title}
-      </h1>
-      <p className="mt-4 max-w-md text-mist">{t.auth.login.subtitle}</p>
+    <div
+      ref={rootRef}
+      data-ghost="LOGIN"
+      className="page-shell mx-auto w-full max-w-xl px-5 pt-28 pb-12 sm:px-8 sm:py-16"
+    >
+      <div data-page-head>
+        <span className="chip chip-acid">{t.auth.login.kicker}</span>
+        <h1 className="mt-6 font-display text-[clamp(2.4rem,6vw,4.2rem)] leading-[0.92]">
+          <span className="text-metallic-sheen">{t.auth.login.title}</span>
+        </h1>
+        <p className="mt-5 max-w-md text-mist">{t.auth.login.subtitle}</p>
+        <div className="mt-8 h-px w-24 bg-acid" />
+      </div>
 
       {error && (
-        <p className="mt-6 flex items-start gap-2.5 border border-[#ff7a6b]/40 bg-[#ff7a6b]/10 px-4 py-3 text-sm text-[#ffb3aa]">
+        <p
+          data-page-reveal
+          className="mt-7 flex items-start gap-2.5 border border-[#ff7a6b]/40 bg-[#ff7a6b]/10 px-5 py-4 text-sm text-[#ffb3aa]"
+        >
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
           {error}
         </p>
       )}
 
       {step === "email" ? (
-        <form onSubmit={onSubmitEmail} noValidate className="mt-7 space-y-6">
+        <form
+          onSubmit={onSubmitEmail}
+          noValidate
+          data-page-reveal
+          className="page-panel card-sheen mt-9 space-y-7 p-6 sm:p-8"
+        >
           <label className="block">
             <span className="kicker text-mist">{t.auth.login.emailLabel}</span>
             <input
@@ -196,7 +214,7 @@ export default function LoginView() {
           <button
             type="submit"
             disabled={busy}
-            className="btn-acid w-full px-6 py-3.5 text-[0.7rem] disabled:opacity-60"
+            className="btn-acid w-full px-6 py-4 text-[0.72rem] disabled:opacity-60"
           >
             {busy ? (
               <>
@@ -212,10 +230,15 @@ export default function LoginView() {
           </button>
         </form>
       ) : (
-        <form onSubmit={onSubmitCode} noValidate className="mt-7 space-y-6">
-          <div className="border border-white/12 bg-forest/40 px-4 py-3.5 text-sm text-mist">
+        <form
+          onSubmit={onSubmitCode}
+          noValidate
+          data-page-reveal
+          className="page-panel card-sheen mt-9 space-y-7 p-6 sm:p-8"
+        >
+          <div data-page-reveal className="page-panel card-sheen px-5 py-5 text-sm text-mist sm:px-6">
             {t.auth.login.codeSentTo(email)}
-            <span className="mt-1 block text-[0.62rem] uppercase tracking-[0.2em] text-mist/70">
+            <span className="mt-2 block text-[0.62rem] uppercase tracking-[0.2em] text-mist/70">
               {t.auth.login.expiresIn(5)}
               {attemptsLeft !== null ? ` · ${t.auth.login.attemptsLeft(attemptsLeft)}` : ""}
             </span>
@@ -234,14 +257,14 @@ export default function LoginView() {
               }}
               placeholder={t.auth.login.codePlaceholder}
               maxLength={4}
-              className={`${inputClass} text-center font-display text-3xl tracking-[0.5em]`}
+              className={`${inputClass} text-center font-display text-4xl tracking-[0.5em]`}
             />
           </label>
 
           <button
             type="submit"
             disabled={busy}
-            className="btn-acid w-full px-6 py-3.5 text-[0.7rem] disabled:opacity-60"
+            className="btn-acid w-full px-6 py-4 text-[0.72rem] disabled:opacity-60"
           >
             {busy ? (
               <>
@@ -265,7 +288,7 @@ export default function LoginView() {
                 setError(null);
                 setAttemptsLeft(null);
               }}
-              className="inline-flex items-center gap-2 text-[0.65rem] font-semibold uppercase tracking-[0.26em] text-mist transition-colors hover:text-acid"
+              className="inline-flex items-center gap-2 kicker text-mist transition-colors hover:text-acid"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               {t.auth.login.changeEmail}
