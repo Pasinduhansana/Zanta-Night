@@ -12,10 +12,10 @@ const PAD = 44;
 const MAIN_W = DIVIDER - PAD * 2;
 
 const C = {
-  abyss: "#001a14",
-  forest: "#002d20",
-  stub: "#001c14",
-  cell: "#012a1d",
+  abyss: "#0a0a0b",
+  forest: "#161618",
+  stub: "#0e0e10",
+  cell: "#1a1a1c",
   acid: "#b6ff00",
   bone: "#f7f8f2",
   mist: "#c8d2ce",
@@ -136,7 +136,7 @@ export async function renderTicketCanvas(
   const qrUrl = await QRCode.toDataURL(ticketId ?? booking.reference, {
     width: 512,
     margin: 1,
-    color: { dark: "#001a14ff", light: "#ffffffff" },
+    color: { dark: "#0a0a0bff", light: "#ffffffff" },
   });
   const qr = await loadImage(qrUrl);
 

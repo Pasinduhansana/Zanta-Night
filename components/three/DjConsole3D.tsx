@@ -119,7 +119,7 @@ function makeScreenTexture(): THREE.CanvasTexture {
   c.width = 512;
   c.height = 256;
   const ctx = c.getContext("2d")!;
-  ctx.fillStyle = "#06110f";
+  ctx.fillStyle = "#101012";
   ctx.fillRect(0, 0, 512, 256);
   ctx.strokeStyle = "rgba(120,220,180,.09)";
   ctx.lineWidth = 1;
@@ -199,7 +199,7 @@ function buildScene(host: HTMLElement, motionRef?: RefObject<ConsoleMotion>) {
   pmrem.dispose();
 
   // ------------------------------------------------------------------ lighting
-  scene.add(new THREE.HemisphereLight(0xa9c0bc, 0x001a14, 0.4));
+  scene.add(new THREE.HemisphereLight(0xa9c0bc, 0x0a0a0b, 0.4));
   const key = new THREE.DirectionalLight(0xffffff, 2.3);
   key.position.set(5, 9, 7);
   key.castShadow = true;

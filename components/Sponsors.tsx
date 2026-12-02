@@ -16,7 +16,7 @@ export default function Sponsors() {
     <section
       id="sponsors"
       ref={rootRef}
-      className="relative border-y border-white/10 bg-[radial-gradient(120%_90%_at_50%_30%,#2a302e_0%,#171c1a_52%,#070b0a_100%)] py-20 sm:py-28"
+      className="relative border-y border-white/10 bg-[radial-gradient(120%_90%_at_50%_30%,#2b2b2d_0%,#19191b_52%,#0a0a0b_100%)] py-20 sm:py-28"
     >
       <div className="w-full px-8 sm:px-14 lg:px-20">
         <div className="flex items-center justify-between gap-6 border-b border-white/10 pb-5">

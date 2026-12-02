@@ -90,7 +90,7 @@ export default function Details() {
     <section
       id="details"
       ref={rootRef}
-      className="grain relative overflow-hidden bg-[radial-gradient(120%_90%_at_50%_30%,#2a302e_0%,#171c1a_52%,#070b0a_100%)] py-24 sm:py-32"
+      className="grain relative overflow-hidden bg-[radial-gradient(120%_90%_at_50%_30%,#2b2b2d_0%,#19191b_52%,#0a0a0b_100%)] py-24 sm:py-32"
     >
       {/* ghost date */}
       <span
@@ -103,7 +103,7 @@ export default function Details() {
 
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(65%_50%_at_0%_100%,rgba(0,143,85,.18),transparent_70%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(65%_50%_at_0%_100%,rgba(255,255,255,.06),transparent_70%)]"
       />
 
       <div className="relative w-full px-8 sm:px-14 lg:px-20">

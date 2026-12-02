@@ -18,7 +18,7 @@ export async function sendOtpEmail(to: string, code: string): Promise<void> {
   const html = `
 <!doctype html>
 <html>
-  <body style="margin:0;padding:24px 12px;background:#001a14;font-family:Arial,Helvetica,sans-serif;color:#f7f8f2">
+  <body style="margin:0;padding:24px 12px;background:#0a0a0b;font-family:Arial,Helvetica,sans-serif;color:#f7f8f2">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;margin:0 auto">
       <tr><td style="padding:8px 4px 20px">
         <div style="font:400 30px/1 Arial,sans-serif;letter-spacing:4px;text-transform:uppercase">
@@ -38,7 +38,7 @@ export async function sendOtpEmail(to: string, code: string): Promise<void> {
         </div>
       </td></tr>
       <tr><td style="padding:12px 4px">
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #1d3a30;background:#002d20;border-radius:6px">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #26262a;background:#161618;border-radius:6px">
           <tr><td align="center" style="padding:26px 16px">
             <div style="font:700 44px/1 ui-monospace,Menlo,Consolas,monospace;color:#b6ff00;letter-spacing:10px">${code}</div>
             <div style="font:400 11px/1.6 Arial,sans-serif;color:#c8d2ce;margin-top:14px;text-transform:uppercase;letter-spacing:2px">
@@ -47,7 +47,7 @@ export async function sendOtpEmail(to: string, code: string): Promise<void> {
           </td></tr>
         </table>
       </td></tr>
-      <tr><td style="padding:12px 4px 0;border-top:1px solid #1d3a30">
+      <tr><td style="padding:12px 4px 0;border-top:1px solid #26262a">
         <div style="font:400 11px/1.8 Arial,sans-serif;color:#c8d2ce">
           This code can be used once and expires in ${minutes} minutes.
           If you didn't request it you can safely ignore this email — no one can

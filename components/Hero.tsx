@@ -267,7 +267,7 @@ export default function Hero() {
         aria-hidden
         className="pointer-events-none absolute -top-[16%] bottom-0 inset-x-0 -z-10 will-change-transform"
       >
-        <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_30%,#2a302e_0%,#171c1a_52%,#070b0a_100%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_30%,#2b2b2d_0%,#19191b_52%,#0a0a0b_100%)]" />
         <Image
           src={EVENT.images.heroBackground}
           alt=""
@@ -337,8 +337,8 @@ export default function Hero() {
       >
         <div ref={sideRef} className="will-change-transform">
           <div className="relative aspect-[5/7] w-[clamp(150px,16vw,240px)] rotate-[4deg]">
-            <div className="absolute inset-0 overflow-hidden rounded-[14px] border border-white/15 bg-[#151a19] shadow-[0_28px_60px_rgba(0,0,0,.55)]">
-              <div className="absolute inset-x-[6%] top-[4.5%] h-[43%] overflow-hidden rounded-[8px] bg-[radial-gradient(120%_100%_at_50%_10%,#2a302e,#151a19)]">
+            <div className="absolute inset-0 overflow-hidden rounded-[14px] border border-white/15 bg-[#151517] shadow-[0_28px_60px_rgba(0,0,0,.55)]">
+              <div className="absolute inset-x-[6%] top-[4.5%] h-[43%] overflow-hidden rounded-[8px] bg-[radial-gradient(120%_100%_at_50%_10%,#2b2b2d,#151517)]">
                 {SIDE_CART_ARTISTS.map((artist, i) => (
                   <Image
                     key={artist.name}
@@ -352,7 +352,7 @@ export default function Hero() {
                     }`}
                   />
                 ))}
-                <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#151a19] to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#151517] to-transparent" />
               </div>
 
               <div className="absolute left-[6%] right-[6%] top-[51%] border-t border-dashed border-acid/45" />

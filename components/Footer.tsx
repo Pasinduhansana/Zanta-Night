@@ -94,12 +94,12 @@ export default function Footer() {
         aria-hidden
         className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-[repeating-linear-gradient(90deg,rgba(247,248,242,.35)_0_7px,transparent_7px_13px)]"
       />
-      <span aria-hidden className="absolute left-6 top-0 h-3 w-6 rounded-b-full bg-[#070b0a]" />
-      <span aria-hidden className="absolute right-6 top-0 h-3 w-6 rounded-b-full bg-[#070b0a]" />
+      <span aria-hidden className="absolute left-6 top-0 h-3 w-6 rounded-b-full bg-[#0a0a0b]" />
+      <span aria-hidden className="absolute right-6 top-0 h-3 w-6 rounded-b-full bg-[#0a0a0b]" />
 
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_60%_at_50%_100%,rgba(0,143,85,.18),transparent_70%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_60%_at_50%_100%,rgba(255,255,255,.05),transparent_70%)]"
       />
 
       <span

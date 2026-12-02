@@ -4,8 +4,8 @@
   --font-display: var(--font-outfit), var(--font-sinhala), "Helvetica Neue", Arial, sans-serif;
   --font-sans: var(--font-manrope), var(--font-sinhala), ui-sans-serif, system-ui, sans-serif;
 
-  --color-abyss: #001a14;
-  --color-forest: #002d20;
+  --color-abyss: #0a0a0b;
+  --color-forest: #161618;
   --color-jade: #008f55;
   --color-acid: #b6ff00;
   --color-volt: #39ff14;
@@ -158,8 +158,8 @@
 
 .vignette {
   box-shadow:
-    inset 0 0 220px 60px rgba(0, 26, 20, 0.85),
-    inset 0 -140px 160px -60px rgba(0, 26, 20, 0.95);
+    inset 0 0 220px 60px rgba(10, 10, 11, 0.85),
+    inset 0 -140px 160px -60px rgba(10, 10, 11, 0.95);
 }
 
 /* ------------------------------------------------------------- light effects */
@@ -352,7 +352,7 @@
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  background: rgba(0, 26, 20, 0.35);
+  background: rgba(10, 10, 11, 0.35);
   backdrop-filter: blur(8px);
   transition:
     border-color 0.3s ease,
@@ -372,7 +372,7 @@
   align-items: center;
   gap: 0.5rem;
   border: 1px solid rgba(200, 210, 206, 0.2);
-  background: rgba(0, 45, 32, 0.55);
+  background: rgba(22, 22, 24, 0.55);
   backdrop-filter: blur(6px);
   padding: 0.45rem 0.9rem;
   font-size: 0.66rem;
@@ -492,7 +492,7 @@
 }
 
 .skeleton {
-  background: linear-gradient(90deg, rgba(0, 45, 32, 0.6), rgba(0, 143, 85, 0.25), rgba(0, 45, 32, 0.6));
+  background: linear-gradient(90deg, rgba(22, 22, 24, 0.6), rgba(70, 70, 74, 0.35), rgba(22, 22, 24, 0.6));
   background-size: 200% 100%;
   animation: skeleton 1.4s ease-in-out infinite;
 }
@@ -508,12 +508,12 @@
 .page-shell {
   position: relative;
   min-height: 100svh;
-  background: radial-gradient(120% 90% at 50% 30%, #2a302e 0%, #171c1a 52%, #070b0a 100%);
+  background: radial-gradient(120% 90% at 50% 30%, #2b2b2d 0%, #19191b 52%, #0a0a0b 100%);
 }
 
 .page-panel {
   border: 1px solid rgba(200, 210, 206, 0.12);
-  background: rgba(0, 26, 20, 0.5);
+  background: rgba(10, 10, 11, 0.5);
 }
 
 /* -------------------------------------------------------------------- lenis */
