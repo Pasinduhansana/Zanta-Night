@@ -265,7 +265,7 @@ export default function Hero() {
       <div
         ref={bgRef}
         aria-hidden
-        className="pointer-events-none absolute -top-[16%] -bottom-[4%] inset-x-0 -z-10 will-change-transform"
+        className="pointer-events-none absolute -top-[16%] bottom-0 inset-x-0 -z-10 will-change-transform"
       >
         <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_30%,#2a302e_0%,#171c1a_52%,#070b0a_100%)]" />
         <Image
