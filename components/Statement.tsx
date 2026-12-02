@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import { gsap } from "@/lib/gsap";
 import { useTextReveal } from "@/components/cinematic/usePageCinematics";
 import { EVENT } from "@/lib/event-config";
@@ -64,8 +65,27 @@ export default function Statement() {
     <section
       ref={rootRef}
       aria-label="Enter the night"
-      className="grain relative isolate overflow-hidden bg-[radial-gradient(120%_90%_at_50%_100%,#070b0a_0%,#171c1a_52%,#070b0a_100%)] py-12 sm:py-12 lg:py-16"
+      className="grain relative isolate overflow-hidden py-12 sm:py-12 lg:py-16"
     >
+      {/* background image */}
+      <div
+        data-st-parallax
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10 will-change-transform"
+      >
+        <Image
+          src={EVENT.images.heroBackground}
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover opacity-60"
+          onError={(e) => {
+            e.currentTarget.style.display = "none";
+          }}
+        />
+        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(7,11,10,.75),rgba(7,11,10,.45)_50%,rgba(7,11,10,.85))]" />
+      </div>
+
       {/* header */}
       <div data-statement-head className="relative w-full px-6 sm:px-14 lg:px-20">
         <div

@@ -235,7 +235,7 @@ export default function Hero() {
     <section
       id="home"
       ref={rootRef}
-      className="relative isolate z-40 min-h-[100svh] overflow-hidden bg-abyss"
+      className="relative isolate z-40 min-h-[100svh] overflow-hidden "
     >
       <h1 className="sr-only">
         {EVENT.name} — {t.event.subtitle}
