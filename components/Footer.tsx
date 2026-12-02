@@ -183,7 +183,9 @@ export default function Footer() {
           className="flex flex-col items-center gap-3 border-t border-dashed border-white/12 pt-5 sm:flex-row sm:justify-between"
         >
           <p className="text-[0.62rem] uppercase tracking-[0.24em] text-mist/70">
-            © {EVENT.organizer} · {EVENT.name}
+            © {EVENT.organizer} · by <a href="https://www.nexcode.lk" target="_blank" rel="noreferrer" className="text-acid hover:text-acid/80">
+              Nexcode
+            </a>
           </p>
 
           <div className="flex items-center justify-center gap-2 sm:order-none">
