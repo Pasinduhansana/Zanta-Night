@@ -487,6 +487,11 @@ export default function Hero() {
           </div>
         </div>
       </div>
+      {/* blend into the statement */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-b from-transparent to-[#111413]"
+      />
     </section>
   );
 }

@@ -90,7 +90,7 @@ export default function Details() {
     <section
       id="details"
       ref={rootRef}
-      className="grain relative overflow-hidden bg-[radial-gradient(120%_90%_at_50%_30%,#2b2b2d_0%,#19191b_52%,#0a0a0b_100%)] py-24 sm:py-32"
+      className="grain relative isolate overflow-hidden bg-[radial-gradient(120%_90%_at_50%_30%,#2b2b2d_0%,#19191b_52%,#0a0a0b_100%)] py-24 sm:py-32"
     >
       {/* ghost date */}
       <span
@@ -155,6 +155,15 @@ export default function Details() {
           </span>
         </div>
       </div>
+      {/* blend from lineup / into sponsors */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-[#111113] to-transparent"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-b from-transparent to-[#1c1c1e]"
+      />
     </section>
   );
 }

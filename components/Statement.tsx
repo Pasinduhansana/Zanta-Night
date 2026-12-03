@@ -136,6 +136,12 @@ export default function Statement() {
       </div>
 
       <p className="sr-only">Feel the energy. Lose yourself. The night is ours.</p>
+
+      {/* blend into lineup */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-b from-transparent to-[#1c1c1e]"
+      />
     </section>
   );
 }
