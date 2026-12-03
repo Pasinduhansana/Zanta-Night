@@ -128,11 +128,24 @@ export default function Hero() {
             return targetCenter - baseCenter;
           };
 
+          const morphSpan = (vh: number) => vh * (1 - morphEndViewport);
+          const morphStartPos = () => {
+            const vh = window.innerHeight;
+            const consoleH = (Math.min(window.innerWidth * 0.86, 880) * 5) / 14;
+            const delta = vh / 2 + 125 - consoleH / 2;
+            return `bottom ${morphEndViewport * 100 - (delta / vh) * 100}%`;
+          };
+          const morphEndPos = () => {
+            const vh = window.innerHeight;
+            const consoleH = (Math.min(window.innerWidth * 0.86, 880) * 5) / 14;
+            const delta = vh / 2 + 125 - consoleH / 2 + morphSpan(vh);
+            return `bottom ${morphEndViewport * 100 - (delta / vh) * 100}%`;
+          };
           const morph = gsap.timeline({
             scrollTrigger: {
               trigger: root,
-              start: "bottom bottom",
-              end: `bottom ${morphEndViewport * 100}%`,
+              start: morphStartPos,
+              end: morphEndPos,
               scrub: 0.6,
               invalidateOnRefresh: true,
             },
