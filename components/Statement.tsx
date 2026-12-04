@@ -140,8 +140,12 @@ export default function Statement() {
       {/* blend into lineup */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-b from-transparent to-[#1c1c1e]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-full bg-gradient-to-b from-transparent to-[#1c1c1e]"
       />
+
+
+
+
     </section>
   );
 }
