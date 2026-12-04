@@ -252,7 +252,7 @@ export default function Hero() {
         >
           <div ref={consoleRef} className="will-change-transform">
             <DjConsole3D
-              className="aspect-[14/5] w-[min(86vw,880px)]"
+              className="aspect-[14/5] w-[min(86vw,880px)] max-sm:-translate-y-[22.5%]"
               motionRef={consoleMotionRef}
             />
           </div>
