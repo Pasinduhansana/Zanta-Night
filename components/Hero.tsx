@@ -243,7 +243,7 @@ export default function Hero() {
       <div
         ref={consoleStageRef}
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 -bottom-[125px] z-40 flex justify-center px-4 [perspective:1200px]"
+        className="pointer-events-none absolute inset-x-0 top-full  z-40 flex justify-center px-4 [perspective:1200px] sm:top-auto sm:-bottom-[125px]"
       >
         <div
           ref={consoleRevealRef}
