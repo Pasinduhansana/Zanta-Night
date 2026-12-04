@@ -84,7 +84,7 @@ export default function Artists() {
     <section
       id="artists"
       ref={rootRef}
-      className="grain relative isolate overflow-hidden bg-[radial-gradient(120%_90%_at_50%_30%,#2b2b2d_0%,#19191b_52%,#0a0a0b_100%)] py-24 sm:py-32"
+      className="grain relative isolate overflow-hidden bg-[radial-gradient(120%_90%_at_50%_30%,#2b2b2d_0%,#19191b_52%,#0a0a0b_100%)] py-12 sm:py-16"
     >
       {/* ghost wordmark drifting behind the cards */}
       <span

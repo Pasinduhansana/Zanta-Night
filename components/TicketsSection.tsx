@@ -77,7 +77,7 @@ export default function TicketsSection() {
     <section
       id="tickets"
       ref={rootRef}
-      className="grain relative isolate overflow-hidden bg-[radial-gradient(120%_90%_at_50%_30%,#2b2b2d_0%,#19191b_52%,#0a0a0b_100%)] py-24 sm:py-36"
+      className="grain relative isolate overflow-hidden bg-[radial-gradient(120%_90%_at_50%_30%,#2b2b2d_0%,#19191b_52%,#0a0a0b_100%)] py-12 sm:py-16 h-screen"
     >
       <div className="relative w-full px-8 sm:px-14 lg:px-20">
         <div className="flex items-center justify-between gap-6 border-b border-white/10 pb-5">
