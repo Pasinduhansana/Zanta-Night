@@ -17,7 +17,7 @@ export default function QrCode({ value, alt, className = "" }: Props) {
     QRCode.toDataURL(value, {
       width: 480,
       margin: 1,
-      color: { dark: "#001a14ff", light: "#ffffffff" },
+      color: { dark: "#0a0a0bff", light: "#ffffffff" },
     })
       .then((next) => {
         if (alive) setUrl(next);

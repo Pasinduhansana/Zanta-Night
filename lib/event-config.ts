@@ -55,12 +55,12 @@ export const EVENT = {
 
   ticket: {
     category: "General Entry",
-    price: 600,
+    price: 500,
     currency: "LKR",
-    priceLabel: "LKR 600",
+    priceLabel: "LKR 500",
     /** Price at the gate on the event day (advance/online price stays `price`). */
-    gatePrice: 600,
-    gatePriceLabel: "LKR 600",
+    gatePrice: 500,
+    gatePriceLabel: "LKR 500",
     maxPerOrder: 10,
     /** Total stock available — adjust to the real allocation. */
     capacity: 500,

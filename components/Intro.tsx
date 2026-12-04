@@ -75,7 +75,7 @@ export default function Intro() {
     <section id="intro" ref={rootRef} className="grain relative overflow-hidden py-24 sm:py-36">
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_50%_at_80%_0%,rgba(0,143,85,.22),transparent_70%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_50%_at_80%_0%,rgba(255,255,255,.06),transparent_70%)]"
       />
 
       <div className="relative w-full px-8 sm:px-14 lg:px-20">
@@ -138,7 +138,7 @@ export default function Intro() {
             >
               <div
                 aria-hidden
-                className="absolute inset-0 bg-[radial-gradient(60%_60%_at_30%_30%,rgba(0,143,85,.5),transparent_70%)]"
+                className="absolute inset-0 bg-[radial-gradient(60%_60%_at_30%_30%,rgba(255,255,255,.08),transparent_70%)]"
               />
               <Image
                 src={EVENT.images.introCrowd}
@@ -152,7 +152,7 @@ export default function Intro() {
               />
               <div
                 aria-hidden
-                className="absolute inset-0 bg-[linear-gradient(to_top,rgba(0,26,20,.85),transparent_55%)]"
+                className="absolute inset-0 bg-[linear-gradient(to_top,rgba(10,10,11,.85),transparent_55%)]"
               />
               <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
                 <p className="font-display text-2xl leading-none sm:text-3xl">

@@ -93,7 +93,7 @@ export default function Navbar() {
         ].join(" ")}
       >
         {/* left — logo mark + brand (brand centres itself on desktop) */}
-        <div className="pointer-events-auto flex items-center text-white mix-blend-difference">
+        <div className="pointer-events-auto flex items-center text-white mix-blend-difference lg:ml-6">
           <Link href="/#home" aria-label={`${EVENT.name} home`} className="group/logo relative inline-flex items-center justify-center">
             <span aria-hidden className="relative inline-flex h-9 w-9 shrink-0 items-center justify-center sm:h-[38px] sm:w-[38px]">
               <svg viewBox="0 0 48 48" className="absolute inset-0 h-full w-full overflow-visible">
@@ -162,7 +162,7 @@ export default function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40"
+            className="fixed inset-0 z-[45]"
           >
             <div className="absolute inset-0 bg-abyss/97 backdrop-blur-2xl" onClick={close} />
             <motion.div
@@ -170,7 +170,7 @@ export default function Navbar() {
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: -24, opacity: 0 }}
               transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              className="relative flex h-full flex-col justify-center gap-2 overflow-y-auto px-6 pt-20 sm:px-14 sm:pt-16"
+              className="relative flex h-full flex-col gap-2 overflow-y-auto px-6 pt-20 [justify-content:safe_center] sm:px-14 sm:pt-16"
             >
               <span className="mb-6 text-jade text-[20px] font-semibold">{t.nav.menu}</span>
               {EVENT.nav.map((item, i) => (

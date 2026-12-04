@@ -44,7 +44,7 @@ export default function Lineup() {
     },
     {
       image: djnight,
-      accent: "rgba(0,143,85,.32)",
+      accent: "rgba(255,255,255,.12)",
       ...timeline.dj,
     },
   ];
@@ -143,10 +143,10 @@ export default function Lineup() {
     <section
       id="lineup"
       ref={rootRef}
-      className="grain relative bg-[radial-gradient(120%_90%_at_50%_30%,#2a302e_0%,#171c1a_52%,#070b0a_100%)]"
+      className="grain relative bg-[radial-gradient(120%_90%_at_50%_30%,#2b2b2d_0%,#19191b_52%,#0a0a0b_100%)]"
     >
       {/* ------------------------------------------------------------- intro */}
-      <div className="relative w-full px-6 pt-24 sm:px-14 sm:pt-32 lg:px-20">
+      <div className="relative w-full px-6 py-12 sm:px-14 sm:py-16 sm:pt-12 pt-12 lg:px-20">
         <div className="flex items-center justify-between gap-6 border-b border-white/10 pb-5">
           <span className="kicker kicker-lg text-acid">{t.lineup.section}</span>
           <span className="kicker kicker-lg text-mist max-sm:hidden">{t.lineup.count}</span>
@@ -185,7 +185,7 @@ export default function Lineup() {
                   e.currentTarget.style.display = "none";
                 }}
               />
-              <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(0,26,20,.97),rgba(0,26,20,.38)_58%,rgba(0,26,20,.72))]" />
+              <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(10,10,11,.97),rgba(10,10,11,.38)_58%,rgba(10,10,11,.72))]" />
               <div className="absolute inset-0" style={{ background: `radial-gradient(72% 58% at 82% 84%, ${stage.accent}, transparent 68%)` }} />
             </div>
 

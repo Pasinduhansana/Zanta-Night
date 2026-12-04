@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { bookingSchema } from "@/lib/validation";
 import { BookingError, createBooking } from "@/lib/booking-service";
+import { notifyAdminOfBooking } from "@/lib/admin-notify";
 import { readSessionToken, resolveSession } from "@/lib/auth-service";
 
 export async function POST(request: Request) {
@@ -46,6 +47,8 @@ export async function POST(request: Request) {
 
   try {
     const booking = await createBooking(parsed.data);
+    // Fire-and-forget admin notification — must never block or fail the booking.
+    void notifyAdminOfBooking(booking);
     return NextResponse.json({ ok: true, booking }, { status: 201 });
   } catch (err) {
     if (err instanceof BookingError) {

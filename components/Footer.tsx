@@ -90,16 +90,26 @@ export default function Footer() {
       ref={rootRef}
       className="grain relative isolate overflow-hidden bg-abyss text-center sm:text-left"
     >
-      <div
+      <svg
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-[repeating-linear-gradient(90deg,rgba(247,248,242,.35)_0_7px,transparent_7px_13px)]"
-      />
-      <span aria-hidden className="absolute left-6 top-0 h-3 w-6 rounded-b-full bg-[#070b0a]" />
-      <span aria-hidden className="absolute right-6 top-0 h-3 w-6 rounded-b-full bg-[#070b0a]" />
+        viewBox="0 0 1440 16"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute inset-x-0 top-0 h-4 w-full"
+      >
+        <polyline
+          points="0,7 36,12 82,4 130,10 176,3 228,11 274,5 328,9 376,3 430,12 482,6 534,10 588,4 640,11 696,5 748,9 802,3 856,12 908,6 962,10 1014,4 1068,11 1122,5 1176,9 1230,3 1284,12 1338,6 1392,10 1440,7"
+          fill="none"
+          stroke="rgba(247,248,242,0.4)"
+          strokeWidth="1.5"
+          vectorEffect="non-scaling-stroke"
+        />
+      </svg>
+      <span aria-hidden className="absolute left-6 top-0 h-3 w-6 rounded-b-full bg-[#0a0a0b]" />
+      <span aria-hidden className="absolute right-6 top-0 h-3 w-6 rounded-b-full bg-[#0a0a0b]" />
 
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_60%_at_50%_100%,rgba(0,143,85,.18),transparent_70%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_60%_at_50%_100%,rgba(255,255,255,.05),transparent_70%)]"
       />
 
       <span
@@ -183,7 +193,9 @@ export default function Footer() {
           className="flex flex-col items-center gap-3 border-t border-dashed border-white/12 pt-5 sm:flex-row sm:justify-between"
         >
           <p className="text-[0.62rem] uppercase tracking-[0.24em] text-mist/70">
-            © {EVENT.organizer} · {EVENT.name}
+            © {EVENT.organizer} · by <a href="https://www.nexcode.lk" target="_blank" rel="noreferrer" className="text-acid hover:text-acid/80">
+              Nexcode
+            </a>
           </p>
 
           <div className="flex items-center justify-center gap-2 sm:order-none">

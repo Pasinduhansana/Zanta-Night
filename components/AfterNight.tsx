@@ -57,7 +57,7 @@ export default function AfterNight() {
   return (
     <section
       ref={rootRef}
-      className="grain relative isolate flex min-h-[92svh] flex-col items-center justify-center overflow-hidden bg-[radial-gradient(120%_90%_at_50%_30%,#2a302e_0%,#171c1a_52%,#070b0a_100%)] px-8 py-28 text-center sm:px-14"
+      className="grain relative isolate flex min-h-[92svh] flex-col items-center justify-center overflow-hidden bg-[radial-gradient(120%_90%_at_50%_30%,#2b2b2d_0%,#19191b_52%,#0a0a0b_100%)] px-8 py-28 text-center sm:px-14"
     >
       {/* dying lights */}
       <div
@@ -65,9 +65,9 @@ export default function AfterNight() {
         aria-hidden
         className="pointer-events-none absolute inset-0 opacity-0"
       >
-        <div className="absolute inset-0 bg-[radial-gradient(70%_45%_at_50%_115%,rgba(0,143,85,.28),transparent_70%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(70%_45%_at_50%_115%,rgba(255,255,255,.07),transparent_70%)]" />
         <div className="absolute inset-0 bg-[radial-gradient(45%_30%_at_20%_0%,rgba(182,255,0,.08),transparent_70%)]" />
-        <div className="fog fog-b left-[30%] top-[60%] h-[34vh] w-[46vw] bg-jade/20" />
+        <div className="fog fog-b left-[30%] top-[60%] h-[34vh] w-[46vw] bg-white/[0.06]" />
       </div>
       <Motes count={26} />
 
@@ -135,7 +135,7 @@ export default function AfterNight() {
       {/* fade into the footer */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[#070b0a]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[#0a0a0b]"
       />
     </section>
   );

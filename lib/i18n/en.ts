@@ -159,8 +159,16 @@ export const en = {
     cta: "Get tickets",
   },
 
+  artists: {
+    section: "04 — The artists",
+    headingTop: "FOUR ACTS.",
+    headingBottom: "BACK TO BACK.",
+    blurb:
+      "Four names on one booth — each chapter of the night has its own headliner, from the warm-up hours to the final drop.",
+  },
+
   sponsors: {
-    section: "04 — Partners",
+    section: "05 — Partners",
     sub: "Organizer & main sponsors",
     organizedBy: "Organized by",
     blurb:
@@ -173,7 +181,7 @@ export const en = {
   },
 
   tickets: {
-    section: "05 — Tickets",
+    section: "06 — Tickets",
     generalEntry: "General entry",
     priceNote: (name: string, subtitle: string, date: string, time: string) =>
       `${name} — ${subtitle} on ${date}, ${time}.`,

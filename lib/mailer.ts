@@ -45,7 +45,7 @@ export async function sendTicketEmail(input: TicketMailInput): Promise<boolean> 
         type: "png",
         width: 480,
         margin: 1,
-        color: { dark: "#001a14ff", light: "#ffffffff" },
+        color: { dark: "#0a0a0bff", light: "#ffffffff" },
       }),
       cid: `qr-${ticket.ticketId}`,
       contentType: "image/png",
@@ -57,7 +57,7 @@ export async function sendTicketEmail(input: TicketMailInput): Promise<boolean> 
     .map(
       (ticket) => `
       <tr><td style="padding:0">
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #1d3a30;background:#002d20;margin-bottom:16px;border-radius:6px">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #26262a;background:#161618;margin-bottom:16px;border-radius:6px">
           <tr>
             <td align="center" style="padding:20px 16px 8px">
               <div style="font:700 11px/1 Arial,sans-serif;letter-spacing:3px;color:#b6ff00;text-transform:uppercase">
@@ -86,7 +86,7 @@ export async function sendTicketEmail(input: TicketMailInput): Promise<boolean> 
   const html = `
 <!doctype html>
 <html>
-  <body style="margin:0;padding:24px 12px;background:#001a14;font-family:Arial,Helvetica,sans-serif;color:#f7f8f2">
+  <body style="margin:0;padding:24px 12px;background:#0a0a0b;font-family:Arial,Helvetica,sans-serif;color:#f7f8f2">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;margin:0 auto">
       <tr><td style="padding:8px 4px 20px">
         <div style="font:400 30px/1 Arial,sans-serif;letter-spacing:4px;text-transform:uppercase">
@@ -106,7 +106,7 @@ export async function sendTicketEmail(input: TicketMailInput): Promise<boolean> 
         </div>
       </td></tr>
       ${ticketCards}
-      <tr><td style="padding:12px 4px 0;border-top:1px solid #1d3a30">
+      <tr><td style="padding:12px 4px 0;border-top:1px solid #26262a">
         <div style="font:400 11px/1.8 Arial,sans-serif;color:#c8d2ce">
           Show one QR code per person at the entrance — each ticket can be scanned only once.
           Keep this email handy; screenshots of the QR codes are fine.
