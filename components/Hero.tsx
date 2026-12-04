@@ -104,48 +104,52 @@ export default function Hero() {
         par(quoteRef.current, { yPercent: -70 });
         if (window.innerWidth >= 640) par(frontRef.current, { yPercent: -35 });
 
-        const morphEndViewport = 0.45;
         if (consoleRef.current) {
           const next = root.nextElementSibling;
           const head =
             next?.querySelector<HTMLElement>("[data-statement-lines]") ??
             next?.querySelector<HTMLElement>("[data-statement-head]");
+
+          // Layout-only centre of the console in document space (offsetTop
+          // ignores transforms, so scroll/morph state never skews this).
+          const naturalCenterDoc = () => {
+            const el = consoleRevealRef.current;
+            if (!el) return 0;
+            let top = 0;
+            for (
+              let node: HTMLElement | null = el;
+              node;
+              node = node.offsetParent as HTMLElement | null
+            ) {
+              top += node.offsetTop;
+            }
+            return top + el.offsetHeight / 2;
+          };
+
           const targetX = () => {
-            if (!head) return window.innerWidth * 0.28;
+            if (!head) return 0;
             const rect = head.getBoundingClientRect();
             return rect.left + rect.width * 0.82 - window.innerWidth / 2;
           };
           const targetY = () => {
-            const vh = window.innerHeight;
-            if (!head || !consoleRef.current) return -vh * 0.78;
-            const sectionTop = root.getBoundingClientRect().bottom + window.scrollY;
-            const headRect = head.getBoundingClientRect();
-            const headCenterDoc = headRect.top + window.scrollY + headRect.height / 2;
-            const endScroll = sectionTop - vh * morphEndViewport;
-            const targetCenter = headCenterDoc - endScroll;
-            const consoleHeight = consoleRef.current.offsetHeight;
-            const baseCenter = vh + 125 - consoleHeight / 2;
-            return targetCenter - baseCenter;
+            if (!head) return 0;
+            const rect = head.getBoundingClientRect();
+            const headCenterDoc = rect.top + window.scrollY + rect.height / 2;
+            return headCenterDoc - naturalCenterDoc();
           };
 
-          const morphSpan = (vh: number) => vh * (1 - morphEndViewport);
-          const morphStartPos = () => {
-            const vh = window.innerHeight;
-            const consoleH = (Math.min(window.innerWidth * 0.86, 880) * 5) / 14;
-            const delta = vh / 2 + 125 - consoleH / 2;
-            return `bottom ${morphEndViewport * 100 - (delta / vh) * 100}%`;
-          };
-          const morphEndPos = () => {
-            const vh = window.innerHeight;
-            const consoleH = (Math.min(window.innerWidth * 0.86, 880) * 5) / 14;
-            const delta = vh / 2 + 125 - consoleH / 2 + morphSpan(vh);
-            return `bottom ${morphEndViewport * 100 - (delta / vh) * 100}%`;
-          };
+          // The console travels with the page first; the morph only begins
+          // once its centre reaches the middle of the viewport, and lands it
+          // exactly on the statement head (document-space delta, so it stays
+          // glued while both keep scrolling up).
+          const morphStart = () => naturalCenterDoc() - window.innerHeight / 2;
+          const morphEnd = () => morphStart() + window.innerHeight * 0.6;
+
           const morph = gsap.timeline({
             scrollTrigger: {
               trigger: root,
-              start: morphStartPos,
-              end: morphEndPos,
+              start: morphStart,
+              end: morphEnd,
               scrub: 0.6,
               invalidateOnRefresh: true,
             },
@@ -156,28 +160,9 @@ export default function Hero() {
               consoleRef.current,
               { x: 0, y: 0, scale: 1 },
               { x: targetX, y: targetY, scale: 0.72, ease: "none" },
-               0,
-             );
-         }
-
-         const nextSection = root.nextElementSibling as HTMLElement | null;
-         if (nextSection && consoleStageRef.current) {
-           gsap.fromTo(
-             consoleStageRef.current,
-             { y: 0 },
-             {
-                y: () => -(nextSection.offsetHeight + window.innerHeight * morphEndViewport),
-                ease: "none",
-                scrollTrigger: {
-                  trigger: nextSection,
-                  start: `top ${morphEndViewport * 100}%`,
-                  end: "bottom top",
-                  scrub: 0.6,
-                 invalidateOnRefresh: true,
-               },
-             },
-           );
-         }
+              0,
+            );
+        }
 
          return () => {
           tl.scrollTrigger?.kill();
@@ -248,7 +233,7 @@ export default function Hero() {
     <section
       id="home"
       ref={rootRef}
-      className="relative isolate z-40 min-h-[100svh] overflow-hidden "
+      className="relative isolate z-40 min-h-[100svh] overflow-x-clip"
     >
       <h1 className="sr-only">
         {EVENT.name} — {t.event.subtitle}
@@ -258,7 +243,7 @@ export default function Hero() {
       <div
         ref={consoleStageRef}
         aria-hidden
-        className="pointer-events-none fixed inset-x-0 -bottom-[125px] z-40 flex justify-center px-4 [perspective:1200px]"
+        className="pointer-events-none absolute inset-x-0 -bottom-[125px] z-40 flex justify-center px-4 [perspective:1200px]"
       >
         <div
           ref={consoleRevealRef}
@@ -275,23 +260,26 @@ export default function Hero() {
       </div>
 
       {/* ------------------------------------------------ image 2 — background */}
-      <div
-        ref={bgRef}
-        aria-hidden
-        className="pointer-events-none absolute -top-[16%] bottom-0 inset-x-0 -z-10 will-change-transform"
-      >
-        <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_30%,#2b2b2d_0%,#19191b_52%,#0a0a0b_100%)]" />
-        <Image
-          src={EVENT.images.heroBackground}
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-          onError={(e) => {
-            e.currentTarget.style.display = "none";
-          }}
-        />
+      {/* clip container: hero now allows vertical overflow (console spill),
+          so the bg's downward parallax is clipped here instead */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div
+          ref={bgRef}
+          className="absolute -top-[16%] bottom-0 inset-x-0 -z-10 will-change-transform"
+        >
+          <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_30%,#2b2b2d_0%,#19191b_52%,#0a0a0b_100%)]" />
+          <Image
+            src={EVENT.images.heroBackground}
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+            onError={(e) => {
+              e.currentTarget.style.display = "none";
+            }}
+          />
+        </div>
       </div>
 
       {/* ------------------------------------------------------- watermark */}
